@@ -1,0 +1,232 @@
+================================================================================
+CATATAN MATERI: DERET FOURIER (FOURIER SERIES)
+Mata Kuliah : Matematika Informatika 2
+================================================================================
+
+--------------------------------------------------------------------------------
+1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
+--------------------------------------------------------------------------------
+Topik        : Deret Fourier (Fourier Series)
+Tag Folder   : 5_Fourier Series
+Prasyarat    : Kalkulus Integral, Fungsi Periodik & Trigonometri, Ruang Vektor
+               dan Hasil Kali Dalam (Inner Product Space).
+
+Tujuan Pembelajaran:
+1. Memahami representasi fungsi periodik umum sebagai superposisi tak hingga
+   gelombang sinus, kosinus, maupun eksponensial kompleks pada frekuensi harmonik.
+2. Mampu menurunkan dan menghitung koefisien Deret Fourier (a_0, a_k, b_k, C_k)
+   baik secara analitis maupun numerik mandiri (Aturan Trapesium & Simpson 1/3).
+3. Memahami sifat ortogonalitas basis trigonometri, aproksimasi kuadrat terkecil
+   (L^2), Teorema Parseval, laju konvergensi, Fenomena Gibbs, serta teknik
+   peredamannya menggunakan faktor sigma Lanczos.
+4. Menerapkan Deret Fourier berhingga pada pemodelan sistem pendengaran manusia
+   (rentang frekuensi 20 Hz - 20.000 Hz) dan membandingkan implementasi numerik
+   mandiri terhadap library standar (SciPy quad dan NumPy rfft).
+
+--------------------------------------------------------------------------------
+2. DEFINISI, INTUISI & LATAR BELAKANG KONSEP
+--------------------------------------------------------------------------------
+Fungsi f(t) disebut periodik dengan periode fundamental T > 0 apabila memenuhi:
+    f(t + T) = f(t)    untuk setiap t dalam domain real.
+Frekuensi fundamental (biasa) adalah f_0 = 1 / T (Hz atau cps), sedangkan
+frekuensi sudut fundamental adalah omega_0 = 2 * pi / T (rad/s).
+
+Intuisi Geometris (Ruang Fungsi L^2[0, T]):
+Sama seperti sebuah vektor di ruang Euclidean R^n dapat diuraikan ke dalam basis
+ortonormal {e_1, ..., e_n} melalui proyeksi hasil kali dalam, sebuah fungsi
+periodik f(t) yang kuadrat-terintegralkan pada [0, T] dapat diproyeksikan ke
+himpunan fungsi basis ortogonal tak hingga:
+    B = { 1/sqrt(2), cos(omega_0*t), sin(omega_0*t), cos(2*omega_0*t), ... }
+dengan hasil kali dalam:
+    <f, g> = (2 / T) * integral_0^T f(t) * g(t) dt.
+
+Setiap koefisien a_k dan b_k adalah "besar proyeksi" sinyal f(t) terhadap
+komponen harmonik ke-k (berfrekuensi k * f_0). Semakin mirip bentuk f(t) dengan
+gelombang harmonik ke-k, semakin besar magnitudo koefisien pada frekuensi tersebut.
+
+--------------------------------------------------------------------------------
+3. FORMULASI & RUMUS MATEMATIS UTAMA
+--------------------------------------------------------------------------------
+A. Bentuk Trigonometri (Periode T, omega_0 = 2*pi/T):
+    f(t) ~= S_N(t) = (a_0 / 2) + sum_{k=1}^{N} [a_k * cos(k * omega_0 * t)
+                                                + b_k * sin(k * omega_0 * t)]
+
+   Rumus Koefisien Euler-Fourier:
+    a_0 = (2 / T) * integral_0^T f(t) dt
+    a_k = (2 / T) * integral_0^T f(t) * cos(k * omega_0 * t) dt,   k >= 1
+    b_k = (2 / T) * integral_0^T f(t) * sin(k * omega_0 * t) dt,   k >= 1
+
+B. Bentuk Amplitudo-Fase:
+    a_k * cos(k*omega_0*t) + b_k * sin(k*omega_0*t) = c_k * cos(k*omega_0*t + phi_k)
+    c_k   = sqrt(a_k^2 + b_k^2)       (amplitudo spektrum harmonik ke-k)
+    phi_k = atan2(-b_k, a_k)          (sudut fase dalam radian)
+
+C. Bentuk Eksponensial Kompleks:
+    f(t) ~= sum_{k=-N}^{N} C_k * exp(i * k * omega_0 * t)
+    C_k   = (1 / T) * integral_0^T f(t) * exp(-i * k * omega_0 * t) dt
+    Relasi ekuivalensi:
+        C_0 = a_0 / 2,   C_k = (a_k - i*b_k)/2,   C_{-k} = (a_k + i*b_k)/2
+
+D. Faktor Sigma Lanczos (Redaman Fenomena Gibbs):
+    S_N^{Lanczos}(t) = (a_0 / 2) + sum_{k=1}^{N} sigma_k * [a_k*cos(k*omega_0*t)
+                                                            + b_k*sin(k*omega_0*t)]
+    sigma_k = sin(pi * k / (N + 1)) / (pi * k / (N + 1))
+
+E. Koefisien Analitis Tiga Gelombang Periodik Kanonik (offset A_0 = 0):
+   1. Gigi Gergaji: p(t) = (2A/T)*(T/2 - (t mod T))
+      -> a_0 = 0,  a_k = 0,  b_k = 2*A / (k * pi)
+   2. Gelombang Kotak Ganjil: +A pada (0, T/2), -A pada (T/2, T)
+      -> a_0 = 0,  a_k = 0,  b_k = 4*A / (k * pi) untuk k ganjil (0 jika k genap)
+   3. Gelombang Segitiga Genap Kontinu: A * (4*|((t mod T)/T) - 0.5| - 1)
+      -> a_0 = 0,  b_k = 0,  a_k = 8*A / (pi^2 * k^2) untuk k ganjil (0 jika k genap)
+
+--------------------------------------------------------------------------------
+4. SIFAT-SIFAT FUNDAMENTAL & TEOREMA KUNCI
+--------------------------------------------------------------------------------
+1. Ortogonalitas Basis:
+   <phi_i, phi_j> = delta_{ij} (1 jika i=j, 0 jika i!=j). Sifat inilah yang
+   memungkinkan ekstraksi setiap koefisien a_k, b_k secara independen tanpa
+   menyelesaikan sistem persamaan linear berukuran besar.
+2. Optimalitas Kuadrat Terkecil (L^2):
+   Di antara seluruh polinomial trigonometri berorde N, jumlah parsial Deret
+   Fourier S_N(t) meminimalkan energi galat kuadrat:
+       ISE(N) = integral_0^T [f(t) - q_N(t)]^2 dt.
+3. Teorema Parseval (Konservasi Daya / Energi):
+       P_waktu = (1 / T) * integral_0^T |f(t)|^2 dt
+               = (a_0 / 2)^2 + (1 / 2) * sum_{k=1}^{inf} (a_k^2 + b_k^2)
+               = sum_{k=-inf}^{inf} |C_k|^2.
+   Sisa daya galat kuadrat tepat sama dengan energi harmonik yang terpotong (k > N).
+4. Konvergensi Titik (Syarat Dirichlet) & Laju Konvergensi:
+   - Pada titik kontinu, S_N(t) -> f(t). Pada titik lompatan, S_N(t) konvergen
+     ke nilai tengah [f(t^+) + f(t^-)] / 2.
+   - Fungsi diskontinu (kotak, gigi gergaji): koefisien meluruh O(1/k) sehingga
+     RMSE meluruh lambat O(N^{-1/2}).
+   - Fungsi kontinu piecewise-linear (segitiga): koefisien meluruh O(1/k^2)
+     sehingga RMSE meluruh jauh lebih cepat O(N^{-3/2}).
+5. Fenomena Gibbs:
+   Di sekitar titik diskontinuitas loncatan setinggi 2A, jumlah parsial S_N(t)
+   selalu mengalami overshoot lokal persisten sebesar ~8.95% dari tinggi lompatan
+   (puncak ~1.17898*A untuk A=1) meskipun N -> tak hingga. Faktor sigma Lanczos
+   meredam overshoot tersebut menjadi ~1.18% dengan sedikit memperlebar transisi.
+
+--------------------------------------------------------------------------------
+5. METODE KOMPUTASI NUMERIK & ALGORITMA MANDIRI
+--------------------------------------------------------------------------------
+Library mandiri pada `lib/` membangun integrator numerik dari nol:
+1. Aturan Trapesium Komposit (orde galat global O(h^2)):
+       h = (b - a) / M
+       I_trap = h * [0.5*(g(t_0) + g(t_M)) + sum_{j=1}^{M-1} g(t_j)]
+2. Aturan Simpson 1/3 Komposit (M genap, orde galat global O(h^4)):
+       I_simp = (h / 3) * [g(t_0) + g(t_M) + 4*sum_{j ganjil} g(t_j)
+                                           + 2*sum_{j genap}  g(t_j)]
+
+Penanganan Diskontinuitas Periodik:
+- Pada ujung interval [0, T], titik evaluasi digeser sebesar epsilon sangat
+  kecil (1e-9 * h) agar fungsi periodik diskontinu seperti gigi gergaji
+  mengambil limit sepihak (0^+ dan T^-) bukan membungkus modulo kembali ke 0.
+- Untuk gelombang kotak dengan lompatan di t = T/2, pemilihan M kelipatan 4
+  menempatkan t = T/2 tepat di simpul genap bernilai titik tengah Dirichlet (0),
+  sehingga kontribusi sisi kiri dan kanan saling meniadakan secara presisi.
+- Kompleksitas waktu perhitungan N harmonik pada M subinterval: O(N * M).
+
+--------------------------------------------------------------------------------
+6. CONTOH PERHITUNGAN LANGKAH-DEMI-LANGKAH
+--------------------------------------------------------------------------------
+Kasus: Gelombang Gigi Gergaji p(t) = (2A/T) * (T/2 - t) pada [0, T), A = 1,
+       f_0 = 5000 Hz => T = 1 / 5000 = 0.0002 s, omega_0 = 10000*pi rad/s.
+
+Langkah 1 — Hitung a_0:
+    a_0 = (2/T) * integral_0^T (2A/T)*(T/2 - t) dt
+        = (4A/T^2) * [ (T/2)*t - t^2/2 ]_0^T = (4A/T^2)*(T^2/2 - T^2/2) = 0.
+
+Langkah 2 — Hitung a_k (simetri ganjil terhadap t = T/2):
+    a_k = (2/T) * integral_0^T (2A/T)*(T/2 - t)*cos(2*pi*k*t/T) dt = 0.
+
+Langkah 3 — Hitung b_k (integrasi parsial):
+    Misalkan u = (T/2 - t), dv = sin(2*pi*k*t/T) dt
+    => du = -dt, v = -(T / (2*pi*k)) * cos(2*pi*k*t/T).
+    [u*v]_0^T = (-T/2)*(-T/(2*pi*k))*cos(2*pi*k) - (T/2)*(-T/(2*pi*k))*cos(0)
+              = T^2 / (2*pi*k).
+    Integral sisa integral_0^T cos(2*pi*k*t/T) dt = 0.
+    Maka: b_k = (4A / T^2) * (T^2 / (2*pi*k)) = (2*A) / (k * pi).
+
+Langkah 4 — Evaluasi 4 Harmonik Terdengar (k = 1..4):
+    k = 1 ( 5 kHz): b_1 = 2 / (1*pi) = 0.63661977  (Simpson mandiri: galat 3.47e-13)
+    k = 2 (10 kHz): b_2 = 2 / (2*pi) = 0.31830989  (Simpson mandiri: galat 2.76e-12)
+    k = 3 (15 kHz): b_3 = 2 / (3*pi) = 0.21220659  (Simpson mandiri: galat 9.31e-12)
+    k = 4 (20 kHz): b_4 = 2 / (4*pi) = 0.15915494  (Simpson mandiri: galat 2.21e-11)
+
+Langkah 5 — Hampiran Kuadrat Terkecil & Energi Galat:
+    q_4(t) = (2/pi)*[sin(2*pi*5000t) + (1/2)sin(2*pi*10000t)
+                     + (1/3)sin(2*pi*15000t) + (1/4)sin(2*pi*20000t)]
+    Daya total p(t): P_total = (1/T) * integral_0^T p(t)^2 dt = A^2 / 3 = 0.333333.
+    Daya q_4(t):     P_4 = (1/2)*(b_1^2 + b_2^2 + b_3^2 + b_4^2) = 0.288484 (86.545%).
+    MSE(4)  = 0.333333 - 0.288484 = 0.044849,   RMSE(4) = 0.211777.
+    ISE(4)  = T * MSE(4) = 8.96988e-6,          SNR(4)  = 8.711 dB.
+
+--------------------------------------------------------------------------------
+7. APLIKASI & STUDI KASUS REKAYASA / INFORMATIKA
+--------------------------------------------------------------------------------
+1. Pemodelan Sistem Pendengaran Manusia (Studi Kasus Utama `IMPLEMENTASI`):
+   Telinga manusia (khususnya membran basilar pada koklea) bertindak sebagai
+   penganalisis frekuensi biologis linear terbatas pada pita 20 Hz - 20.000 Hz.
+   Gelombang suara periodik dengan frekuensi dasar 5 kHz hanya dapat diserap
+   hingga harmonik ke-4 (20 kHz); harmonik ke-5 (25 kHz) dan seterusnya berada
+   di luar batas dengar (ultrasonik). Aproksimasi kuadrat terkecil q_4(t) telah
+   menangkap 86.545% energi total sinyal asli.
+2. Sintesis Audio & Kompresi Suara:
+   Penyimpanan instrumen periodik dalam bentuk koefisien harmonik (sintesis aditif)
+   dan pemangkasan harmonik di atas ambang dengar untuk efisiensi transmisi data.
+3. Analisis Rangkaian Listrik AC Non-Sinusoidal & Getaran Mekanis:
+   Menentukan respons mantap sistem linear terhadap eksitasi periodik tak-sinus
+   melalui prinsip superposisi per harmonik.
+
+--------------------------------------------------------------------------------
+8. RINGKASAN HASIL EKSPERIMEN & VERIFIKASI KOMPUTASI AKTUAL
+--------------------------------------------------------------------------------
+Seluruh unit test (Python unittest, Node.js assert, Java main) lulus 100%:
+- Python (`TEST`): 8/8 pengujian OK (ortogonalitas, sawtooth/square/triangle,
+  Parseval, kesetaraan trigonometri-amplitudo-kompleks, Lanczos, validasi input).
+- JavaScript (`TEST`): PASS | PeakGibbs(N=51) = 1.1790, PeakLanczos = 1.0236.
+- Java (`LIBRARY`): PASS | MaxSawErr = 7.44e-11, ParsevalDiff = 0.00e+00,
+  HearRMSE(n=4) = 0.211777, SNR = 8.71 dB.
+
+Ringkasan Hasil Eksperimen (`src/`):
+1. Sistem Pendengaran Manusia (f_0 = 5 kHz, A = 1):
+   - n=1 (5 kHz)  : ISE = 2.614e-5, RMSE = 0.3615, SNR =  4.07 dB, Energi = 60.79%
+   - n=4 (20 kHz) : ISE = 8.970e-6, RMSE = 0.2118, SNR =  8.71 dB, Energi = 86.55%
+   - n=10 (50 kHz): ISE = 3.857e-6, RMSE = 0.1389, SNR = 12.38 dB, Energi = 94.22%
+2. Laju Konvergensi 3 Gelombang (N = 1..50):
+   - Kemiringan empiris log(RMSE)/log(N): Kotak = -0.46, Gigi Gergaji = -0.47
+     (teori -0.50), Segitiga = -1.33 (teori -1.50).
+3. Fenomena Gibbs & Redaman Lanczos (Gelombang Kotak, A = 1):
+   - N=51  : Puncak Raw = 1.17909 (+8.95% lompatan) -> Lanczos = 1.02369 (+1.18%).
+   - N=101 : Puncak Raw = 1.17862 (+8.93% lompatan) -> Lanczos = 1.02363 (+1.18%).
+4. Teorema Parseval (N = 25) & Ortogonalitas (7x7):
+   - Energi tertangkap: Segitiga 99.9991%, Kotak 98.5077%, Gigi Gergaji 97.6163%.
+   - Galat maksimum matriks ortogonalitas terhadap identitas I_7: 3.331e-16.
+5. Perbandingan Manual vs Library (N = 25, M = 2000):
+   - Manual Simpson 1/3 : MaxErr 5.39e-09 (Gergaji) & 8.24e-10 (Segitiga), ~124-145 ms.
+   - Manual Trapesium   : MaxErr 1.31e-05 (Gergaji) & 6.67e-07 (Segitiga), ~112-145 ms.
+   - SciPy quad         : MaxErr 1.74e-15 (Gergaji) & 2.50e-15 (Segitiga), ~5-13 ms.
+   - NumPy rfft (M=2048): MaxErr 6.24e-06 (Gergaji) & 3.18e-07 (Segitiga), ~2.2-3.5 ms.
+
+--------------------------------------------------------------------------------
+9. RINGKASAN KOMPARATIF, KETERBATASAN & REFERENSI PUSTAKA
+--------------------------------------------------------------------------------
+Keterbatasan Deret Fourier:
+- Hanya berlaku langsung untuk sinyal periodik (atau fungsi pada interval terbatas).
+  Untuk sinyal tak periodik berdurasi tak hingga, diperlukan generalisasi ke
+  Transformasi Fourier Kontinu (Continuous Fourier Transform / CFT).
+- Integrasi Simpson 1/3 mandiri jauh lebih presisi (~10^-9) dibandingkan Trapesium
+  maupun RFFT seragam untuk koefisien fungsi diskontinu, tetapi `numpy.fft.rfft`
+  jauh lebih cepat (O(M log M)) bila dibutuhkan ribuan harmonik secara real-time.
+
+Referensi Pustaka:
+1. Kreyszig, E. (2011). Advanced Engineering Mathematics (10th ed.). Wiley.
+2. Folland, G. B. (1992). Fourier Analysis and Its Applications. AMS / Brooks-Cole.
+3. Anton, H., & Rorres, C. (2014). Elementary Linear Algebra: Applications Version.
+4. Chapra, S. C., & Canale, R. P. (2015). Numerical Methods for Engineers. McGraw-Hill.
+5. Widjajanti, T. (2006). Penerapan Deret Fourier pada Sistem Pendengaran Manusia.
+   Natural, Vol. 5 No. 2, ISSN 1412-1328.
+================================================================================
