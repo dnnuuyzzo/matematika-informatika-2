@@ -1,0 +1,147 @@
+================================================================================
+CATATAN PEMBELAJARAN & PERSIAPAN PRESENTASI: METODE NEWTON-RAPHSON
+================================================================================
+
+1. PENGERTIAN DAN KONSEP DASAR
+--------------------------------------------------------------------------------
+Metode Newton-Raphson adalah metode numerik iteratif untuk mencari akar dari
+suatu persamaan non-linear f(x) = 0 menggunakan pendekatan garis singgung
+(turunan pertama f'(x)) dari satu titik tebakan awal.
+
+Pada studi kasus analisis kredit kendaraan bermotor, kita mengetahui harga jual,
+uang muka, pokok kredit, cicilan bulanan, dan lama angsuran, tetapi suku bunga
+bulanan (j) berada di dalam bentuk pangkat tak linear yang tidak bisa diisolasi
+secara aljabar biasa. Metode Newton-Raphson digunakan untuk menghitung nilai j
+secara sangat cepat dan presisi, lalu mengubahnya menjadi bunga efektif tahunan.
+
+
+2. RUMUS-RUMUS MATEMATIS PENTING
+--------------------------------------------------------------------------------
+a. Rumus Iterasi Newton-Raphson:
+     x_{k+1} = x_k - f(x_k) / f'(x_k),   dengan syarat f'(x_k) != 0
+
+b. Pokok Kredit (Present Value):
+     PV = Harga_Jual - Uang_Muka
+
+c. Persamaan Present Value Anuitas Akhir:
+     PV = C * (1 - (1 + j)^(-n)) / j
+
+d. Fungsi Non-Linear f(j) = 0 untuk Dicari Akarnya:
+     f(j) = 1 - (1 + j)^(-n) - (PV / C) * j
+
+e. Turunan Pertama f'(j):
+     f'(j) = n * (1 + j)^(-n - 1) - (PV / C)
+
+f. Rumus Tebakan Awal (j_0):
+     j_0 = (1 - (PV / (n * C))^2) / (PV / C)
+
+g. Konversi Bunga Bulanan ke Bunga Efektif Tahunan (i):
+     i = (1 + j)^12 - 1
+
+
+3. PENJELASAN SETIAP SIMBOL DALAM RUMUS
+--------------------------------------------------------------------------------
+- x_k, j_k : Nilai tebakan akar / suku bunga bulanan pada iterasi ke-k.
+- f(j)     : Fungsi non-linear anuitas yang nilainya harus menjadi 0 di akar.
+- f'(j)    : Turunan pertama fungsi f terhadap j (kemiringan garis singgung).
+- PV       : Present Value / pokok kredit yang dipinjam (Rp 17.930.000).
+- C        : Besarnya cicilan tetap per bulan (Rp 2.007.000, Rp 1.411.000, atau
+             Rp 930.000).
+- n        : Tenor atau lama angsuran dalam satuan bulan (12, 24, atau 36).
+- j        : Tingkat suku bunga per bulan (desimal).
+- i        : Tingkat suku bunga efektif per tahun (desimal).
+- epsilon  : Batas toleransi penghentian iterasi (misalnya 0,00001).
+
+
+4. ISTILAH-ISTILAH TEKNIS PENTING
+--------------------------------------------------------------------------------
+- Akar Persamaan       : Nilai x (atau j) yang membuat f(x) = 0.
+- Anuitas Akhir        : Rangkaian pembayaran cicilan tetap yang dilakukan pada
+                         setiap akhir periode (akhir bulan).
+- Present Value (PV)   : Nilai tunai saat ini dari seluruh cicilan masa depan.
+- Bunga Efektif Tahunan: Tingkat bunga sebenarnya dalam satu tahun dengan
+                         memperhitungkan pemajemukan bunga setiap bulan.
+- Konvergensi Kuadratik: Sifat Newton-Raphson di mana jumlah digit benar berlipat
+                         dua di setiap iterasi saat sudah dekat dengan akar.
+- Titik Stasioner      : Titik di mana f'(x) = 0 sehingga garis singgung mendatar
+                         dan pembagian f(x)/f'(x) gagal.
+
+
+5. CARA KERJA ALGORITMA / METODE
+--------------------------------------------------------------------------------
+1) Hitung pokok kredit: PV = Harga_Jual - Uang_Muka.
+2) Susun persamaan f(j) = 1 - (1 + j)^(-n) - (PV/C)*j dan turunannya f'(j).
+3) Tentukan tebakan awal j_0 dan batas toleransi epsilon (misal 10^-5).
+4) Hitung nilai f(j_k) dan f'(j_k). Pastikan f'(j_k) tidak bernilai nol.
+5) Hitung tebakan baru dengan rumus j_{k+1} = j_k - f(j_k) / f'(j_k).
+6) Periksa apakah |j_{k+1} - j_k| < epsilon. Jika belum, ulangi ke langkah 4.
+7) Setelah j ditemukan, ubah ke bunga efektif tahunan i = (1 + j)^12 - 1.
+8) Verifikasi ulang bahwa PV_model = C*(1 - (1+j)^(-n))/j sama dengan PV awal.
+
+
+6. KARAKTERISTIK DAN KEGUNAAN METODE
+--------------------------------------------------------------------------------
+- Sangat cepat: pada ketiga skema kredit motor, Newton-Raphson hanya butuh 3
+  iterasi untuk mencapai ketelitian lebih baik dari 10^-5.
+- Membutuhkan hanya satu tebakan awal, berbeda dengan metode Bisection yang
+  membutuhkan dua titik batas yang mengurung akar.
+- Banyak dipakai di bidang keuangan (menghitung IRR, suku bunga kredit, yield
+  obligasi), fisika, rekayasa, dan optimisasi numerik.
+
+
+7. CONTOH SEDERHANA PENERAPAN RUMUS
+--------------------------------------------------------------------------------
+Diketahui kredit Yamaha Gear 125 tenor 12 bulan:
+  PV = Rp 17.930.000, C = Rp 2.007.000, n = 12
+  Rasio PV/C = 17.930.000 / 2.007.000 = 8,933732
+
+1) Tebakan awal:
+     j_0 = (1 - (8,933732 / 12)^2) / 8,933732 = 0,049895
+2) Iterasi 0 (j_0 = 0,049895):
+     f(j_0)  = 1 - (1,049895)^(-12) - 8,933732 * 0,049895 = -0,003256
+     f'(j_0) = 12 * (1,049895)^(-13) - 8,933732 = -2,5611
+     j_1 = 0,049895 - (-0,003256 / -2,5611) = 0,048624
+3) Iterasi 1 -> 2 -> 3:
+     Konvergen cepat ke j = 0,048598 (4,8598% per bulan).
+4) Bunga efektif tahunan:
+     i = (1 + 0,048598)^12 - 1 = 0,76730 (76,73% per tahun).
+
+Ringkasan ketiga tenor hasil perhitungan eksak persamaan anuitas:
+- Tenor 12 bulan : j = 4,8598%/bln  -> i = 76,73%/thn  (Total bayar Rp 24,08 jt)
+- Tenor 24 bulan : j = 5,8650%/bln  -> i = 98,37%/thn  (Total bayar Rp 33,86 jt)
+- Tenor 36 bulan : j = 3,8600%/bln  -> i = 57,54%/thn  (Total bayar Rp 33,48 jt)
+
+
+8. KELEBIHAN DAN KETERBATASAN METODE
+--------------------------------------------------------------------------------
+Kelebihan:
+- Kecepatan konvergensi kuadratik (jauh lebih cepat daripada Bisection dan Secant).
+- Implementasi program sangat ringkas dan efisien.
+- Hasil mudah diverifikasi langsung dengan memasukkan kembali nilai j ke rumus PV.
+
+Keterbatasan:
+- Wajib memiliki turunan f'(x) yang dapat dihitung dan tidak bernilai nol.
+- Sensitif terhadap tebakan awal: pada persamaan anuitas, j = 0 juga memenuhi
+  1 - (1+0)^(-n) - (PV/C)*0 = 0 secara aljabar apabila faktor pengali 1/j
+  dikalikan silang; tebakan terlalu kecil di sisi kiri titik stasioner dapat
+  tertarik ke akar trivial j = 0, bukan ke suku bunga positif yang dicari.
+
+
+9. HAL-HAL PENTING SAAT MENJELASKAN KEPADA DOSEN
+--------------------------------------------------------------------------------
+1) Mengapa persamaan PV = C*(1-(1+j)^(-n))/j diubah menjadi 1 - (1+j)^(-n) - (PV/C)j = 0?
+   Agar pembagian oleh j hilang sehingga fungsi halus di sekitar nilai j > 0 dan
+   turunan pertamanya mudah dihitung secara analitik.
+2) Mengapa tebakan awal penting pada persamaan ini?
+   Karena fungsi f(j) = 1 - (1+j)^(-n) - (PV/C)j punya dua titik nol: titik
+   trivial j = 0 dan titik bunga positif j* > 0, dengan satu puncak stasioner
+   di antara keduanya. Tebakan awal harus berada di kanan titik stasioner.
+3) Bagaimana membuktikan bahwa akar j yang ditemukan benar?
+   Substitusikan kembali j ke rumus PV_model = C*(1 - (1+j)^(-n))/j. Hasilnya
+   harus tepat sama dengan pokok kredit awal Rp 17.930.000 (selisih < Rp 0,01).
+4) Catatan kritis verifikasi angka literatur:
+   Pada tabel artikel rujukan, j = 0,048598 (12 bln) dan j = 0,05865 (24 bln)
+   sudah tepat, namun saat dikonversi dengan (1+j)^12 - 1 nilai sesungguhnya
+   adalah 76,73% dan 98,37% (bukan 70,67% dan 90,36% yang tertulis di teks),
+   sedangkan tenor 36 bulan sudah tepat 57,54%.
+================================================================================
