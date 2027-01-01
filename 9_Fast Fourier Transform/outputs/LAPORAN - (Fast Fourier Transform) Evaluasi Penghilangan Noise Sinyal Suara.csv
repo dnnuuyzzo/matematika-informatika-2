@@ -1,0 +1,5 @@
+skenario,mode_threshold,n_fft,fs_hz,faktor_gamma,rata_rata_magnitudo,ambang_batas_tau,persen_bin_dihapus,snr_awal_db,snr_akhir_db,delta_snr_db,mse_awal,mse_akhir,reduksi_mse_persen,korelasi_awal,korelasi_akhir
+Derau Mesin Kipas Angin,Hard Thresholding,65536,16000,1.35,18.521327,25.003791,83.06,5.1927,7.0464,1.8537,2.552338e-03,1.665606e-03,34.74,0.875359,0.901366
+Derau Mesin Kipas Angin,Soft Thresholding,65536,16000,0.55,18.521327,10.186730,33.05,5.1927,8.2018,3.0091,2.552338e-03,1.276524e-03,49.99,0.875359,0.920028
+Derau Lingkungan Ramai,Hard Thresholding,65536,16000,1.35,20.005038,27.006801,82.51,3.7416,5.8157,2.0741,3.564940e-03,2.211250e-03,37.97,0.836273,0.872856
+Derau Lingkungan Ramai,Soft Thresholding,65536,16000,0.55,20.005038,11.002771,30.73,3.7416,6.9831,3.2415,3.564940e-03,1.690048e-03,52.59,0.836273,0.892370

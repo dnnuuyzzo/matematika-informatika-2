@@ -1,0 +1,282 @@
+================================================================================
+CATATAN STUDI LENGKAP — FAST FOURIER TRANSFORM (FFT)
+Mata Kuliah : Matematika Informatika 2
+Folder      : 8_Fast Fourier Transform
+================================================================================
+
+--------------------------------------------------------------------------------
+1. DEFINISI & INTUISI DASAR
+--------------------------------------------------------------------------------
+Fast Fourier Transform (FFT) bukan merupakan transformasi matematis yang
+berbeda dari Discrete Fourier Transform (DFT), melainkan keluarga algoritma
+komputasi cepat untuk menghitung nilai DFT (dan IDFT) yang secara matematis
+100% identik, namun memangkas kompleksitas waktu dari O(N^2) menjadi
+O(N log_2 N).
+
+Intuisi dasar algoritma Cooley-Tukey Radix-2 Decimation-in-Time (DIT):
+- Pada DFT langsung, matriks transformasi W berukuran N x N dihitung secara
+  brute-force tanpa memanfaatkan sifat periodisitas dan simetri faktor fase
+  eksponensial W_N^(k*n) = exp(-i * 2*pi*k*n / N).
+- Dengan strategi divide-and-conquer (bagi-dan-taklukkan) saat N = 2^m, sinyal
+  sepanjang N dipecah menjadi dua sub-sinyal berukuran N/2:
+  * Sub-sinyal indeks genap  : x_genap[r]  = x[2r]
+  * Sub-sinyal indeks ganjil : x_ganjil[r] = x[2r + 1]
+- Setiap pasangan hasil sub-FFT (E[k] dan O[k]) langsung melahirkan DUA bin
+  frekuensi sekaligus (X[k] dan X[k + N/2]) melalui satu perkalian twiddle
+  factor W_N^k (operasi "butterfly"). Pemecahan berulang hingga N = 1
+  menghasilkan log_2(N) tahap yang jauh lebih cepat dari O(N^2).
+
+--------------------------------------------------------------------------------
+2. RUMUS MATEMATIS INTI & NOTASI
+--------------------------------------------------------------------------------
+Misalkan sinyal diskrit x[0], x[1], ..., x[N-1] memiliki panjang N = 2^m
+(bila tidak berpangkat dua, dilakukan zero-padding ke 2^ceil(log_2(L))).
+
+(a) Faktor Putar (Twiddle Factor):
+    W_N^k = exp(-i * 2*pi*k / N) = cos(2*pi*k / N) - i * sin(2*pi*k / N)
+    Sifat kunci twiddle factor:
+    - Simetri setengah putaran : W_N^(k + N/2) = -W_N^k
+    - Reduksi skala            : W_N^(2k)      = W_(N/2)^k
+    - Periodisitas             : W_N^(k + N)   = W_N^k
+
+(b) Persamaan Butterfly Cooley-Tukey Radix-2 DIT (untuk k = 0, 1, ..., N/2 - 1):
+    X[k]         = E[k] + W_N^k * O[k]
+    X[k + N/2]   = E[k] - W_N^k * O[k]
+    di mana:
+    - E[k] = sum_{r=0}^{N/2 - 1} x[2r]     * W_(N/2)^(k*r)   (FFT indeks genap)
+    - O[k] = sum_{r=0}^{N/2 - 1} x[2r + 1] * W_(N/2)^(k*r)   (FFT indeks ganjil)
+
+(c) Inverse FFT (IFFT) Berbasis Konjugasi Kompleks:
+    x[n] = (1 / N) * conj( FFT( conj(X[k]) ) )
+    Identitas ini memungkinkan mesin Forward FFT yang sama dipakai ulang untuk
+    menghitung IFFT tanpa menulis ulang struktur butterfly terpisah.
+
+(d) Penghilangan Noise Domain Frekuensi Berbasis Rata-Rata Magnitudo:
+    1. Rata-rata magnitudo spektrum:
+       M_bar = (1 / N) * sum_{k=0}^{N-1} |X[k]|
+    2. Ambang batas (threshold) spektral:
+       tau = gamma * M_bar,   dengan gamma > 0 faktor pengali ambang.
+    3. Mode Filtrasi:
+       - Hard Thresholding:
+         X_fil[k] = X[k]  jika |X[k]| >= tau,   dan 0 jika |X[k]| < tau.
+       - Soft Thresholding (Shrinkage):
+         X_fil[k] = max(|X[k]| - tau, 0) * (X[k] / |X[k]|)
+                  = max(|X[k]| - tau, 0) * exp(i * arg(X[k])).
+    4. Rekonstruksi sinyal bersih:
+       x_hat[n] = Re( IFFT( X_fil[k] ) ).
+
+(e) Metrik Evaluasi Kualitas Sinyal:
+    - Signal-to-Noise Ratio:
+      SNR (dB) = 10 * log10( sum_{n=0}^{N-1} s[n]^2 / sum_{n=0}^{N-1} (s[n] - s_hat[n])^2 )
+      Delta SNR = SNR_akhir - SNR_awal
+    - Mean Squared Error:
+      MSE = (1 / N) * sum_{n=0}^{N-1} (s[n] - s_hat[n])^2
+    - Korelasi Pearson (r): mengukur kemiripan bentuk gelombang s dan s_hat.
+
+--------------------------------------------------------------------------------
+3. DERIVASI, SIFAT MATEMATIS, & TEOREMA UTAMA
+--------------------------------------------------------------------------------
+1. Derivasi Dekomposisi Danielson-Lanczos / Cooley-Tukey:
+   X[k] = sum_{n=0}^{N-1} x[n] * W_N^(k*n)
+        = sum_{r=0}^{N/2 - 1} x[2r] * W_N^(2*k*r)
+          + sum_{r=0}^{N/2 - 1} x[2r + 1] * W_N^((2r + 1)*k)
+        = sum_{r=0}^{N/2 - 1} x[2r] * W_(N/2)^(k*r)
+          + W_N^k * sum_{r=0}^{N/2 - 1} x[2r + 1] * W_(N/2)^(k*r)
+        = E[k] + W_N^k * O[k].
+   Untuk indeks k + N/2, karena E[k + N/2] = E[k], O[k + N/2] = O[k], dan
+   W_N^(k + N/2) = -W_N^k, maka langsung diperoleh:
+   X[k + N/2] = E[k] - W_N^k * O[k].
+
+2. Bukti Identitas IFFT Berbasis Konjugasi:
+   conj( (1/N) * sum_{k=0}^{N-1} conj(X[k]) * exp(-i*2*pi*k*n / N) )
+   = (1/N) * sum_{k=0}^{N-1} X[k] * exp(+i*2*pi*k*n / N) = x[n].
+
+3. Permutasi Bit-Reversal (FFT Iteratif In-Place):
+   Pemecahan genap/ganjil secara berulang menempatkan elemen x[n] ke posisi
+   akhir yang indeks binernya merupakan kebalikan bit (bit-reversal) dari n.
+   Contoh N = 8 (3 bit):
+   0(000)->0(000), 1(001)->4(100), 2(010)->2(010), 3(011)->6(110),
+   4(100)->1(001), 5(101)->5(101), 6(110)->3(011), 7(111)->7(111).
+   Urutan awal buffer iteratif: [x0, x4, x2, x6, x1, x5, x3, x7].
+
+4. Kekekalan Energi Teorema Parseval:
+   sum_{n=0}^{N-1} |x[n]|^2 = (1 / N) * sum_{k=0}^{N-1} |X[k]|^2.
+   (Terverifikasi numerik dalam eksperimen dengan selisih 0.00e+00 pada N=32
+   dan 1.14e-13 pada N=1024.)
+
+--------------------------------------------------------------------------------
+4. ALGORITMA & CONTOH PERHITUNGAN MANUAL BUTTERFLY (N = 4)
+--------------------------------------------------------------------------------
+Hitung FFT dari sinyal x = [1, 2, 3, 4] (N = 4, m = log_2(4) = 2 tahap).
+
+Langkah 1 — Permutasi Bit-Reversal (2 bit: 00->00, 01->10, 10->01, 11->11):
+    Buffer awal = [ x[0], x[2], x[1], x[3] ] = [ 1, 3, 2, 4 ].
+
+Langkah 2 — Tahap Butterfly 1 (ukuran blok m = 2, twiddle W_2^0 = 1):
+    - Blok pertama [1, 3]:
+      E[0] = 1 + 1*3 =  4
+      E[1] = 1 - 1*3 = -2
+    - Blok kedua [2, 4]:
+      O[0] = 2 + 1*4 =  6
+      O[1] = 2 - 1*4 = -2
+    Buffer setelah Tahap 1 = [ 4, -2, 6, -2 ].
+
+Langkah 3 — Tahap Butterfly 2 (ukuran blok m = 4, W_4^0 = 1, W_4^1 = -i):
+    - k = 0 (u = 4, v = W_4^0 * 6 = 6):
+      X[0] = 4 + 6 = 10
+      X[2] = 4 - 6 = -2
+    - k = 1 (u = -2, v = W_4^1 * (-2) = (-i)*(-2) = +2i):
+      X[1] = -2 + 2i
+      X[3] = -2 - 2i
+
+Hasil akhir: X = [ 10, -2 + 2i, -2, -2 - 2i ].
+Cek cepat: X[0] = 1 + 2 + 3 + 4 = 10, X[3] = conj(X[1]) = -2 - 2i -> EKSAK!
+
+--------------------------------------------------------------------------------
+5. ANALISIS KOMPLEKSITAS WAKTU & RUANG
+--------------------------------------------------------------------------------
+Relasi rekurensi Cooley-Tukey Radix-2:
+    T(N) = 2 * T(N/2) + O(N)  ==>  T(N) = O(N log_2 N)  (Teorema Master).
+
+Perbandingan jumlah operasi perkalian kompleks teoretis:
+    N =     64 : DFT =        4.096  vs  FFT ~     192  (rasio    21.3x)
+    N =  1.024 : DFT =    1.048.576  vs  FFT ~   5.120  (rasio   204.8x)
+    N = 65.536 : DFT = 4.294.967.296 vs  FFT ~ 524.288  (rasio 8.192.0x)
+
+Perbandingan varian implementasi mandiri di `lib/`:
+- `fft_radix2_recursive`  : O(N log_2 N) waktu, O(N log_2 N) alokasi sementara.
+- `fft_radix2_iterative`  : O(N log_2 N) waktu, O(N) ruang in-place setelah
+                            permutasi bit-reversal.
+- `fft_radix2_vectorized` : Algoritma butterfly Cooley-Tukey Radix-2 iteratif
+                            yang ditulis penuh dari nol menggunakan operasi
+                            slicing blok `reshape(-1, m)` pada log_2(N) tahap
+                            (TANPA `np.fft`/`scipy.fft`), mengeksekusi N = 65536
+                            sampel audio hanya dalam ~12 ms!
+
+--------------------------------------------------------------------------------
+6. PENERAPAN NYATA: PENGHILANGAN NOISE SINYAL SUARA BERBASIS FFT
+--------------------------------------------------------------------------------
+Sinyal ucapan manusia memiliki struktur spektral yang relatif jarang (energi
+terkonsentrasi pada nada dasar pitch dan pita forman tertentu), sedangkan derau
+lingkungan (angin kipas, derau latar keramaian, derau putih broadband) menyebar
+merata dengan magnitudo lebih rendah di sebagian besar bin frekuensi.
+
+Alur sistem pada `src/IMPLEMENTASI - (Fast Fourier Transform) Penghilangan Noise Sinyal Suara.py`:
+1. Membaca rekaman ucapan nyata `data/AUDIO - (Fast Fourier Transform) Ucapan Bersih.wav`
+   (16.000 Hz mono 16-bit PCM) dan mengambil segmen berenergi tertinggi
+   sepanjang N = 65.536 sampel (4.096 detik, tepat 2^16).
+2. Mensimulasikan dua skenario derau nyata:
+   - Skenario 1: Derau Mesin Kipas Angin (hum 50/100/150 Hz + broadband angin).
+   - Skenario 2: Derau Lingkungan Ramai (multitone latar + broadband ambient).
+3. Menerapkan Forward FFT mandiri -> menghitung M_bar dan ambang tau = gamma * M_bar
+   -> menerapkan filtrasi spektral (Hard & Soft Thresholding) -> IFFT mandiri
+   -> menyimpan berkas WAV sebelum/sesudah filter, tabel metrik CSV, dan 4
+   grafik terpisah di `visualisasi/`.
+
+--------------------------------------------------------------------------------
+7. ANALISIS HASIL EKSPERIMEN & VALIDASI NUMERIK
+--------------------------------------------------------------------------------
+(A) Hasil Implementasi Denoising Ucapan Nyata (N = 65.536, f_s = 16.000 Hz):
+    1. Derau Mesin Kipas Angin (SNR awal = 5.19 dB, r awal = 0.875, M_bar = 18.52):
+       - Hard Thresholding (gamma=1.35, tau=25.00):
+         SNR -> 7.05 dB (Delta SNR = +1.85 dB), r -> 0.901, 83.1% bin terpotong.
+       - Soft Thresholding (gamma=0.55, tau=10.19):
+         SNR -> 8.20 dB (Delta SNR = +3.01 dB), r -> 0.920, 33.0% bin terpotong.
+    2. Derau Lingkungan Ramai (SNR awal = 3.74 dB, r awal = 0.836, M_bar = 20.01):
+       - Hard Thresholding (gamma=1.35, tau=27.01):
+         SNR -> 5.82 dB (Delta SNR = +2.07 dB), r -> 0.873, 82.5% bin terpotong.
+       - Soft Thresholding (gamma=0.55, tau=11.00):
+         SNR -> 6.98 dB (Delta SNR = +3.24 dB), r -> 0.892, 30.7% bin terpotong.
+
+(B) Hasil Eksperimen Matematis Mandiri:
+    - Skenario 1 (Kompleksitas O(N^2) vs O(N log_2 N), N = 64..2048):
+      Pada N = 2048: DFT langsung = 2352.27 ms vs FFT Iteratif = 7.77 ms
+      (percepatan 302.7x murni Python!) vs FFT Vektorisasi = 0.43 ms
+      (percepatan > 5400x!), dengan galat maksimum 8.15e-11.
+    - Skenario 2 (Sensitivitas gamma in [0.25, 4.0] pada ucapan nyata):
+      * Hard Thresholding mencapai puncak Delta SNR di sekitar gamma = 1.50
+        (+1.88 hingga +2.32 dB), namun meluruh jika gamma > 2.5 karena mulai
+        memotong harmonik ucapan.
+      * Soft Thresholding mencapai puncak Delta SNR lebih tinggi (+2.92 hingga
+        +3.36 dB) pada gamma kecil (0.50 - 0.75) karena penyusutan kontinu
+        mengurangi derau di seluruh spektrum tanpa distorsi potongan mendadak.
+    - Skenario 3 (Butterfly & Parseval):
+      Galat dekomposisi X vs (E +/- W*O) = 8.88e-16; selisih Parseval = 0.00e+00
+      (N=32) dan 1.14e-13 (N=1024).
+
+(C) Perbandingan FFT Mandiri vs NumPy & SciPy (N = 256..65.536):
+    Pada N = 65.536:
+    - FFT Rekursif (Python murni)       : ~479.35 ms
+    - FFT Iteratif (Python murni)       : ~398.57 ms | err vs SciPy = 7.24e-13
+    - FFT Butterfly Vektorisasi Mandiri :  ~12.14 ms | err vs NumPy = 7.73e-13
+    - numpy.fft.fft / scipy.fft.fft     : ~2.77 ms / ~1.05 ms
+    - Verifikasi penuh pipeline denoising audio N=65.536 (Mandiri vs NumPy):
+      SNR identik (7.237501 dB vs 7.237501 dB), max |x_hat_mandiri - x_hat_numpy| = 4.44e-16!
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN, KETERBATASAN, & KESALAHAN UMUM (PITFALLS)
+--------------------------------------------------------------------------------
+Kelebihan FFT & Spectral Thresholding:
+- Sangat cepat (O(N log_2 N)), mampu memproses ratusan ribu sampel dalam
+  hitungan milidetik.
+- Struktur ambang berbasis M_bar sederhana, intuitif, tanpa memerlukan pelatihan
+  model eksternal, dan terbukti menaikkan SNR serta korelasi bentuk gelombang.
+
+Keterbatasan:
+- Algoritma Radix-2 murni mensyaratkan N = 2^m (bila tidak, perlu zero-padding
+  yang sedikit mengubah kisi frekuensi Delta_f).
+- Threshold global konstan di seluruh spektrum tidak mampu membedakan derau
+  berenergi sangat tinggi (mis. nada dengung kuat di atas tau) dari sinyal
+  ucapan, serta dapat menimbulkan artefak "musical noise" jika gamma terlalu
+  besar pada Hard Thresholding.
+
+Kesalahan Umum (Pitfalls):
+1. Memasukkan panjang sinyal bukan pangkat dua ke Radix-2 tanpa zero-padding.
+2. Akumulasi galat fase saat menghitung twiddle factor secara rekursif
+   (w *= w_langkah) untuk N sangat besar (N = 65536); menghitung sudut langsung
+   cos(-2*pi*k/m) + i*sin(-2*pi*k/m) memangkas galat ~1000x lebih kecil!
+3. Memilih faktor gamma terlalu besar (mis. gamma > 2.5): sinyal ucapan ikut
+   terpotong sehingga SNR justru turun (negatif Delta SNR).
+4. Lupa mengambil bagian riil (.real) atau mengabaikan simetri konjugat saat
+   memodifikasi spektrum secara tidak simetris sebelum IFFT.
+
+--------------------------------------------------------------------------------
+9. RINGKASAN CEPAT (CHEAT SHEET) & TANYA-JAWAB PRESENTASI
+--------------------------------------------------------------------------------
+CHEAT SHEET RUMUS:
+- Twiddle     : W_N^k = exp(-i*2*pi*k/N) = cos(2*pi*k/N) - i*sin(2*pi*k/N)
+- Butterfly   : X[k] = E[k] + W_N^k * O[k];  X[k+N/2] = E[k] - W_N^k * O[k]
+- IFFT        : x[n] = (1/N) * conj( FFT( conj(X[k]) ) )
+- Threshold   : M_bar = (1/N)*sum|X[k]|;   tau = gamma * M_bar
+- Hard Filter : X_fil[k] = X[k] jika |X[k]| >= tau, else 0
+- Soft Filter : X_fil[k] = max(|X[k]| - tau, 0) * exp(i * arg(X[k]))
+- SNR (dB)    : 10 * log10( sum(s^2) / sum((s - s_hat)^2) )
+
+PERTANYAAN EVALUASI & JAWABAN SINGKAT:
+Q1: Apakah hasil matematis FFT berbeda dengan DFT?
+A1: Tidak! Nilai matematisnya 100% sama. FFT hanyalah faktorisasi cerdas atas
+    perhitungan DFT yang memanfaatkan sifat simetri W_N^(k+N/2) = -W_N^k dan
+    periodisitas W_N^(2k) = W_(N/2)^k. Pada eksperimen kita, selisih maksimum
+    DFT vs FFT berada di orde 10^-13 hingga 10^-11 (presisi floating-point 64-bit).
+
+Q2: Mengapa `fft_radix2_vectorized` di library kita bisa memproses N = 65536
+    dalam ~12 ms padahal tidak memanggil `np.fft.fft`?
+A2: Karena algoritma butterfly Cooley-Tukey hanya terdiri dari log_2(65536) = 16
+    tahap iterasi. Pada tiap tahap, seluruh pasangan butterfly dapat dihitung
+    serentak dengan reshape(-1, m) dan operasi aritmetika array NumPy biasa
+    (penjumlahan, pengurangan, perkalian kompleks), sehingga loop Python hanya
+    berjalan 16 kali alih-alih 65536 * 16 kali!
+
+Q3: Mengapa Soft Thresholding menghasilkan Delta SNR lebih tinggi dibandingkan
+    Hard Thresholding pada gamma kecil (0.50 - 0.75)?
+A3: Pada Hard Thresholding, bin di atas tau dibiarkan tetap mengandung seluruh
+    komponen deraunya, sedangkan bin tepat di bawah tau dipotong drastis ke nol.
+    Pada Soft Thresholding, magnitudo setiap bin di atas tau disusutkan secara
+    kontinu sebesar tau (shrinkage) sambil mempertahankan fasenya, sehingga
+    derau latar yang menumpang pada pita ucapan juga ikut diredam dengan halus.
+
+Q4: Mengapa IFFT bisa dihitung memakai fungsi Forward FFT yang sama?
+A4: Dengan mengonjugasi spektrum masukan X -> conj(X), menerapkan Forward FFT
+    (eksponen -i), lalu mengonjugasi ulang hasilnya dan membagi N, tanda eksponen
+    berubah menjadi +i sehingga identik persis dengan rumus definisi IDFT.
+================================================================================

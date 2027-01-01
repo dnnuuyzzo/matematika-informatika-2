@@ -1,0 +1,12 @@
+skenario,parameter,hasil_terukur,catatan
+Skenario 1 - Kompleksitas N=64,"N=64, N^2=4096, N*log2(N)=384","DFT=2.432 ms, FFT_itr=0.167 ms, FFT_vec=0.1308 ms",Speedup_itr=14.5x; max_err=2.284e-13
+Skenario 1 - Kompleksitas N=128,"N=128, N^2=16384, N*log2(N)=896","DFT=9.984 ms, FFT_itr=0.393 ms, FFT_vec=0.1793 ms",Speedup_itr=25.4x; max_err=8.300e-13
+Skenario 1 - Kompleksitas N=256,"N=256, N^2=65536, N*log2(N)=2048","DFT=54.942 ms, FFT_itr=1.149 ms, FFT_vec=0.2683 ms",Speedup_itr=47.8x; max_err=2.160e-12
+Skenario 1 - Kompleksitas N=512,"N=512, N^2=262144, N*log2(N)=4608","DFT=163.833 ms, FFT_itr=1.623 ms, FFT_vec=0.2333 ms",Speedup_itr=100.9x; max_err=9.237e-12
+Skenario 1 - Kompleksitas N=1024,"N=1024, N^2=1048576, N*log2(N)=10240","DFT=623.041 ms, FFT_itr=4.017 ms, FFT_vec=0.3496 ms",Speedup_itr=155.1x; max_err=3.119e-11
+Skenario 1 - Kompleksitas N=2048,"N=2048, N^2=4194304, N*log2(N)=22528","DFT=2600.327 ms, FFT_itr=8.006 ms, FFT_vec=0.4588 ms",Speedup_itr=324.8x; max_err=8.151e-11
+Skenario 2 - Sensitivitas White Noise,"SNR_awal=5.19 dB, gamma in [0.25, 4.0]",Hard opt g=1.50 (dSNR=+2.05 dB); Soft opt g=0.50 (dSNR=+3.11 dB),Bin terpotong saat Hard opt: 86.2%
+Skenario 2 - Sensitivitas Derau Kipas,"SNR_awal=5.19 dB, gamma in [0.25, 4.0]",Hard opt g=1.50 (dSNR=+1.88 dB); Soft opt g=0.50 (dSNR=+2.92 dB),Bin terpotong saat Hard opt: 86.1%
+Skenario 2 - Sensitivitas Derau Keramaian,"SNR_awal=3.74 dB, gamma in [0.25, 4.0]",Hard opt g=1.50 (dSNR=+2.32 dB); Soft opt g=0.75 (dSNR=+3.36 dB),Bin terpotong saat Hard opt: 86.0%
+Skenario 3 - Butterfly N=32,x[n] = 1.4 cos(2pi*3n/32) + 0.9 sin(2pi*7n/32),galat_butterfly=8.882e-16; E_t=44.320000,Selisih Parseval=0.000e+00 (Valid=True)
+Skenario 3 - Parseval N=1024,Sinyal acak Gaussian N=1024,E_t=1002.695202; E_f/N=1002.695202,Selisih Parseval=1.137e-13 (Valid=True)
