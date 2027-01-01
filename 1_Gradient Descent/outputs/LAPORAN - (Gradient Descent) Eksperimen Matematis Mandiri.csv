@@ -1,0 +1,12 @@
+Eksperimen,Konfigurasi,Hasil_R2,Status
+ZScore_vs_Raw,Raw_alpha_0.05,,Divergen
+ZScore_vs_Raw,Raw_alpha_1e-5,-18.250871152695527,Konvergen_Lambat
+ZScore_vs_Raw,ZScore_alpha_0.05,0.815544828065108,Konvergen_Optimal
+Learning_Rate,alpha=0.01,0.2505745517331425,Konvergen
+Learning_Rate,alpha=0.05,0.7916140585398325,Konvergen
+Learning_Rate,alpha=0.50,0.8155448280651081,Konvergen
+Learning_Rate,alpha=0.95,0.7916140585398327,Konvergen
+Learning_Rate,alpha=1.02,,Divergen
+Optimizer_2D,Batch GD (alpha=0.08),1.6593551783586823e-08,60_iter
+Optimizer_2D,"Momentum (alpha=0.08, beta=0.8)",2.7377360801376747e-05,60_iter
+Optimizer_2D,Adam (alpha=0.35),0.0006854745397786322,60_iter

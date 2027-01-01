@@ -1,0 +1,165 @@
+================================================================================
+CATATAN PEMBELAJARAN & PERSIAPAN PRESENTASI: GRADIENT DESCENT (REGRESI LINEAR)
+================================================================================
+
+1. PENGERTIAN DAN KONSEP DASAR
+--------------------------------------------------------------------------------
+Gradient Descent adalah algoritma optimisasi iteratif orde pertama yang digunakan
+untuk mencari nilai minimum suatu fungsi tujuan (loss/cost function) dengan cara
+melangkah secara bertahap searah negatif gradiennya.
+
+Dalam studi kasus prediksi harga emas menggunakan Regresi Linear Sederhana:
+- Model Regresi Linear memetakan variabel bebas waktu (indeks hari ke-n) ke
+  variabel target harga emas (Rupiah per gram) melalui garis lurus y_hat = w*x + b.
+- Fungsi biaya yang diminimalkan adalah Mean Squared Error (MSE), yang berbentuk
+  kurva parabola konveks terhadap parameter bobot (w) dan bias (b).
+- Gradient Descent memperbarui parameter w dan b secara berulang hingga gradien
+  mendekati nol dan nilai MSE mencapai minimum global.
+
+
+2. RUMUS-RUMUS MATEMATIS PENTING
+--------------------------------------------------------------------------------
+a. Konversi Harga Emas (USD/troy ounce ke Rupiah/gram):
+     Harga_{Rp/gram} = (Harga_{USD/oz} * Kurs_{USD/IDR}) / 31.1035
+
+b. Normalisasi Z-Score:
+     x_bar = (1 / n) * sum_{i=1}^n x_i
+     sigma = sqrt( (1 / n) * sum_{i=1}^n (x_i - x_bar)^2 )
+     x_norm = (x - x_bar) / sigma
+
+c. Model Regresi Linear:
+     y_hat_i = w * x_i + b
+
+d. Fungsi Biaya Mean Squared Error (MSE):
+     MSE(w, b) = (1 / n) * sum_{i=1}^n (y_i - y_hat_i)^2
+
+e. Turunan Parsial (Gradien) MSE terhadap w dan b:
+     dMSE / dw = (2 / n) * sum_{i=1}^n (y_hat_i - y_i) * x_i
+     dMSE / db = (2 / n) * sum_{i=1}^n (y_hat_i - y_i)
+
+f. Aturan Pembaruan Batch Gradient Descent:
+     w_{t+1} = w_t - alpha * (dMSE / dw)
+     b_{t+1} = b_t - alpha * (dMSE / db)
+
+g. Denormalisasi Prediksi ke Skala Rupiah/gram:
+     y_hat_Rp = y_hat_norm * sigma_y + y_bar
+
+h. Koefisien Determinasi (R^2):
+     R^2 = 1 - [ sum_{i=1}^n (y_i - y_hat_i)^2 / sum_{i=1}^n (y_i - y_bar)^2 ]
+
+
+3. PENJELASAN SETIAP SIMBOL DALAM RUMUS
+--------------------------------------------------------------------------------
+- n         : Jumlah observasi data (pada studi kasus ini n = 100 hari).
+- x_i       : Indeks waktu numerik ke-i (Hari_ke = 0 s.d. 155 sejak 28 Agu 2025).
+- y_i       : Nilai aktual harga emas per gram (Rupiah/gram).
+- y_hat_i   : Nilai prediksi harga emas oleh model regresi linear.
+- x_bar, y_bar : Nilai rata-rata (mean) variabel input dan target.
+- sigma     : Standar deviasi populasi data.
+- x_norm    : Nilai input setelah distandardisasi Z-score (mean=0, std=1).
+- w         : Bobot (weight / kemiringan garis regresi).
+- b         : Bias (intercept / pergeseran vertikal garis).
+- alpha     : Learning rate (ukuran langkah pembaruan parameter).
+- R^2       : Proporsi variasi data aktual yang mampu dijelaskan oleh model.
+- 31.1035   : Faktor konversi massa 1 troy ounce = 31,1035 gram.
+
+
+4. ISTILAH-ISTILAH TEKNIS PENTING
+--------------------------------------------------------------------------------
+- Batch Gradient Descent : Varian GD yang menghitung gradien menggunakan seluruh
+                           data pelatihan pada setiap iterasi (1 epoch).
+- Normalisasi Z-Score    : Transformasi data agar berpusat di 0 dan berskala 1;
+                           krusial agar permukaan MSE tidak lonjong ekstrem.
+- Learning Rate (alpha)  : Hiperparameter pengatur besar langkah; dibatasi oleh
+                           syarat stabilitas kuadratik alpha < 2 / L.
+- Konvergensi            : Kondisi ketika loss dan parameter stabil di titik
+                           minimum (gradien mendekati 0).
+- Divergensi             : Kondisi ketika alpha terlalu besar sehingga nilai loss
+                           justru membesar/meledak menuju tak hingga.
+- Data Leakage           : Kebocoran statistik data uji ke data latih apabila mean
+                           dan std dihitung sebelum pembagian train-test.
+- Baseline Model         : Model sederhana sebagai acuan awal sebelum memakai model
+                           deret waktu yang lebih kompleks.
+
+
+5. CARA KERJA ALGORITMA / METODE
+--------------------------------------------------------------------------------
+1) Muat data historis harga emas (Open, High, Low, Close, Adj Close, Volume) dan
+   konversi Adj Close (USD/oz) ke Rupiah per gram memakai kurs USD/IDR.
+2) Bersihkan data (periksa missing values, duplikat, tipe numerik, dan deteksi
+   outlier IQR tanpa menghapus lonjakan pasar yang valid).
+3) Ubah kolom tanggal menjadi indeks hari numerik (Hari_ke = 0, 3, ..., 155).
+4) Hitung mean dan standar deviasi lalu lakukan normalisasi Z-score.
+5) Inisialisasi w = 0 dan b = 0, tentukan alpha (misal 0.05) dan jumlah epoch.
+6) Pada setiap epoch: hitung prediksi y_hat, hitung gradien dMSE/dw dan dMSE/db,
+   lalu perbarui w dan b dengan aturan Gradient Descent.
+7) Evaluasi model dengan menghitung MSE dan R^2 pada skala Rupiah/gram serta uji
+   validasi 80% data latih / 20% data uji.
+8) Untuk memprediksi tanggal baru, ubah tanggal menjadi Hari_ke, normalkan dengan
+   mean/std pelatihan, hitung y_hat_norm, lalu denormalisasi ke Rupiah/gram.
+
+
+6. KARAKTERISTIK DAN KEGUNAAN METODE
+--------------------------------------------------------------------------------
+- Fungsi biaya MSE pada Regresi Linear bersifat konveks global, artinya hanya
+  memiliki satu minimum global sehingga Gradient Descent yang stabil dijamin
+  menuju solusi optimal yang sama dengan Ordinary Least Squares (OLS).
+- Ketika x dan y sama-sama dinormalisasi Z-score, bobot optimal w bernilai
+  sama persis dengan koefisien korelasi Pearson r(x, y), dan R^2 = w^2.
+- Sangat cocok untuk memodelkan tren jangka panjang harga komoditas dan menjadi
+  fondasi bagi metode optimisasi pembelajaran mesin yang lebih besar (SGD,
+  Momentum, Adam, hingga Neural Network).
+
+
+7. CONTOH SEDERHANA PENERAPAN RUMUS
+--------------------------------------------------------------------------------
+Misalkan setelah normalisasi Z-score diperoleh:
+  x_bar = 80.01 hari, sigma_x = 46.1847 hari
+  y_bar = Rp 1,526,472, sigma_y = Rp 148,017
+  Hasil pelatihan Gradient Descent: w = 0.903075, b = 0
+
+Ingin memprediksi harga emas pada 1 Mei 2026 (Hari_ke = 246):
+1) Normalisasi input:
+     x_norm = (246 - 80.01) / 46.1847 = 3.59405
+2) Prediksi ternormalisasi:
+     y_hat_norm = 0.903075 * 3.59405 + 0 = 3.24570
+3) Denormalisasi ke Rupiah/gram:
+     y_hat = 3.24570 * 148,017 + 1,526,472 = Rp 2,006,888 / gram
+
+
+8. KELEBIHAN DAN KETERBATASAN METODE
+--------------------------------------------------------------------------------
+Kelebihan:
+- Sederhana, transparan secara matematis, dan mudah dijelaskan langkah per langkah.
+- Tidak memerlukan inversi matriks (X^T X)^(-1), sehingga hemat memori pada fitur
+  berdimensi sangat besar dibanding metode Normal Equation langsung.
+- Dengan normalisasi Z-score, konvergensi tercapai sangat cepat (kurang dari 100
+  epoch dengan alpha = 0.05).
+
+Keterbatasan:
+- Regresi Linear hanya membentuk garis lurus sehingga meratakan fluktuasi tajam
+  harian dan tidak dapat menangkap pola non-linear atau volatilitas tinggi.
+- Hanya memakai satu fitur waktu sehingga faktor eksternal (inflasi, suku bunga,
+  sentimen pasar) belum ikut dimodelkan.
+- Pemilihan learning rate alpha sangat sensitif: tanpa Z-score, alpha = 0.05
+  langsung divergen karena kelengkungan fungsi biaya yang sangat curam.
+
+
+9. HAL-HAL PENTING SAAT MENJELASKAN KEPADA DOSEN
+--------------------------------------------------------------------------------
+1) Mengapa harus Z-score sebelum Gradient Descent?
+   Karena nilai Hari_ke (0..155) menghasilkan konstanta kelengkungan L = 2*mean(x^2)
+   sekitar 17.070, sehingga alpha = 0.05 melanggar batas stabilitas alpha < 2/L.
+   Setelah Z-score, mean(x_norm^2) = 1 sehingga L = 2 dan batas aman menjadi
+   alpha < 1.0!
+2) Mengapa bobot w sekitar 0.9031 dan bias b mendekati 0?
+   Karena kedua variabel dinormalisasi Z-score (mean=0, std=1), maka garis regresi
+   terbaik pasti melewati titik (0, 0) dan kemiringannya w tepat sama dengan
+   korelasi Pearson r(x, y) = 0.9031, dengan R^2 = r^2 = 0.8155!
+3) Mengapa MSE terlihat sangat besar (~4 miliar)?
+   Karena satuan MSE adalah kuadrat dari Rupiah (Rp^2). Jika diakarkan (RMSE),
+   besarnya sekitar Rp 63.571 per gram (~4,1% dari rata-rata harga Rp 1,526 juta).
+4) Bagaimana validasi kebenaran implementasi?
+   Selisih bobot w hasil Batch Gradient Descent mandiri terhadap solusi analitik
+   eksak scikit-learn LinearRegression adalah ~0 (presisi mesin ~10^-15).
+================================================================================

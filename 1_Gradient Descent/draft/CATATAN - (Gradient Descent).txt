@@ -1,0 +1,233 @@
+================================================================================
+CATATAN LENGKAP MATERI: GRADIENT DESCENT (METODE PENURUNAN GRADIEN)
+Mata Kuliah : Matematika Informatika 2
+Folder      : 1_Gradient Descent
+================================================================================
+
+--------------------------------------------------------------------------------
+1. PENGERTIAN & INTUISI DASAR
+--------------------------------------------------------------------------------
+Gradient Descent adalah algoritma optimisasi iteratif orde pertama yang digunakan
+untuk mencari titik minimum lokal (atau minimum global pada fungsi konveks) dari
+suatu fungsi objektif terdiferensialkan f(theta) atau fungsi biaya J(w, b).
+
+Intuisi Geometris:
+Bayangkan seorang pendaki berada di lereng gunung berkabut yang ingin turun ke
+dasar lembah terendah. Pada posisi saat ini, ia merasakan kemiringan tanah di
+sekitar kakinya. Vektor gradien (nabla f) selalu menunjuk ke arah kenaikan
+paling curam (steepest ascent). Oleh karena itu, untuk turun secepat mungkin,
+ia melangkah ke arah berlawanan dari gradien (-nabla f) sejauh ukuran langkah
+tertentu yang disebut learning rate (alpha). Proses ini diulang terus hingga
+kemiringan tanah mendekati nol (dasar lembah tercapai).
+
+--------------------------------------------------------------------------------
+2. RUMUS-RUMUS PENTING
+--------------------------------------------------------------------------------
+A. Aturan Pembaruan Umum (1D dan N-Dimensi):
+   - 1D : x_{t+1} = x_t - alpha * f'(x_t)
+   - ND : theta_{t+1} = theta_t - alpha * nabla f(theta_t)
+
+B. Syarat Kestabilan & Konvergensi (Fungsi L-Smooth Konveks):
+   Jika ||nabla f(x) - nabla f(y)|| <= L ||x - y|| (dengan L = maks |f''(x)|):
+   - Syarat konvergensi : 0 < alpha < 2 / L
+   - Langkah optimal 1D kuadratik: alpha* = 1 / L
+   - Jika alpha > 2 / L : iterasi berosilasi membesar dan DIVERGEN.
+
+C. Standardisasi Fitur (Z-Score):
+   z_{ij} = (x_{ij} - mu_j) / sigma_j
+   dengan mu_j = (1/m) * sum(x_{ij}), sigma_j = sqrt((1/m) * sum((x_{ij} - mu_j)^2))
+
+D. Fungsi Aktivasi & Turunannya:
+   - Sigmoid : sigma(z) = 1 / (1 + e^(-z)),   sigma'(z) = sigma(z) * (1 - sigma(z))
+   - ReLU    : ReLU(z) = max(0, z),           ReLU'(z) = 1 (z > 0), 0 (z <= 0)
+   - Tanh    : tanh(z) = (e^z - e^(-z)) / (e^z + e^(-z)),  tanh'(z) = 1 - tanh^2(z)
+
+E. Fungsi Biaya (Loss Function):
+   - Binary Cross-Entropy (BCE) + Regularisasi L2 (Ridge):
+     J(w, b) = -(1/m) * sum_{i=1}^{m} [y_i ln(y_hat_i) + (1 - y_i) ln(1 - y_hat_i)]
+               + (lambda / (2m)) * ||w||_2^2
+   - Mean Squared Error (MSE):
+     J_MSE(w, b)  = (1/m)  * sum_{i=1}^{m} (y_hat_i - y_i)^2
+     J_half(w, b) = (1/2m) * sum_{i=1}^{m} (y_hat_i - y_i)^2 + (lambda / (2m)) * ||w||_2^2
+
+F. Gradien Analitik Regresi Logistik (BCE + L2) & Regresi Linear (Half-MSE + L2):
+   nabla_w J = (1/m) * X^T (y_hat - y) + (lambda / m) * w
+   dJ / db   = (1/m) * sum_{i=1}^{m} (y_hat_i - y_i)
+   (Catatan: untuk logistik y_hat = sigma(Xw + b); untuk linear y_hat = Xw + b)
+
+G. Gradien Numerik Beda Hingga Pusat (untuk Verifikasi / Fungsi Tanpa Turunan Tertutup):
+   (nabla f(x))_j ≈ (f(x + h * e_j) - f(x - h * e_j)) / (2h),   galat O(h^2)
+
+H. Varian Optimizer Lanjutan:
+   1) Momentum (EMA kecepatan):
+      v_t         = beta * v_{t-1} + (1 - beta) * g_t
+      theta_{t+1} = theta_t - alpha * v_t
+   2) Adam (Adaptive Moment Estimation):
+      m_t         = beta1 * m_{t-1} + (1 - beta1) * g_t
+      v_t         = beta2 * v_{t-1} + (1 - beta2) * (g_t (o) g_t)
+      m_hat_t     = m_t / (1 - beta1^t)
+      v_hat_t     = v_t / (1 - beta2^t)
+      theta_{t+1} = theta_t - alpha * m_hat_t / (sqrt(v_hat_t) + eps)
+
+I. Metrik Evaluasi Klasifikasi Biner:
+   - Accuracy  = (TP + TN) / (TP + TN + FP + FN)
+   - Precision = TP / (TP + FP)
+   - Recall    = TP / (TP + FN)
+   - F1-Score  = 2 * (Precision * Recall) / (Precision + Recall)
+   - ROC AUC   = Probabilitas skor sampel positif mengungguli skor sampel negatif.
+
+--------------------------------------------------------------------------------
+3. PENJELASAN SIMBOL & NOTASI MATEMATIS
+--------------------------------------------------------------------------------
+- theta, w, b : Parameter model (w = vektor bobot berdimensi n, b = skalar bias).
+- X           : Matriks fitur berukuran m x n (m = jumlah sampel, n = jumlah fitur).
+- y, y_hat    : Label aktual (target) dan nilai/probabilitas prediksi model.
+- z           : Skor linear (logit) z = w^T x + b sebelum aktivasi.
+- J(w, b)     : Nilai fungsi biaya (cost/loss function) yang hendak diminimalkan.
+- nabla f     : Vektor gradien berisi seluruh turunan parsial [df/dx1, ..., df/dxn]^T.
+- g_t         : Vektor gradien pada iterasi ke-t.
+- alpha       : Learning rate (laju pembelajaran), konstanta positif pengatur langkah.
+- lambda      : Koefisien regularisasi L2 untuk membatasi besar norma bobot ||w||_2.
+- L           : Konstanta Lipschitz gradien (batas atas kelengkungan maksimum fungsi).
+- kappa       : Bilangan kondisi (condition number) L / mu; makin besar, lembah makin pipih.
+- beta        : Koefisien peluruhan momentum (umumnya 0.9).
+- beta1,beta2 : Koefisien peluruhan momen pertama (0.9) dan kedua (0.999) pada Adam.
+- eps         : Konstanta kecil (1e-8) untuk mencegah pembagian dengan nol pada Adam.
+- ||w||_2     : Norma Euclidean (L2) vektor bobot = sqrt(w_1^2 + ... + w_n^2).
+
+--------------------------------------------------------------------------------
+4. ISTILAH TEKNIS PENTING
+--------------------------------------------------------------------------------
+- Learning Rate (alpha) : Hiperparameter ukuran langkah pembaruan parameter.
+- Epoch                 : Satu lintasan penuh melewati seluruh m sampel pelatihan.
+- Konveks (Convex)      : Fungsi berbentuk "mangkuk" yang menjamin setiap minimum
+                          lokal sekaligus merupakan minimum global (mis. MSE & BCE).
+- Non-Konveks           : Fungsi dengan banyak lembah lokal dan titik pelana (mis.
+                          jaringan saraf dalam / deep neural network).
+- Feature Scaling       : Penyetaraan skala fitur (mis. Z-score) agar kontur fungsi
+                          biaya lebih simetris (mendekati lingkaran) sehingga konvergen cepat.
+- Ill-Conditioned       : Kontur elips sangat pipih (kappa besar) yang memicu
+                          osilasi zigzag pada Batch GD standar.
+- Regularisasi L2       : Penambahan penalti (lambda / 2m) ||w||_2^2 untuk mencegah
+                          overfitting dan menjaga stabilitas numerik bobot.
+- Saddle Point          : Titik stasioner (gradien = 0) yang bukan minimum maupun
+                          maksimum (naik di satu arah, turun di arah lain).
+- Gradient Checking     : Verifikasi gradien analitik terhadap beda hingga pusat.
+
+--------------------------------------------------------------------------------
+5. CARA KERJA ALGORITMA (LANGKAH DEMI LANGKAH)
+--------------------------------------------------------------------------------
+1. Pra-pemrosesan : Lakukan standardisasi fitur Z-score pada data latih (dan
+                    terapkan mu, sigma yang sama ke data uji).
+2. Inisialisasi   : Tetapkan bobot awal w^(0) (nol atau acak kecil), bias b^(0) = 0,
+                    serta state optimizer (v = 0 untuk Momentum; m = 0, v = 0 untuk Adam).
+3. Iterasi t = 1..T:
+   a. Forward Pass: Hitung skor linear z = X w + b dan prediksi y_hat = sigma(z)
+                    (untuk logistik) atau y_hat = z (untuk linear).
+   b. Hitung Biaya: Evaluasi J(w, b) untuk memantau penurunan loss.
+   c. Hitung Gradien: Hitung nabla_w J dan dJ/db (pada seluruh data untuk Batch GD,
+                    subset untuk Mini-Batch, atau 1 sampel untuk SGD).
+   d. Update Parameter: Perbarui w dan b menggunakan aturan GD, Momentum, atau Adam.
+   e. Cek Berhenti: Hentikan jika ||nabla J|| <= toleransi atau iterasi maksimum tercapai.
+4. Evaluasi       : Uji model pada data uji memakai metrik akurasi, F1, ROC AUC, atau MSE.
+
+--------------------------------------------------------------------------------
+6. KARAKTERISTIK & KEGUNAAN
+--------------------------------------------------------------------------------
+Varian Utama:
+- Batch GD      : Gradien akurat & mulus di setiap iterasi, tetapi lambat per
+                  langkah untuk dataset sangat besar (jutaan baris).
+- Stochastic GD : Pembaruan cepat per 1 sampel, berisik (noisy), namun derau
+                  membantu keluar dari minimum lokal dangkal.
+- Mini-Batch GD : Kompromi terbaik (ukuran batch 32-256), ramah vektorisasi GPU/CPU.
+- Momentum      : Meredam osilasi melintang lembah elips & mempercepat arah lembah.
+- Adam          : Menyesuaikan learning rate secara adaptif per parameter memakai
+                  estimasi momen pertama & kedua.
+
+Kegunaan Nyata:
+- Pelatihan Regresi Linear, Regresi Logistik, Support Vector Machine, dan seluruh
+  arsitektur Deep Learning (CNN, Transformer, LLM).
+- Optimisasi parameter model fisika, ekonomi, kendali otomatis, dan pemrosesan citra.
+
+--------------------------------------------------------------------------------
+7. CONTOH PERHITUNGAN MANUAL SEDERHANA
+--------------------------------------------------------------------------------
+Contoh A — Optimisasi Kuadratik 1D:
+  Fungsi : f(x) = (x - 3)^2 + 2  ==>  f'(x) = 2(x - 3),  L = 2,  x* = 3.
+  Diketahui x_0 = -1.0 dan alpha = 0.2:
+  - Iterasi 1:
+    f'(-1.0) = 2(-1.0 - 3) = -8.0
+    x_1      = -1.0 - 0.2 * (-8.0) = -1.0 + 1.6 = 0.6
+    f(0.6)   = (0.6 - 3)^2 + 2 = 5.76 + 2 = 7.76  (turun dari f(-1) = 18.0)
+  - Iterasi 2:
+    f'(0.6)  = 2(0.6 - 3) = -4.8
+    x_2      = 0.6 - 0.2 * (-4.8) = 0.6 + 0.96 = 1.56
+    f(1.56)  = (1.56 - 3)^2 + 2 = 2.0736 + 2 = 4.0736
+  Bandingkan jika alpha = 1.05 (> 2/L = 1.0):
+  - x_1 = -1.0 - 1.05 * (-8.0) = +7.4  (|x_1 - 3| = 4.4 > 4.0 -> MELEDAK/DIVERGEN!)
+
+Contoh B — Satu Iterasi Logistic Regression (4 sampel):
+  X = [1, 2, 3, 4],  y = [0, 0, 1, 1],  w_0 = 0, b_0 = 0, alpha = 0.1.
+  - Forward : z_i = 0 => y_hat_i = sigma(0) = 0.5 untuk semua i.
+  - Loss    : J_0 = -ln(0.5) = 0.693147.
+  - Residu  : (y_hat - y) = [+0.5, +0.5, -0.5, -0.5].
+  - Gradien :
+    dJ/dw = (1/4) * (0.5*1 + 0.5*2 - 0.5*3 - 0.5*4) = (1/4) * (-2.0) = -0.5
+    dJ/db = (1/4) * (0.5 + 0.5 - 0.5 - 0.5) = 0.0
+  - Update  :
+    w_1 = 0 - 0.1 * (-0.5) = +0.05
+    b_1 = 0 - 0.1 * (0.0)  =  0.00
+  Loss turun dari 0.693147 menjadi 0.670488 hanya dalam satu langkah!
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN & KETERBATASAN
+--------------------------------------------------------------------------------
+Kelebihan:
+1. Skalabel untuk dimensi sangat tinggi (ribuan hingga miliaran parameter),
+   kompleksitas memori & waktu per langkah hanya O(n) (tanpa invers matriks Hessian
+   O(n^3) seperti Metode Newton).
+2. Berlaku umum untuk berbagai jenis fungsi biaya yang terdiferensialkan.
+3. Mudah digabungkan dengan teknik modern (regularisasi, mini-batch, Momentum, Adam).
+
+Keterbatasan & Solusi:
+1. Sangat sensitif terhadap learning rate (terlalu kecil -> lambat; terlalu besar
+   -> divergen). Solusi: learning rate schedule, line search, atau Adam.
+2. Lambat pada masalah ill-conditioned (skala fitur tidak seragam). Solusi: wajib
+   melakukan Feature Scaling (Z-score) dan memakai Momentum/Adam.
+3. Pada fungsi non-konveks dapat terjebak di minimum lokal atau melambat di titik
+   pelana. Solusi: inisialisasi yang baik, SGD/Mini-Batch, Momentum, multi-start.
+4. Hanya menggunakan informasi turunan pertama (konvergensi linear), kalah cepat
+   di sekitar minimum dibanding metode kuasi-Newton (L-BFGS) pada masalah kecil-menengah.
+
+--------------------------------------------------------------------------------
+9. POIN PENTING PRESENTASI & ANTISIPASI TANYA JAWAB DOSEN
+--------------------------------------------------------------------------------
+Q1: Mengapa pembaruan bobot memakai tanda MINUS (- alpha * nabla f), bukan PLUS?
+A1: Karena vektor gradien nabla f secara matematis menunjuk ke arah kenaikan fungsi
+    tercuram (directional derivative maksimum). Untuk meminimalkan fungsi biaya, kita
+    harus bergerak ke arah berlawanan (-nabla f). (Tanda plus disebut Gradient Ascent).
+
+Q2: Kapan tepatnya Gradient Descent menjadi divergen pada fungsi kuadratik?
+A2: Pada f(x) = (x - 3)^2 + 2, f''(x) = L = 2, sehingga galat mengikuti relasi
+    e_{t+1} = (1 - 2*alpha) * e_t. Agar |1 - 2*alpha| < 1, wajib 0 < alpha < 2/L = 1.0.
+    Saat alpha = 1.05 > 1.0, faktor amplifikasi = -1.1 sehingga |e_t| tumbuh eksponensial.
+
+Q3: Mengapa Logistic Regression tidak memakai MSE sebagai fungsi biaya?
+A3: Jika MSE digabungkan dengan fungsi non-linear sigmoid, permukaan fungsi biayanya
+    menjadi NON-KONVEKS (banyak lembah lokal) dan gradien melemah akibat faktor
+    sigma'(z) yang sangat kecil saat z ekstrem (vanishing gradient). Binary Cross-Entropy
+    menjamin permukaan biaya KONVEKS terhadap (w, b) dan menyederhanakan gradien
+    menjadi bentuk bersih (1/m) X^T (y_hat - y).
+
+Q4: Mengapa Feature Scaling (Z-score) sangat krusial bagi Gradient Descent?
+A4: Tanpa scaling, fitur berskala besar (mis. 100-200) menghasilkan gradien jauh lebih
+    besar daripada fitur berskala kecil (0-1). Kontur fungsi biaya menjadi elips pipih
+    (kappa besar), memaksa learning rate sangat kecil dan menyebabkan lintasan zigzag.
+
+Q5: Mengapa hasil Manual GD sedikit lebih lambat waktunya dibanding SciPy BFGS / Sklearn?
+A5: Manual GD ditulis dalam Python murni (loop eksplisit) sebagai pembuktian transparan
+    rumus matematis dan hanya menggunakan orde pertama. SciPy BFGS & Sklearn L-BFGS
+    menggunakan implementasi C/Fortran terkompilasi serta pendekatan kurvatur orde
+    kedua (kuasi-Newton). Namun hasil bobot dan nilai loss keduanya identik hingga
+    presisi desimal tinggi, membuktikan kebenaran rumus implementasi mandiri!
+================================================================================
