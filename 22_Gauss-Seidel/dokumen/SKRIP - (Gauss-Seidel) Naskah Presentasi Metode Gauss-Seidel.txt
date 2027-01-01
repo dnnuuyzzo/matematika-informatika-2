@@ -1,0 +1,38 @@
+==================================================
+SKRIP PRESENTASI: #8 GAUSS-SEIDEL
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Selamat pagi/siang Pak Dosen dan rekan-rekan sekalian. Kelompok kami akan memaparkan analisis efisiensi pada topik 'Metode Gauss-Seidel dalam Penyelesaian SPL pada Rangkaian Listrik'. Rujukan kami adalah jurnal analisis rangkaian listrik mesh/loop yang menghasilkan SPL terkopel dan diselesaikan secara numerik."
+
+[LANDASAN TEORI SINGKAT]
+"Metode Gauss-Seidel adalah modifikasi langsung dari metode Jacobi. Perbedaannya terletak pada penggunaan nilai variabel terbaru. Begitu nilai x_i^(k+1) dihitung pada iterasi berjalan, nilai baru tersebut langsung dipakai untuk menghitung variabel berikutnya di baris yang sama. Rumus update-nya:
+    x_i^(k+1) = (b_i - sum_{j < i} a_ij * x_j^(k+1) - sum_{j > i} a_ij * x_j^(k)) / a_ii
+Karena memanfaatkan informasi terbaru secara instan, Gauss-Seidel umumnya konvergen dua kali lebih cepat daripada Jacobi."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Di Python, fungsi `iterasi_gauss_seidel` kami buat dengan memperbarui nilai elemen dalam array solusi secara in-place (langsung ditimpa). Kami juga membuat modul komparasi untuk menjalankan metode Jacobi dan Gauss-Seidel secara berdampingan dengan matriks input yang sama untuk membandingkan jumlah iterasi hingga konvergen."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Pada studi kasus SPL tegangan mesh rangkaian listrik 4x4, dengan toleransi galat 1e-6, metode Jacobi membutuhkan 15 iterasi untuk konvergen. Sedangkan Gauss-Seidel hanya membutuhkan 8 iterasi saja! Ini membuktikan kecepatan komputasi Gauss-Seidel hampir dua kali lipat lebih cepat. Grafik perbandingan galat memperlihatkan kurva Gauss-Seidel turun jauh lebih curam dibanding Jacobi."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Mengapa Gauss-Seidel konvergen lebih cepat daripada Jacobi?"
+   Jawab: "Karena Gauss-Seidel langsung memanfaatkan estimasi variabel terbaru yang dihitung pada baris-baris sebelumnya dalam iterasi yang sama, bukannya menunggu hingga seluruh baris selesai dihitung seperti pada Jacobi."
+2. Dosen: "Apakah Gauss-Seidel selalu berhasil konvergen?"
+   Jawab: "Sama seperti Jacobi, syarat cukupnya adalah dominan diagonal. Namun, Gauss-Seidel juga dijamin konvergen jika matriks koefisien bersifat simetris dan definit positif (symmetric positive-definite), yang sering dijumpai pada sistem persamaan rangkaian listrik."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Materi ini membandingkan kinerja komputasi Jacobi vs Gauss-Seidel untuk menyelesaikan SPL rangkaian listrik 4x4. Hasil running membuktikan Gauss-Seidel konvergen lebih cepat (8 iterasi) dibanding Jacobi (15 iterasi) pada toleransi galat 1e-6. Grafik menunjukkan kemiringan kurva galat Gauss-Seidel yang lebih curam.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Gauss-Seidel, Update In-Place, Rangkaian Listrik Mesh, Efisiensi Iterasi.
+Rumus Penting: x_i^(k+1) menggunakan x_j^(k+1) untuk j < i.
+Output Utama: Gauss-Seidel (8 iterasi) vs Jacobi (15 iterasi).

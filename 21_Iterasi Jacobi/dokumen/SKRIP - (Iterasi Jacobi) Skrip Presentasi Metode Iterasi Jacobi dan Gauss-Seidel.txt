@@ -1,0 +1,38 @@
+==================================================
+SKRIP PRESENTASI: #7 ITERASI JACOBI
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Halo semuanya, selamat pagi/siang Pak Dosen dan rekan-rekan. Sekarang kelompok kami akan membahas metode numerik iteratif, yaitu 'Penyelesaian SPL dengan Metode Iterasi Jacobi'. Kami merujuk pada jurnal komparasi metode iteratif untuk menyelesaikan sistem persamaan linear berukuran besar secara efisien menggunakan Python."
+
+[LANDASAN TEORI SINGKAT]
+"Untuk SPL berukuran sangat besar (misalnya ribuan variabel), metode langsung seperti Gauss atau Gauss-Jordan menjadi sangat lambat dan memakan memori. Di sinilah metode iteratif seperti Jacobi berperan. Konsep dasar Jacobi adalah menebak nilai awal solusi, lalu menghitung nilai baru secara berulang berdasarkan nilai iterasi sebelumnya. Rumus update variabel x_i pada iterasi k+1 adalah:
+    x_i^(k+1) = (b_i - sum_{j != i} a_ij * x_j^(k)) / a_ii
+Syarat mutlak agar metode ini pasti konvergen menuju solusi eksak adalah matriks koefisien A harus bersifat dominan secara diagonal (diagonally dominant)."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Di Python, kami menulis fungsi `iterasi_jacobi(A, B, x_awal, toleransi, max_iterasi)`. Program ini melakukan pengecekan sifat dominan diagonal sebelum memulai iterasi. Di setiap langkah iterasi, nilai variabel baru dihitung secara paralel menggunakan nilai variabel lama dari array terpisah, sehingga tidak ada tumpang tindih nilai baru di dalam satu siklus iterasi."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Kami menguji kode ini pada SPL dominan diagonal berordo 3x3. Dengan toleransi galat 1e-6, Metode Jacobi berhasil konvergen ke solusi akhir dalam 15 iterasi. Riwayat galat di setiap iterasi kami catat dan buatkan grafik konvergensi menggunakan Matplotlib, yang memperlihatkan grafik penurunan galat secara eksponensial menuju nol."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Apa yang terjadi jika matriks koefisien tidak dominan secara diagonal?"
+   Jawab: "Jika tidak dominan diagonal, proses iterasi bisa mengalami divergensi (galat membesar hingga tak hingga) atau berosilasi tanpa pernah mencapai solusi. Namun, kadang matriks dapat diatur ulang baris-barisnya agar menjadi dominan diagonal."
+2. Dosen: "Mengapa Jacobi disebut memiliki sifat kalkulasi paralel?"
+   Jawab: "Karena perhitungan x_i^(k+1) hanya bergantung pada nilai iterasi sebelumnya x^(k) dan tidak membutuhkan nilai baru dari variabel lain yang baru saja dihitung pada siklus yang sama. Ini membuat algoritma Jacobi sangat cocok diimplementasikan pada arsitektur komputer paralel/GPU."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Topik ini membahas penyelesaian SPL secara iteratif menggunakan Metode Jacobi berbasis Python murni. Algoritma melakukan pengecekan sifat dominan diagonal terlebih dahulu dan berhasil mencapai konvergensi solusi dalam 15 iterasi dengan toleransi galat 1e-6. Grafik menunjukkan penurunan galat secara eksponensial.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Iterasi Jacobi, Dominan Diagonal, Konvergensi, Analisis Galat.
+Rumus Penting: x_i^(k+1) = (b_i - sum a_ij * x_j^(k)) / a_ii
+Output Utama: Solusi konvergen dalam 15 iterasi.

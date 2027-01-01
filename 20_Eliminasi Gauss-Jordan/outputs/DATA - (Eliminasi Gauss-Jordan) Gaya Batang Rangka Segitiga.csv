@@ -1,0 +1,7 @@
+Komponen,Nilai (Ton),Keterangan
+F1 (Batang 1-2),1.000000,Tarik / Positif
+F2 (Batang 2-3),-1.732051,Tekan / Negatif
+F3 (Batang 1-3),1.500000,Tarik / Positif
+H1 (Reaksi Horiz N1),-2.000000,Tekan / Negatif
+V1 (Reaksi Vert N1),-0.866025,Tekan / Negatif
+V3 (Reaksi Vert N3),0.866025,Tarik / Positif

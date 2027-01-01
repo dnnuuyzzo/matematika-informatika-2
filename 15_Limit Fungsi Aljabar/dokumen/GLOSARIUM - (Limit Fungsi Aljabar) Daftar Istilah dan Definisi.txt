@@ -1,0 +1,92 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: PENERAPAN KONSEP LIMIT FUNGSI DALAM KEHIDUPAN
+================================================================================
+Materi Acuan : [JURNAL] - Penerapan Konsep Limit Fungsi dalam Kehidupan
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+A
+--------------------------------------------------------------------------------
+
+[Asimtot Datar (Horizontal Asymptote)]
+Asimtot Datar adalah sebuah garis lurus mendatar y = L yang didekati oleh kurva fungsi f(x) secara sangat dekat ketika variabel bebas x bergerak menuju nilai yang sangat besar tanpa batas, baik ke arah tak hingga positif (+inf) maupun tak hingga negatif (-inf). Konsep dasarnya merupakan batas nilai fungsi di ujung-ujung grafik. Fungsi utamanya adalah menganalisis kestabilan jangka panjang suatu sistem (misalnya kapasitas maksimum produksi mesin). Contoh penerapannya adalah limit dari fungsi rasional ketika x mendekati tak hingga.
+
+[Asimtot Tegak (Vertical Asymptote)]
+Asimtot Tegak adalah sebuah garis lurus tegak x = c yang didekati secara sangat dekat oleh kurva fungsi f(x) ketika nilai fungsi tersebut membesar atau mengecil tanpa batas (menuju +inf atau -inf) saat variabel x mendekati nilai c dari kiri atau kanan. Konsep dasarnya terjadi akibat adanya pembagian dengan nol pada penyebut fungsi pecahan yang pembilangnya bukan nol. Fungsi utamanya adalah mendeteksi ketidakstabilan ekstrim atau singularitas pada sistem fisik. Contoh penerapannya adalah grafik f(x) = 1/(x-3) yang memiliki asimtot tegak pada x = 3.
+
+--------------------------------------------------------------------------------
+B
+--------------------------------------------------------------------------------
+
+[Bentuk Tak Tentu (Indeterminate Form)]
+Bentuk Tak Tentu adalah kondisi dalam evaluasi limit di mana substitusi langsung nilai variabel menghasilkan bentuk yang tidak terdefinisi secara aritmetika dan nilainya tidak dapat dipastikan secara langsung, seperti 0/0, inf/inf, 0 x inf, atau inf - inf. Konsep dasarnya menunjukkan adanya "kontradiksi" laju yang harus diselesaikan menggunakan metode aljabar (pemfaktoran, perkalian sekawan) atau Aturan L'Hopital. Fungsi utamanya adalah menandai titik-titik kritis fungsi yang memiliki nilai limit terdefinisi meskipun nilai fungsinya sendiri kosong. Contoh penerapannya adalah penyelesaian limit fungsi pecahan f(x) = (x²-4)/(x-2) saat x -> 2 yang menghasilkan bentuk 0/0.
+
+[Bentuk Tentu (Determinate Form)]
+Bentuk Tentu adalah kondisi evaluasi limit fungsi di mana substitusi langsung nilai variabel limit ke dalam ekspresi fungsi langsung menghasilkan nilai numerik riil yang tunggal dan terdefinisi secara langsung tanpa adanya operasi pembagian dengan nol. Konsep dasarnya berlaku pada fungsi-fungsi kontinu (seperti polinomial utuh). Fungsi utamanya adalah menyederhanakan perhitungan limit tanpa perlu manipulasi aljabar. Contoh penerapannya adalah menghitung limit f(x) = x² + 2x - 1 saat x -> 2 yang langsung menghasilkan nilai 7.
+
+--------------------------------------------------------------------------------
+D
+--------------------------------------------------------------------------------
+
+[Dioptri (Diopter)]
+Dioptri adalah satuan ukuran internasional untuk daya bias (kekuatan fokus) suatu lensa atau cermin melengkung, disimbolkan dengan D. Konsep dasarnya dihitung sebagai kebalikan dari panjang fokus (fokus) lensa dalam satuan meter (rumus: P = 1/f). Fungsi utamanya dalam optik klinis adalah menentukan ketebalan spesifikasi kacamata yang dibutuhkan pasien. Contoh penerapannya adalah penentuan daya lensa kacamata penderita miopi yang dihitung menggunakan konsep limit pembulatan ke kelipatan 0,25 dioptri terdekat sesuai ketersediaan komersial (misalnya panjang fokus f = 0,7 m menghasilkan 1,43 dioptri yang dibulatkan menjadi 1,50 dioptri).
+
+--------------------------------------------------------------------------------
+E
+--------------------------------------------------------------------------------
+
+[Epsilon-Delta (ε-δ)]
+Epsilon-Delta adalah formulasi formal dan matematis ketat yang digunakan untuk mendefinisikan konsep limit fungsi secara rigor tanpa menggunakan istilah intuitif seperti "mendekati" atau "sangat dekat". Konsep ini dirumuskan oleh matematikawan Bernard Bolzano dan Augustin-Louis Cauchy pada abad ke-19. Secara formal menyatakan bahwa limit f(x) saat x -> c adalah L jika untuk setiap jarak vertikal epsilon (ε) > 0 yang ditentukan, selalu dapat ditemukan jarak horizontal delta (δ) > 0 sedemikian rupa sehingga jika variabel x berada dalam rentang 0 < |x - c| < δ, maka nilai fungsi f(x) pasti berada dalam rentang |f(x) - L| < ε.
+
+--------------------------------------------------------------------------------
+H
+--------------------------------------------------------------------------------
+
+[Hardy Notation (Notasi Hardy)]
+Notasi Hardy adalah simbol penulisan limit modern yang menggunakan singkatan tiga huruf "lim" dengan variabel yang didekatkan di bawahnya disertai tanda anak panah menunjuk ke konstanta tertentu (misalnya lim_{x -> c}). Simbol ini diperkenalkan oleh matematikawan asal Inggris bernama Godfrey Harold Hardy pada awal abad ke-20. Fungsi utamanya adalah menyatukan berbagai simbol penulisan limit kuno agar menjadi standar penulisan kalkulus internasional yang seragam dan mudah dipahami.
+
+--------------------------------------------------------------------------------
+K
+--------------------------------------------------------------------------------
+
+[Kalkulus (Calculus)]
+Kalkulus adalah salah satu cabang utama matematika yang mempelajari tentang perubahan kontinu dan akumulasi, yang mencakup operasi limit, turunan (diferensial), integral, dan deret tak terhingga. Konsep dasarnya berfokus pada analisis perilaku fungsi dinamis. Fungsi utamanya adalah memodelkan dan memecahkan berbagai fenomena perubahan fisik di alam semesta, seperti kecepatan kendaraan, pergerakan planet, dan laju pertumbuhan populasi. Kalkulus dibangun di atas fondasi konsep limit fungsi.
+
+--------------------------------------------------------------------------------
+L
+--------------------------------------------------------------------------------
+
+[Limit Fungsi (Limit of a Function)]
+Limit Fungsi adalah konsep dasar kalkulus yang menjelaskan nilai hampiran terdekat yang dituju oleh suatu fungsi f(x) ketika variabel bebas x bergerak mendekati suatu konstanta c (baik dari arah kiri maupun kanan), tetapi x tidak pernah tepat sama dengan c. Konsep dasarnya membedakan antara nilai f(x) tepat pada titik c dengan kecenderungan nilai f(x) di sekitar titik c. Fungsi utamanya adalah mengevaluasi nilai fungsi pada titik-titik singularitas atau daerah tak terdefinisi.
+
+[Limit Kanan (Right-Hand Limit)]
+Limit Kanan adalah nilai hampiran yang dituju oleh fungsi f(x) ketika variabel x mendekati nilai konstanta c dari arah kanan, yaitu melalui nilai-nilai x yang lebih besar dari c (x -> c⁺). Konsep dasarnya mengevaluasi perilaku fungsi dari sisi kanan titik tinjauan. Fungsi utamanya adalah menganalisis kontinuitas fungsi sepihak bersama dengan limit kiri.
+
+[Limit Kiri (Left-Hand Limit)]
+Limit Kiri adalah nilai hampiran yang dituju oleh fungsi f(x) ketika variabel x mendekati nilai konstanta c dari arah kiri, yaitu melalui nilai-nilai x yang lebih kecil dari c (x -> c⁻). Konsep dasarnya mengevaluasi perilaku fungsi dari sisi kiri titik tinjauan. Agar limit dua arah (limit umum) dinyatakan ADA, nilai limit kiri harus sama dengan nilai limit kanan.
+
+[Lubang Diskontinuitas (Hole Discontinuity / Removable Discontinuity)]
+Lubang Diskontinuitas adalah suatu kondisi ketidaksinambungan pada grafik fungsi kontinu di mana terdapat satu titik tunggal (x = c) yang kosong atau tidak terdefinisi (membentuk lubang), namun nilai limit kiri dan limit kanannya ada dan bernilai sama di titik tersebut. Konsep dasarnya terjadi pada fungsi rasional yang faktor pembaginya saling meniadakan di titik c. Fungsi utamanya adalah mengidentifikasi titik singularitas yang dapat "dihilangkan" dengan mendefinisikan ulang nilai fungsi di titik tersebut.
+
+--------------------------------------------------------------------------------
+R
+--------------------------------------------------------------------------------
+
+[Rotasi dan Revolusi Bumi (Earth's Rotation and Revolution)]
+Rotasi Bumi adalah perputaran bumi pada porosnya (memerlukan waktu riil 23 jam 56 menit 4 detik), sedangkan Revolusi Bumi adalah peredaran bumi mengelilingi matahari (memerlukan waktu riil 365 hari 5 jam 48 menit 45,2 detik). Dalam kehidupan sehari-hari, kedua data astronomis ini didekati secara limit pembulatan ke satuan terdekat masing-masing menjadi 24 jam dan 365 hari. Konsep ini menunjukkan penerapan limit dalam bentuk fungsi pembulatan (rounding function) untuk penyederhanaan informasi.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[SymPy]
+SymPy adalah pustaka (library) open-source dalam bahasa pemrograman Python yang digunakan untuk komputasi matematika simbolik (Computer Algebra System / CAS). Berbeda dengan pustaka numerik yang menghasilkan nilai desimal pendekatan, SymPy memproses variabel matematika sebagai simbol aljabar murni sehingga dapat menghasilkan nilai limit secara eksak (seperti pecahan $\pi$, simbol tak hingga $\infty$, atau bentuk akar). Fungsi utamanya dalam program simulasi ini adalah menghitung nilai limit analitik secara otomatis untuk memvalidasi akurasi perhitungan numerik.
+
+--------------------------------------------------------------------------------
+V
+--------------------------------------------------------------------------------
+
+[Visus (Visual Acuity)]
+Visus adalah tingkat ketajaman atau kejelasan penglihatan seseorang yang diukur melalui prosedur klinis menggunakan optotype chart (seperti Snellen Chart) dari jarak tertentu. Konsep dasarnya digunakan untuk mendeteksi kelainan refraksi pada mata (seperti mata minus atau miopi). Fungsi utamanya dalam jurnal ini adalah sebagai latar belakang aplikasi praktis kalkulus di mana kacamata koreksi pasien harus ditentukan daya lensanya menggunakan konsep limit pendekatan terhadap stok lensa kelipatan 0,25 dioptri terdekat.

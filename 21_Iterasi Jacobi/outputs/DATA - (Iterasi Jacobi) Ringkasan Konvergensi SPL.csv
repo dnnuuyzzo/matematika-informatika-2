@@ -1,0 +1,5 @@
+Kasus,Dominan Diagonal,Status Jacobi,Iterasi Jacobi,Status Gauss-Seidel,Iterasi Gauss-Seidel
+SPL Homogen Trivial,False,Konvergen,30,Konvergen,30
+SPL Non-Homogen,True,Konvergen,12,Konvergen,7
+SPL Tidak Dominan Diagonal,False,Konvergen,12,Divergen,0
+SPL Penataan Ulang,True,Konvergen,13,Konvergen,7

@@ -1,0 +1,4 @@
+Ticker,Bank,Hidden Neuron,RMSE,MAE,MAPE (%),Directional Accuracy (%)
+BMRI,Bank Mandiri,6,195.475,155.054,2.737,47.73
+BBRI,Bank BRI,10,65.383,54.195,1.348,42.05
+BBCA,Bank BCA,8,161.473,133.170,1.335,46.59

@@ -1,0 +1,89 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: METODE ITERASI JACOBI DAN GAUSS-SEIDEL
+================================================================================
+Materi Acuan : [JURNAL] - Pemanfaatan Python dalam Penyelesaian SPL dengan 
+                Metode Iterasi Jacobi dan Gauss-Seidel
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+C
+--------------------------------------------------------------------------------
+
+[Carl Gustav Jakob Jacobi]
+Carl Gustav Jakob Jacobi adalah seorang matematikawan terkenal asal Jerman yang hidup pada abad ke-19 (1804–1851). Ia memberikan kontribusi besar pada teori fungsi eliptik, dinamika, dan aljabar linear. Konsep dasarnya dalam metode numerik melahirkan Metode Iterasi Jacobi, sebuah algoritma komputasi untuk menyelesaikan sistem persamaan linear besar secara berulang. Metode ini membagi dan menghitung setiap variabel secara terpisah dengan menggunakan tebakan nilai dari siklus iterasi sebelumnya.
+
+--------------------------------------------------------------------------------
+D
+--------------------------------------------------------------------------------
+
+[Dominan Diagonal (Diagonally Dominant)]
+Dominan Diagonal adalah sifat khusus dari suatu matriks persegi di mana pada setiap baris, nilai mutlak (absolut) dari elemen diagonal utamanya lebih besar daripada jumlah nilai mutlak dari semua elemen non-diagonal pada baris yang sama. Konsep dasarnya bertindak sebagai pengontrol laju pertumbuhan nilai dalam komputasi iteratif. Fungsi utamanya dalam metode numerik adalah sebagai syarat cukup yang menjamin bahwa proses iterasi Jacobi maupun Gauss-Seidel pasti akan konvergen menuju solusi eksak, terlepas dari tebakan awal yang digunakan.
+
+--------------------------------------------------------------------------------
+G
+--------------------------------------------------------------------------------
+
+[Galat Mutlak (Absolute Error)]
+Galat Mutlak adalah besarnya selisih absolut (tanpa memperhatikan tanda positif atau negatif) antara nilai pendekatan hasil komputasi numerik dengan nilai sebenarnya yang dihitung secara eksak analitis. Konsep dasarnya dirumuskan sebagai E = |x_pendekatan - x_eksak|. Fungsi utamanya adalah mengukur tingkat akurasi dan presisi dari hasil iterasi pada langkah tertentu. Contoh dalam jurnal adalah perbandingan galat mutlak pada iterasi ke-2 antara metode Jacobi dan Gauss-Seidel untuk membuktikan bahwa Gauss-Seidel lebih presisi.
+
+--------------------------------------------------------------------------------
+J
+--------------------------------------------------------------------------------
+
+[Johann Carl Friedrich Gauss]
+Johann Carl Friedrich Gauss adalah seorang matematikawan, astronom, dan fisikawan terkemuka asal Jerman (1777–1855) yang sering dijuluki sebagai "Pangeran Matematika". Ia memberikan kontribusi luar biasa dalam berbagai bidang matematika, termasuk aljabar, statistik, analisis, and geometri differential. Dalam aljabar linear numerik, namanya diabadikan bersama Philipp Ludwig von Seidel dalam Metode Iterasi Gauss-Seidel, yang menyempurnakan metode Jacobi dengan memperbarui nilai variabel secara langsung dalam siklus yang sama.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Metode Analitik (Analytical Method)]
+Metode Analitik adalah metode penyelesaian masalah matematika secara eksak dengan menggunakan manipulasi aljabar, aturan matematika baku, atau rumus langsung yang menghasilkan jawaban tanpa galat (nilai eksak). Konsep dasarnya berorientasi pada penyelesaian formal di atas kertas. Fungsi utamanya adalah sebagai standar acuan nilai benar (ground truth) untuk mengukur kesalahan (galat) dari hasil hampiran yang diperoleh menggunakan metode numerik.
+
+[Metode Iterasi Gauss-Seidel (Gauss-Seidel Iteration Method)]
+Metode Iterasi Gauss-Seidel adalah teknik komputasi numerik untuk menyelesaikan sistem persamaan linear secara berulang dengan cara memperbarui nilai variabel satu per satu secara berurutan. Perbedaan utamanya dari metode Jacobi adalah bahwa nilai variabel yang baru dihitung langsung digunakan pada baris yang sama untuk menghitung variabel berikutnya dalam siklus iterasi berjalan. Laju konvergensinya umumnya dua kali lebih cepat dibandingkan metode Jacobi, sehingga sangat menghemat waktu komputasi.
+
+[Metode Iterasi Jacobi (Jacobi Iteration Method)]
+Metode Iterasi Jacobi adalah teknik komputasi numerik untuk menyelesaikan sistem persamaan linear secara berulang dengan cara menghitung nilai hampiran baru untuk seluruh variabel secara simultan berdasarkan nilai-nilai variabel dari iterasi sebelumnya. Nilai-nilai baru tersebut tidak langsung digunakan, melainkan baru diperbarui secara massal setelah satu siklus iterasi selesai. Metode ini sangat cocok untuk diimplementasikan pada komputasi paralel karena perhitungannya independen satu sama lain.
+
+[Metode Numerik (Numerical Method)]
+Metode Numerik adalah cabang matematika terapan yang merancang algoritma untuk menyelesaikan masalah matematika kompleks menggunakan operasi aritmatika sederhana (penjumlahan, pengurangan, perkalian, pembagian) secara berulang. Konsep dasarnya mengubah masalah kontinu menjadi representasi diskret yang dapat diproses oleh komputer. Fungsi utamanya adalah memberikan solusi hampiran yang sangat dekat dengan solusi eksak ketika solusi analitik sulit atau tidak mungkin ditemukan.
+
+--------------------------------------------------------------------------------
+N
+--------------------------------------------------------------------------------
+
+[Norm Vektor (Vector Norm)]
+Norm Vektor adalah fungsi matematika yang mengukur panjang, jarak, atau besar suatu vektor di ruang n-dimensi, biasanya disimbolkan dengan tanda kurung tegak ganda (||x||). Dalam simulasi numerik ini, digunakan L2-norm (Euclidean norm) dari selisih vektor hampiran berturut-turut: ||x^(k+1) - x^(k)||_2. Nilai norm ini bertindak sebagai indikator laju perubahan nilai variabel antariterasi dan digunakan sebagai kriteria penghentian iterasi (toleransi error).
+
+--------------------------------------------------------------------------------
+P
+--------------------------------------------------------------------------------
+
+[Philipp Ludwig von Seidel]
+Philipp Ludwig von Seidel adalah matematikawan, fisikawan, dan astronom asal Jerman (1821–1896) yang memberikan kontribusi penting dalam analisis matematika, optik, dan probabilitas. Namanya terkenal karena berkolaborasi secara teoretis dengan Carl Friedrich Gauss dalam merumuskan Metode Iterasi Gauss-Seidel, yang menjadi algoritma iteratif paling populer untuk memecahkan sistem persamaan linear berskala besar di bidang teknik.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[Sistem Persamaan Linier Homogen (Homogeneous Linear System)]
+Sistem Persamaan Linier Homogen adalah bentuk SPL di mana seluruh nilai konstanta di ruas kanan persamaannya bernilai nol, ditulis sebagai matriks AX = 0. Konsep dasarnya memiliki sifat bahwa jika X1 dan X2 adalah solusi, maka penjumlahannya juga merupakan solusi. SPL homogen selalu konsisten dan memiliki solusi minimal berupa solusi trivial (seluruh variabel bernilai nol).
+
+[Sistem Persamaan Linier Non-Homogen (Non-Homogeneous Linear System)]
+Sistem Persamaan Linier Non-Homogen adalah bentuk SPL di mana tidak semua nilai konstanta di ruas kanan persamaannya bernilai nol, ditulis sebagai matriks AX = B dengan B ≠ 0. Konsep dasarnya merepresentasikan kondisi fisik nyata yang memiliki stimulus atau gaya luar. Solusi dari SPL non-homogen ini dicari secara numerik menggunakan metode iterasi Jacobi atau Gauss-Seidel.
+
+[Solusi Eksak (Exact Solution)]
+Solusi Eksak adalah nilai penyelesaian matematika sesungguhnya yang memenuhi persamaan secara tepat dan presisi 100% tanpa adanya kesalahan pembulatan atau hampiran. Solusi ini biasanya dinyatakan dalam bentuk pecahan murni, simbol matematika, atau bilangan bulat yang diperoleh melalui kalkulasi analitis.
+
+[Solusi Trivial (Trivial Solution)]
+Solusi Trivial adalah solusi khusus bagi sistem persamaan linear homogen di mana seluruh variabel bernilai nol (x1 = x2 = ... = xn = 0). Konsep dasarnya mewakili keadaan tanpa aktivitas atau keadaan dasar. Jika determinan matriks koefisien tidak bernilai nol, maka solusi trivial adalah satu-satunya solusi yang ada untuk SPL homogen tersebut.
+
+--------------------------------------------------------------------------------
+T
+--------------------------------------------------------------------------------
+
+[Toleransi Error (Error Tolerance)]
+Toleransi Error adalah batas ambang kesalahan terkecil yang ditentukan oleh pengguna (misalnya 10⁻⁵ atau 0.00001) untuk menghentikan proses iterasi numerik. Konsep dasarnya menetapkan kapan hasil hampiran dianggap sudah cukup dekat dengan solusi eksak. Proses iterasi dihentikan apabila selisih nilai norm variabel antariterasi lebih kecil dari toleransi ini, yang menandakan bahwa nilai variabel sudah stabil (konvergen).

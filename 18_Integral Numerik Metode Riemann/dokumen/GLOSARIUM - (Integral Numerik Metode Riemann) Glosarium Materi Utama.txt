@@ -1,0 +1,183 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: INTEGRAL NUMERIK UNTUK LUAS DAERAH TIDAK BERATURAN
+================================================================================
+Materi Acuan : [JURNAL] - Penerapan Integral Numerik dalam Menghitung Luas Daerah 
+               Tidak Beraturan
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+G
+--------------------------------------------------------------------------------
+
+[Galat (Error)]
+Galat atau Error adalah besarnya selisih atau penyimpangan nilai antara hasil perhitungan 
+numerik (pendekatan/aproksimasi) dengan hasil perhitungan analitis (nilai eksak/sebenarnya). 
+Konsep dasarnya dalam integrasi numerik timbul akibat adanya ruang kosong (underestimation) 
+atau ruang berlebih (overestimation) di antara kurva fungsi asli dengan batas atas pias segiempat 
+atau trapesium. Fungsi utamanya dalam analisis numerik adalah sebagai indikator akurasi dan 
+kestabilan model matematika, di mana formula galat digunakan untuk menentukan jumlah pias 
+optimal guna menekan kesalahan sekecil mungkin. Contoh penerapannya adalah memperkecil galat 
+dengan menambah jumlah pias (n) pada kalkulasi luas penampang aerodinamis. Galat terkait erat 
+dengan metode numerik, kriteria henti, metode trapesium, dan lebar pias.
+
+--------------------------------------------------------------------------------
+I
+--------------------------------------------------------------------------------
+
+[Integran (Integrand)]
+Integran adalah fungsi matematika f(x) yang berada di dalam tanda integral dan akan 
+dihitung luas daerah di bawah kurvanya. Konsep dasarnya dalam integrasi numerik 
+merepresentasikan hubungan ketinggian kurva terhadap variabel x pada setiap titik koordinat. 
+Fungsi utamanya adalah menyediakan nilai tinggi pias f(x_i) ketika dimasukkan nilai absis x_i 
+tertentu. Contoh penerapannya adalah fungsi polinomial f(x) = x^2 + 2x + 1 yang diintegralkan 
+pada interval [a, b]. Integran berkaitan langsung dengan tinggi pias, integral tentu, 
+dan jumlah Riemann.
+
+[Integrasi Numerik (Numerical Integration)]
+Integrasi Numerik adalah sekumpulan algoritma matematika yang digunakan untuk menghitung 
+nilai pendekatan (aproksimasi) dari integral tentu ketika fungsi integran sulit atau tidak 
+mungkin diselesaikan secara analitis, atau ketika batas daerah hanya diketahui berupa 
+titik-titik koordinat diskret (xn, yn). Konsep dasarnya bekerja dengan membagi area di bawah 
+kurva menjadi beberapa pias geometri sederhana (seperti segiempat atau trapesium) lalu 
+menjumlahkan seluruh luas pias tersebut. Fungsi utamanya adalah membantu pemecahan masalah 
+praktis di lapangan seperti menghitung volume tangki tidak beraturan, debit air sungai, atau 
+luas lahan berliku. Integrasi numerik terkait erat dengan Jumlah Riemann, Metode Trapesium, 
+dan Metode Numerik.
+
+[Integral Tentu (Definite Integral)]
+Integral Tentu adalah konsep kalkulus yang merepresentasikan nilai luasan bersih yang dibatasi 
+oleh kurva fungsi f(x), sumbu horizontal x, serta garis batas tegak x = a dan x = b. Konsep 
+dasarnya didefinisikan sebagai limit dari Jumlah Riemann ketika lebar pias (h) mendekati nol. 
+Fungsi utamanya adalah menghitung akumulasi total luasan, volume benda putar, jarak tempuh dari 
+fungsi kecepatan, atau usaha dari fungsi gaya. Contoh penerapannya adalah menghitung luas 
+bidang tanah tidak beraturan A yang dibatasi oleh sumbu-x dari 0 hingga 8.3. Integral tentu 
+terkait erat dengan integran, metode analitik, dan integrasi numerik.
+
+--------------------------------------------------------------------------------
+J
+--------------------------------------------------------------------------------
+
+[Jumlah Riemann (Riemann Sum)]
+Jumlah Riemann adalah metode pendekatan matematika untuk menghitung luas daerah di bawah kurva 
+dengan cara membagi interval integrasi menjadi sejumlah sub-interval (pias) berbentuk segiempat, 
+mengalikan lebar masing-masing pias dengan nilai fungsi pada titik tertentu, lalu menjumlahkan 
+seluruh hasil perkalian tersebut. Konsep dasarnya dikembangkan oleh matematikawan Bernhard Riemann 
+dan menjadi landasan formal bagi definisi integral tentu. Fungsi utamanya adalah memberikan 
+kerangka kerja aritmatika sederhana yang mudah dikomputasikan oleh program komputer. Contoh 
+penerapannya adalah membagi kurva tidak beraturan menjadi 10 buah pias persegi panjang tegak. 
+Jumlah Riemann berkaitan erat dengan Jumlah Riemann Kiri, Jumlah Riemann Kanan, lebar pias, 
+dan pias.
+
+[Jumlah Riemann Kanan (Right Riemann Sum)]
+Jumlah Riemann Kanan adalah variasi dari Jumlah Riemann di mana tinggi dari setiap pias segiempat 
+ditentukan oleh nilai fungsi integran pada ujung sebelah kanan sub-interval berjalan (f(x_i) untuk 
+sub-interval [x_{i-1}, x_i]). Konsep dasarnya menghasilkan hampiran luas yang cenderung berlebih 
+(overestimate) jika fungsi naik, dan cenderung kurang (underestimate) jika fungsi turun. Fungsi 
+utamanya adalah menghitung estimasi batas atas atau bawah luasan secara cepat. Contoh penerapannya 
+adalah menghitung luas pias pertama dengan tinggi f(x1) = f(0.83) = 1.6 cm. Istilah ini berpasangan 
+dengan Jumlah Riemann Kiri dan dirata-ratakan membentuk Metode Trapesium.
+
+[Jumlah Riemann Kiri (Left Riemann Sum)]
+Jumlah Riemann Kiri adalah variasi dari Jumlah Riemann di mana tinggi dari setiap pias segiempat 
+ditentukan oleh nilai fungsi integran pada ujung sebelah kiri sub-interval berjalan (f(x_{i-1}) 
+untuk sub-interval [x_{i-1}, x_i]). Konsep dasarnya menghasilkan hampiran luas yang cenderung kurang 
+(underestimate) jika fungsi naik, dan cenderung lebih (overestimate) jika fungsi turun. Fungsi 
+utamanya adalah menghitung batas hampiran luasan awal. Contoh penerapannya adalah menghitung luas 
+pias pertama dengan tinggi f(x0) = f(0) = 1.3 cm. Istilah ini berpasangan dengan Jumlah Riemann 
+Kanan dan merupakan penyusun dasar metode rata-rata segiempat.
+
+--------------------------------------------------------------------------------
+L
+--------------------------------------------------------------------------------
+
+[Lebar Pias (Strip Width)]
+Lebar Pias adalah ukuran jarak horizontal dari setiap sub-interval pembagi (pias) pada 
+interval integrasi total [a, b], biasanya disimbolkan dengan h. Konsep dasarnya mengasumsikan 
+pembagian pias berjarak sama yang dirumuskan dengan h = (b - a)/n, di mana n adalah jumlah pias. 
+Fungsi utamanya adalah sebagai pengali dasar (lebar segiempat atau trapesium) dalam perhitungan 
+luas setiap pias individu. Contoh penerapannya adalah lebar pias h = 0.83 cm pada pembagian 10 pias 
+untuk daerah A. Lebar pias berkaitan langsung dengan jumlah pias (n), pias, dan galat, di mana 
+semakin kecil lebar pias maka galat hasil integrasi akan semakin kecil.
+
+[Luas Daerah Tidak Beraturan (Area of Irregular Region)]
+Luas Daerah Tidak Beraturan adalah besaran dua dimensi yang menyatakan luasan permukaan suatu 
+bidang datar yang batas-batas fisiknya melengkung, berliku, atau tidak memiliki pola geometri standar 
+(seperti lingkaran, persegi, atau segitiga). Konsep dasarnya dipecahkan menggunakan kalkulus integral 
+dengan membagi daerah tersebut menjadi beberapa segmen kecil teratur yang dapat dihitung. Fungsi 
+utamanya adalah mengukur besaran fisik penampang benda nyata di alam seperti penampang sayap pesawat, 
+luas daun, atau penampang aliran sungai. Contoh penerapannya adalah menghitung luas total penampang B 
+sebesar 60.13375 cm^2 yang dibagi menjadi 4 daerah kuadran. Istilah ini merupakan objek masalah utama 
+yang diselesaikan oleh integrasi numerik.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Metode Analitik (Analytical Method)]
+Metode Analitik adalah metode penyelesaian masalah matematika secara deduktif menggunakan 
+rumus-rumus aljabar, kalkulus, dan aturan baku matematika untuk menghasilkan solusi eksak (nilai 
+sebenarnya) tanpa adanya galat pembulatan. Konsep dasarnya bertumpu pada manipulasi simbolik formal. 
+Fungsi utamanya adalah mencari solusi teoritis yang presisi tinggi dari model matematika. Contoh 
+penerapannya adalah menyelesaikan integral Integral_0^2 x^2 dx = [x^3/3]_0^2 = 8/3 secara langsung. 
+Metode analitik dikontraskan dengan metode numerik, dan sering kali sulit diterapkan pada data 
+hasil pengukuran lapangan yang tidak memiliki rumus fungsi eksplisit.
+
+[Metode Numerik (Numerical Method)]
+Metode Numerik adalah teknik matematika yang digunakan untuk memformulasikan masalah matematis agar 
+dapat diselesaikan dengan operasi aritmatika biasa guna memperoleh solusi pendekatan (hampiran). 
+Konsep dasarnya berorientasi pada komputasi algoritma berulang (iteratif) yang ramah terhadap 
+pemrosesan komputer. Fungsi utamanya adalah memecahkan model matematika kompleks yang tidak memiliki 
+solusi analitik. Contoh penerapannya adalah menghitung luas bidang tanah menggunakan metode pias 
+trapesium. Metode numerik dikontraskan dengan metode analitik, dan menghasilkan nilai galat (error) 
+sebagai konsekuensi dari hampiran numerik.
+
+[Metode Segiempat (Rectangle Rule)]
+Metode Segiempat atau Aturan Persegi Panjang adalah metode integrasi numerik dasar di mana luasan di 
+bawah kurva didekati dengan menjumlahkan luasan segiempat-segiempat tegak. Konsep dasarnya menggunakan 
+lebar pias h sebagai lebar segiempat dan nilai fungsi pada titik tertentu (kiri, kanan, atau tengah) 
+sebagai tinggi segiempat. Fungsi utamanya adalah memberikan estimasi kasar luasan daerah dengan cepat. 
+Contoh penerapannya adalah menghitung luas pias sebagai L = h * f(xn). Metode segiempat merupakan 
+pioneer pembentuk Jumlah Riemann, dan dikembangkan lebih lanjut menjadi Metode Trapesium guna meningkatkan 
+akurasi hasil.
+
+[Metode Trapesium (Trapezoidal Rule)]
+Metode Trapesium adalah metode integrasi numerik di mana luasan di bawah kurva didekati dengan 
+menjumlahkan luasan pias-pias berbentuk trapesium. Konsep dasarnya menghubungkan dua titik koordinat 
+kurva berurutan (x_i, f(x_i)) dan (x_{i+1}, f(x_{i+1})) dengan garis lurus, sehingga membentuk trapesium 
+dengan luas L_i = (h/2) * [f(x_i) + f(x_{i+1})]. Fungsi utamanya adalah memberikan nilai hampiran 
+yang jauh lebih akurat dibandingkan metode segiempat kiri atau kanan karena menyeimbangkan ruang kosong 
+dan ruang lebih di bawah kurva. Contoh penerapannya adalah menghitung luas daerah B1 sebesar 14.4175 cm^2 
+menggunakan formula trapesium komposit. Metode trapesium merupakan rata-rata dari aturan segiempat kiri 
+dan kanan.
+
+--------------------------------------------------------------------------------
+P
+--------------------------------------------------------------------------------
+
+[Pias (Strip / Sub-interval)]
+Pias adalah satu bagian potongan kecil berbentuk bidang vertikal tegak hasil pembagian dari daerah 
+luasan total yang dihitung. Konsep dasarnya memotong daerah kontinu [a, b] menjadi n buah irisan diskret 
+berjarak sama h. Fungsi utamanya adalah menyederhanakan area melengkung yang rumit menjadi potongan 
+geometri sederhana (segiempat/trapesium) yang mudah dihitung luasnya secara aritmatika. Contoh 
+penerapannya adalah membagi profil daerah B menjadi 8 pias vertikal. Pias berkaitan erat dengan lebar 
+pias (h) sebagai dimensi horizontal, tinggi pias sebagai dimensi vertikal, dan Jumlah Riemann.
+
+[Polinomial Interpolasi (Interpolating Polynomial)]
+Polinomial Interpolasi adalah fungsi polinomial yang dibentuk secara numerik untuk melewati 
+titik-titik koordinat diskret (xn, yn) yang diperoleh dari hasil pengukuran lapangan. Konsep dasarnya 
+mendekati fungsi asli yang tidak diketahui rumus eksplisitnya dengan fungsi suku banyak yang mudah 
+diintegralkan secara analitis. Fungsi utamanya dalam integrasi numerik adalah menjadi fungsi pengganti 
+(proxy) untuk memuluskan kurva batas atas pias. Contoh penerapannya adalah menggunakan polinomial 
+orde satu (garis lurus) pada metode trapesium, atau orde dua (parabola) pada metode Simpson. 
+Polinomial interpolasi mengaitkan titik koordinat diskret dengan integran kontinu.
+
+[Tinggi Pias (Strip Height)]
+Tinggi Pias adalah dimensi vertikal dari satu pias yang nilainya ditentukan oleh nilai fungsi 
+integran f(x) pada titik batas sub-interval tertentu. Konsep dasarnya mewakili jarak tegak lurus 
+dari sumbu horizontal x ke kurva batas atas pada koordinat x tertentu. Fungsi utamanya adalah 
+sebagai komponen pengali tinggi (panjang segiempat atau tinggi trapesium) dalam perhitungan luas 
+pias. Contoh penerapannya adalah tinggi pias f(x5) = 4.1 cm pada daerah A. Tinggi pias berkaitan 
+langsung dengan koordinat titik batas, integran, dan pias.
+================================================================================

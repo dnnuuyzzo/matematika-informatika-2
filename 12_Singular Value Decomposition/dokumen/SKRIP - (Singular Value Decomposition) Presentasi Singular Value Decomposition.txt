@@ -1,0 +1,42 @@
+==================================================
+SKRIP PRESENTASI: #10 SINGULAR VALUE DECOMPOSITION (SVD)
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Selamat pagi/siang Pak Dosen dan rekan-rekan sekalian. Kali ini kami membawa topik mutakhir di bidang kompresi data dan pengolahan citra digital, yaitu 'Aplikasi Singular Value Decomposition (SVD) pada Sistem Persamaan Linear dan Kompresi Gambar'. Kami merujuk pada jurnal ilmiah yang membahas formulasi kompresi gambar berbasis reduksi nilai singular matriks citra."
+
+[LANDASAN TEORI SINGKAT]
+"Singular Value Decomposition (SVD) menyatakan bahwa setiap matriks real A berukuran m x n dapat didekomposisi menjadi perkalian tiga matriks:
+    A = U * Sigma * V^T
+Di mana:
+    - U adalah matriks ortogonal m x m (vektor singular kiri).
+    - Sigma adalah matriks diagonal m x n berisi nilai singular non-negatif yang diurutkan dari terbesar ke terkecil.
+    - V^T adalah transpos matriks ortogonal n x n (vektor singular kanan).
+Dalam kompresi gambar, nilai-nilai singular kecil di dalam Sigma diabaikan (dijadikan nol), sehingga kita bisa menyimpan gambar dengan ukuran file yang jauh lebih kecil tanpa kehilangan detail informasi penting secara signifikan."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Di dalam program Python, kami memuat gambar grayscale sebagai matriks intensitas piksel 2D. Kami menggunakan pustaka NumPy (`np.linalg.svd`) untuk mendekomposisi matriks gambar tersebut. Program kemudian melakukan rekonstruksi gambar dengan memilih k nilai singular teratas (k = 5, 20, 50, 100), lalu mengukur rasio kompresi serta kualitas gambar yang tersisa."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Dari hasil pengujian citra 512x512 piksel, rekonstruksi menggunakan hanya k = 50 nilai singular teratas (dari total 512) sudah mampu menghasilkan gambar yang sangat jelas dikenali oleh mata manusia, dengan menghemat penyimpanan memori hingga lebih dari 80%! Grafik energi nilai singular menunjukkan penurunan nilai singular yang sangat cepat (efek ekor panjang), membenarkan bahwa sebagian besar informasi gambar terpusat pada beberapa nilai singular pertama saja."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Bagaimana cara menentukan jumlah nilai singular k yang optimal untuk kompresi?"
+   Jawab: "Kita bisa melihat plot akumulasi energi nilai singular. Biasanya kita memilih k sedemikian rupa sehingga jumlah energi kumulatif nilai singular mencapai 90% atau 95% dari total energi gambar asli."
+2. Dosen: "Apa kelemahan utama kompresi gambar menggunakan SVD?"
+   Jawab: "Kelemahan utamanya adalah biaya komputasi dekomposisi SVD yang cukup mahal untuk gambar beresolusi tinggi (kompleksitas O(min(m,n) * m * n)). Oleh karena itu, SVD lebih sering dipakai untuk analisis fitur gambar, restorasi, atau watermark ketimbang kompresi komersial skala besar."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Topik ini membahas teknik kompresi citra digital menggunakan Singular Value Decomposition (SVD). Matriks gambar didekomposisi menjadi U, Sigma, dan V^T. Rekonstruksi gambar hanya menggunakan k = 50 nilai singular teratas berhasil mempertahankan kualitas visual gambar dengan menghemat ruang penyimpanan memori sebesar 80%.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: SVD, Dekomposisi Matriks, Nilai Singular, Kompresi Citra, Penghematan Memori.
+Rumus Penting: A = U * Sigma * V^T
+Output Utama: Kualitas citra terjaga dengan k = 50 nilai singular (penghematan memori > 80%).

@@ -1,0 +1,213 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: GAUSS-JORDAN UNTUK STRUKTUR RANGKA BATANG SEGITIGA
+================================================================================
+Materi Acuan : [JURNAL] - Analisa Linear Eleminasi Gauss-Jordan Untuk Analisis 
+               Struktur Rangka Batang Segitiga Sederhana
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+A
+--------------------------------------------------------------------------------
+
+[Analisa Struktur]
+Analisa Struktur adalah ilmu dan prosedur teknik sipil untuk menghitung dan memprediksi 
+perilaku suatu struktur konstruksi akibat pengaruh gaya luar (beban) yang bekerja. 
+Konsep dasarnya berlandaskan hukum-hukum mekanika rekayasa untuk menemukan besaran 
+gaya-gaya dalam, lendutan, momen, serta tegangan yang terjadi pada setiap elemen 
+pembentuk struktur. Fungsi utamanya adalah memastikan kekuatan, kekakuan, dan kestabilan 
+suatu rancangan bangunan agar aman dan efisien saat didirikan di lapangan. Contoh 
+penerapan nyatanya adalah menghitung kapasitas dukung jembatan rangka baja atau 
+gedung bertingkat terhadap beban angin dan gempa bumi. Istilah ini berkaitan erat 
+dengan gaya reaksi tumpuan, beban terpusat, gaya dalam, dan tumpuan sendi/rol.
+
+--------------------------------------------------------------------------------
+B
+--------------------------------------------------------------------------------
+
+[Batang Tarik (Tension Member)]
+Batang Tarik adalah elemen struktural pada rangka batang yang menerima atau menahan 
+gaya luar yang cenderung merenggangkan atau memperpanjang batang tersebut di sepanjang 
+garis porosnya. Konsep dasarnya dalam analisis mekanika ditandai dengan nilai gaya dalam 
+yang bernilai positif (+). Fungsi utamanya adalah menyalurkan gaya tarik ke titik simpul 
+(nodal) guna menjaga integritas bentuk geometri struktur. Contoh penerapan nyata adalah 
+batang bawah pada jembatan rangka segitiga yang meregang akibat beban kendaraan di atasnya. 
+Istilah ini berkebalikan langsung dengan batang tekan, dan terkait erat dengan titik simpul 
+dan gaya dalam.
+
+[Batang Tekan (Compression Member)]
+Batang Tekan adalah elemen struktural pada rangka batang yang menerima atau menahan gaya 
+luar yang cenderung menekan, memperpendek, atau menyebabkan tekukan pada batang tersebut 
+di sepanjang garis porosnya. Konsep dasarnya dalam analisis mekanika ditandai dengan nilai 
+gaya dalam yang bernilai negatif (-). Fungsi utamanya adalah menyalurkan gaya tekan ke 
+tumpuan bawah struktur agar beban luar dapat ditransfer secara aman ke tanah. Contoh 
+penerapannya adalah batang miring (diagonals) bagian atas pada rangka atap segitiga yang 
+menerima beban genteng dan angin. Istilah ini berkebalikan dengan batang tarik, dan 
+menjadi variabel tidak diketahui yang dicari nilainya dalam SPL.
+
+[Beban Terpusat (Concentrated Load / Point Load)]
+Beban Terpusat adalah beban luar yang diasumsikan bekerja pada satu titik nodal tunggal 
+secara spesifik pada suatu struktur, bukan tersebar secara merata. Konsep dasarnya adalah 
+gaya eksternal dalam satuan Newton atau Ton dengan arah dan magnitudo tertentu yang 
+mempengaruhi kesetimbangan statis struktur. Fungsi utamanya adalah menjadi beban input 
+simulasi analisis guna menghitung besaran gaya reaksi tumpuan penyeimbang. Contoh 
+penerapan nyata dalam jurnal ini adalah beban horizontal luar sebesar 2 Ton yang bekerja 
+ke kanan pada nodal-2 rangka batang. Istilah ini merupakan variabel masukan (konstanta) 
+yang membentuk vektor kolom [B] dalam SPL.
+
+--------------------------------------------------------------------------------
+D
+--------------------------------------------------------------------------------
+
+[Diagram Benda Bebas / DBB (Free Body Diagram / FBD)]
+Diagram Benda Bebas adalah ilustrasi grafis yang menyederhanakan suatu sistem fisik dengan 
+menggambarkan objek struktur secara terisolasi dari lingkungannya beserta seluruh gaya luar, 
+beban terpusat, dan gaya reaksi tumpuan yang bekerja padanya. Konsep dasarnya adalah 
+memvisualisasikan semua vektor gaya secara eksplisit untuk mempermudah penyusunan persamaan kesetimbangan statis. Fungsi utamanya adalah sebagai jembatan pemodelan antara gambar fisik 
+struktur nyata dengan persamaan matematika analitis. Contoh penerapannya adalah menggambarkan 
+segitiga rangka batang dengan anak panah gaya H1, V1, V3 pada tumpuan serta panah beban 2 Ton. 
+DBB merupakan langkah pertama sebelum menyusun matriks augmented dan menyelesaikan SPL.
+
+--------------------------------------------------------------------------------
+E
+--------------------------------------------------------------------------------
+
+[Eliminasi Gauss-Jordan]
+Eliminasi Gauss-Jordan adalah metode aljabar linear numerik yang digunakan untuk memecahkan 
+sistem persamaan linear simultan dengan memodifikasi matriks augmented menggunakan Operasi 
+Baris Elementer (OBE) hingga bagian matriks koefisien berubah menjadi matriks identitas. 
+Konsep dasarnya mengeliminasi variabel di bawah maupun di atas diagonal utama matriks secara 
+serentak sehingga nilai solusi dari setiap variabel dapat dibaca langsung pada kolom konstanta 
+paling kanan tanpa memerlukan langkah substitusi mundur. Fungsi utamanya adalah menyederhanakan 
+komputasi SPL simultan yang kompleks pada program komputer. Contoh penerapannya adalah memecahkan 
+SPL 6 persamaan dengan 6 variabel gaya dalam dan gaya reaksi pada rangka batang segitiga. 
+Istilah ini berkaitan erat dengan matriks augmented, OBE, dan eselon baris reduksi (RREF).
+
+[Eselon Baris Reduksi (Reduced Row Echelon Form / RREF)]
+Eselon Baris Reduksi adalah kondisi akhir suatu matriks augmented setelah diselesaikan 
+menggunakan metode eliminasi Gauss-Jordan. Konsep dasarnya memiliki entri pivot utama bernilai 1 
+di setiap baris bukan nol, dan semua entri lain di kolom yang memiliki pivot tersebut bernilai 0. 
+Fungsi utamanya adalah menunjukkan solusi eksak atau solusi pendekatan unik dari variabel-variabel 
+yang dicari. Contoh penerapannya adalah matriks identitas 6x6 di bagian kiri matriks augmented 
+yang memberikan solusi gaya batang F1, F2, F3 dan reaksi H1, V1, V3 secara langsung. RREF 
+terkait erat dengan kondisi terminasi (berhentinya) algoritma Gauss-Jordan.
+
+--------------------------------------------------------------------------------
+G
+--------------------------------------------------------------------------------
+
+[Gaya Dalam (Internal Force)]
+Gaya Dalam adalah gaya reaksi internal yang timbul di dalam serat elemen struktur untuk 
+menahan deformasi atau kerusakan akibat adanya beban luar yang bekerja pada struktur tersebut. 
+Konsep dasarnya terbagi menjadi gaya aksial (tarik/tekan), gaya geser (lintang), dan momen lentur. 
+Fungsi utamanya adalah menjaga agar elemen batang tetap menyatu dan tidak patah ketika memikul 
+beban. Contoh penerapannya adalah gaya aksial F1, F2, dan F3 pada batang-batang segitiga rangka. 
+Gaya dalam ini dicari nilainya menggunakan persamaan kesetimbangan gaya simpul dan divalidasi 
+tandanya apakah berupa batang tarik atau batang tekan.
+
+[Gaya Reaksi Tumpuan (Support Reaction Force)]
+Gaya Reaksi Tumpuan adalah gaya penyeimbang eksternal yang dihasilkan oleh struktur tumpuan 
+(seperti sendi, rol, atau jepit) untuk menahan gaya luar yang bekerja pada struktur agar bangunan 
+tetap diam di tempatnya (tidak bergerak secara translasi atau rotasi). Konsep dasarnya mengikuti 
+Hukum Ketiga Newton (Aksi-Reaksi), di mana aksi berupa beban luar akan menghasilkan reaksi penyeimbang 
+dengan magnitudo yang sama tetapi arah berlawanan pada tumpuan. Fungsi utamanya adalah menjaga 
+kestabilan statis struktur keseluruhan. Contoh penerapannya adalah reaksi H1 (horizontal kiri), 
+V1 (vertikal bawah), dan V3 (vertikal atas) pada rangka batang segitiga. Istilah ini terkait 
+langsung dengan tumpuan sendi, tumpuan rol, dan beban terpusat.
+
+--------------------------------------------------------------------------------
+H
+--------------------------------------------------------------------------------
+
+[Hukum Kesetimbangan Statis / Persamaan Dasar Kesetimbangan (PDK)]
+Hukum Kesetimbangan Statis adalah prinsip fisika mekanika rekayasa yang menyatakan bahwa jika 
+suatu benda tegar berada dalam kondisi diam (statis), maka jumlah total gaya dan momen yang 
+bekerja pada benda tersebut harus bernilai nol. Konsep dasarnya dirumuskan dalam tiga persamaan 
+kesetimbangan 2D, yaitu: jumlah gaya horizontal sama dengan nol (SUM FH = 0), jumlah gaya vertikal 
+sama dengan nol (SUM FV = 0), dan jumlah momen sama dengan nol (SUM M = 0). Fungsi utamanya adalah 
+sebagai alat perumus sistem persamaan linear koordinat gaya pada setiap simpul rangka batang. 
+Contoh penerapannya adalah penyusunan Persamaan (5) sampai (10) pada simpul nodal-1, nodal-2, dan 
+nodal-3 rangka segitiga. PDK terkait langsung dengan penyusunan SPL dan Matriks Augmented.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Matriks Augmented (Augmented Matrix)]
+Matriks Augmented adalah matriks gabungan yang dibentuk dengan menyejajarkan kolom matriks koefisien 
+A dengan vektor konstanta hasil B dari suatu sistem persamaan linear. Konsep dasarnya adalah 
+menyederhanakan penulisan notasi matematika SPL ke dalam bentuk tabel numerik agar komputer dapat 
+memproses operasi baris elementer secara serentak. Fungsi utamanya adalah menjadi wadah data input 
+bagi algoritma solver eliminasi Gauss-Jordan. Contoh penerapannya adalah matriks ukuran 6 baris x 7 
+kolom yang memuat koefisien trigonometri cosinus/sinus sudut rangka batang dan beban 2 Ton. 
+Matriks augmented berkaitan dengan SPL, OBE, dan RREF.
+
+[Metode Numerik (Numerical Method)]
+Metode Numerik adalah teknik matematika yang digunakan untuk merumuskan masalah matematis agar 
+dapat diselesaikan dengan operasi aritmatika biasa (tambah, kurang, kali, bagi) guna memperoleh 
+nilai pendekatan (aproksimasi) ketika solusi analitik sulit atau tidak mungkin ditemukan. Konsep 
+dasarnya mengandalkan iterasi dan representasi diskret angka numerik yang rentan terhadap galat 
+(error). Fungsi utamanya adalah memecahkan persamaan matematika yang kompleks menggunakan program 
+komputer. Contoh penerapannya adalah penggunaan Eliminasi Gauss-Jordan untuk mencari gaya dalam 
+batang jembatan. Metode numerik dikontraskan dengan metode analitik, dan terkait erat dengan SPL 
+dan komputerisasi.
+
+--------------------------------------------------------------------------------
+N
+--------------------------------------------------------------------------------
+
+[Nodal / Titik Simpul (Joint)]
+Nodal adalah titik pertemuan atau sambungan tempat bertemunya ujung-ujung elemen rangka batang. 
+Konsep dasarnya dalam analisis rangka batang diasumsikan sebagai sambungan pena (pin-jointed) bebas 
+gesekan yang hanya mentransmisikan gaya aksial tarik atau tekan (tidak mentransmisikan momen). 
+Fungsi utamanya adalah sebagai lokasi penerapan beban luar serta titik pusat perumusan kesetimbangan 
+gaya (SUM FH = 0, SUM FV = 0). Contoh penerapannya adalah Nodal 1 (sambungan tumpuan sendi), 
+Nodal 2 (titik kerja beban 2 Ton), dan Nodal 3 (sambungan tumpuan rol). Nodal berkaitan erat 
+dengan kesetimbangan statis simpul dan rangka batang segitiga.
+
+--------------------------------------------------------------------------------
+R
+--------------------------------------------------------------------------------
+
+[Rangka Batang Segitiga / Truss]
+Rangka Batang Segitiga atau Truss adalah struktur konstruksi teknik sipil yang terdiri dari 
+susunan elemen lurus (batang) yang dihubungkan pada ujung-ujungnya membentuk jaringan segitiga 
+kaku yang stabil. Konsep dasarnya memanfaatkan sifat kekakuan geometri segitiga, di mana bentuk 
+segitiga tidak dapat berdeformasi tanpa mengubah panjang salah satu batangnya. Fungsi utamanya 
+adalah memikul beban bentang panjang seperti pada atap gedung, jembatan, dan menara pemancar dengan 
+bobot struktur yang relatif ringan. Contoh penerapannya adalah struktur jembatan rangka baja sederhana. 
+Truss berkaitan dengan gaya dalam (tarik/tekan), nodal, tumpuan sendi/rol, dan analisa struktur.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[Sistem Persamaan Linear (SPL)]
+Sistem Persamaan Linear adalah kumpulan dua atau lebih persamaan linear dengan variabel-variabel 
+tidak diketahui yang sama yang harus dipenuhi secara bersamaan. Konsep dasarnya merepresentasikan 
+hubungan kesetimbangan mekanika antar-komponen struktur ke dalam bentuk persamaan linear simultan. 
+Fungsi utamanya adalah memodelkan interaksi gaya dalam dan reaksi tumpuan akibat beban luar. Contoh 
+penerapannya adalah SPL 6 variabel dan 6 persamaan kesetimbangan gaya pada rangka batang segitiga. 
+SPL berkaitan erat dengan Matriks Augmented, Eliminasi Gauss-Jordan, dan PDK.
+
+--------------------------------------------------------------------------------
+T
+--------------------------------------------------------------------------------
+
+[Tumpuan Roll (Roller Support)]
+Tumpuan Roll adalah jenis tumpuan struktur yang dirancang hanya mampu menahan gaya reaksi pada arah 
+tegak lurus landasannya (vertikal saja jika landasannya horizontal). Konsep dasarnya membebaskan 
+gerak translasi horizontal dan gerak rotasi struktur pada titik tersebut. Fungsi utamanya adalah 
+memberikan kebebasan memuai atau menyusut pada jembatan akibat perubahan suhu tanpa menimbulkan 
+tegangan tambahan. Contoh penerapannya adalah tumpuan roll pada nodal-3 jembatan rangka segitiga yang 
+menghasilkan gaya reaksi tunggal V3. Istilah ini terkait dengan tumpuan sendi dan gaya reaksi tumpuan.
+
+[Tumpuan Sendi (Pin / Hinge Support)]
+Tumpuan Sendi adalah jenis tumpuan struktur yang mampu menahan gaya reaksi pada arah horizontal 
+dan vertikal secara bersamaan, namun membebaskan struktur untuk berotasi (berputar). Konsep dasarnya 
+menghasilkan dua komponen reaksi gaya penyeimbang (H dan V) guna mencegah pergeseran lateral maupun 
+vertikal pada titik tumpuan tersebut. Fungsi utamanya adalah mengunci posisi titik tumpu utama 
+bangunan ke fondasi tanah. Contoh penerapannya adalah tumpuan sendi pada nodal-1 rangka batang yang 
+menghasilkan reaksi H1 dan V1. Istilah ini terkait dengan tumpuan roll dan gaya reaksi tumpuan.
+================================================================================

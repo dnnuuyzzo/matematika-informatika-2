@@ -1,0 +1,75 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: KALKULUS INTEGRAL UNTUK VOLUME BENDA PUTAR
+================================================================================
+Materi Acuan : [JURNAL] - Eksplorasi Kalkulus Integral dalam Mengukur Volume 
+                Benda Hasil Rotasi Kurva Sederhana Berbantu Geogebra
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+B
+--------------------------------------------------------------------------------
+
+[Benda Putar / Benda Hasil Rotasi (Solid of Revolution)]
+Benda Putar adalah objek geometris tiga dimensi (3D) yang terbentuk ketika suatu daerah dua dimensi pada sebuah bidang diputar penuh (360 derajat) mengelilingi sebuah garis lurus yang bertindak sebagai sumbu rotasi. Konsep dasarnya berakar dari menyapu ruang oleh daerah datar, menciptakan volume padat berongga atau pejal. Fungsi utamanya dalam kalkulus adalah sebagai objek fisik yang volumenya dihitung dengan mengintegrasikan pias-pias penampangnya. Contoh penerapannya adalah ketika kurva parabolik y = x² diputar terhadap sumbu-x membentuk objek menyerupai corong atau terompet paraboloid. Benda putar sangat bergantung pada bentuk kurva awal, batas interval rotasi, serta letak sumbu rotasi.
+
+--------------------------------------------------------------------------------
+G
+--------------------------------------------------------------------------------
+
+[Galat Komputasi / Selisih Persentase (Computation Error / Percentage Difference)]
+Galat Komputasi adalah selisih atau tingkat penyimpangan hasil numerik yang dihasilkan oleh perangkat lunak komputer terhadap nilai eksak atau analitis yang dihitung secara manual menggunakan teori integrasi matematika murni. Konsep dasarnya dipengaruhi oleh ketelitian pembulatan konstanta 𝜋 (pi) dan jumlah partisi (pia-pia) numerik yang digunakan. Fungsi utamanya adalah sebagai parameter keakuratan dan validitas metode simulasi digital. Contoh dalam jurnal ini adalah selisih volume rotasi kurva y = x² metode cakram yang hanya sebesar 0,069666% (Volume Manual = 20,096; Volume GeoGebra = 20,11). Galat ini berkaitan erat dengan presisi sistem numerik komputer.
+
+[GeoGebra]
+GeoGebra adalah perangkat lunak matematika dinamis dan open-source yang mengintegrasikan geometri, aljabar, lembar kerja, grafik 2D dan 3D, kalkulus, serta statistik dalam satu paket yang mudah digunakan. Konsep dasarnya menyediakan jembatan interaktif antara representasi rumus aljabar (analitik) dengan bentuk gambar geometri (visual). Fungsi utamanya dalam pembelajaran kalkulus integral adalah memvisualisasikan daerah kurva dan merekonstruksi bentuk benda putar 3D hasil rotasi secara real-time. Contoh penerapannya dalam penelitian ini adalah penggunaan perintah Curve() dan Surface() untuk memodelkan solid rotasi kurva linear dan trigonometri secara interaktif di layar komputer.
+
+--------------------------------------------------------------------------------
+I
+--------------------------------------------------------------------------------
+
+[Integrasi Numerik (Numerical Integration)]
+Integrasi Numerik adalah sekumpulan metode atau algoritma matematika yang digunakan untuk menghitung nilai hampiran (pendekatan) dari integral tentu ketika fungsi integran tidak memiliki antiturunan analitik yang sederhana, atau ketika data fungsi hanya tersedia dalam bentuk titik-titik diskret. Konsep dasarnya adalah membagi interval integrasi menjadi n sub-interval kecil dan menghitung jumlah luas pias-pias tersebut menggunakan pendekatan geometri (seperti trapesium atau parabola). Fungsi utamanya adalah menyelesaikan masalah integral di komputer secara numerik. Contoh penerapannya dalam program Python ini adalah penggunaan Aturan Simpson Komposit untuk menghitung volume secara presisi tinggi.
+
+[Integral Tentu (Definite Integral)]
+Integral Tentu adalah konsep kalkulus yang menyatakan akumulasi limit dari jumlah Riemann, yang secara geometris merepresentasikan luas daerah bersih yang dibatasi oleh kurva fungsi f(x), sumbu horizontal, dan garis batas tegak batas bawah (a) serta batas atas (b). Konsep dasarnya mengubah laju perubahan sesaat kontinu menjadi total akumulasi nilai fisik. Fungsi utamanya dalam topik ini adalah sebagai model matematika dasar untuk merumuskan volume benda putar melalui penjumlahan pias cakram atau kulit tabung tak hingga. Contoh penerapannya adalah merumuskan volume sebagai integral tentu dari luas penampang lingkaran cakram dari batas x=0 hingga x=2.
+
+[Interval Integrasi (Integration Interval)]
+Interval Integrasi adalah jangka nilai atau daerah batas koordinat (absis/ordinat) tempat kurva f(x) didefinisikan untuk dihitung luasannya dan diputar mengelilingi sumbu rotasi, biasanya ditulis sebagai [a, b]. Konsep dasarnya bertindak sebagai batas bawah integrasi (a) dan batas atas integrasi (b) dalam integral tentu. Fungsi utamanya adalah membatasi bentang panjang benda putar sepanjang sumbu rotasinya agar volumenya bernilai berhingga. Contoh penerapannya adalah interval batas [0, 3] untuk membatasi panjang kurva linear y = 2x+1 dalam perhitungan volume benda putar.
+
+--------------------------------------------------------------------------------
+K
+--------------------------------------------------------------------------------
+
+[Kurva Parabolik (Parabolic Curve)]
+Kurva Parabolik adalah bentuk geometris dua dimensi (2D) melengkung simetris yang didefinisikan oleh fungsi kuadrat polinomial pangkat dua. Konsep dasarnya memiliki titik puncak, sumbu simetri, dan laju pertumbuhan kuadratis. Fungsi utamanya dalam studi kasus ini adalah sebagai kurva pembentuk benda putar paraboloid. Contoh penerapannya adalah memutar kurva y = x² pada interval [0, 2] mengelilingi sumbu-x untuk menghasilkan benda putar pejal paraboloid yang mirip mangkuk atau cangkir di ruang 3D.
+
+[Kurva Trigonometri (Trigonometric Curve)]
+Kurva Trigonometri adalah bentuk geometris berulang (periodik) yang dihasilkan oleh grafik fungsi trigonometri (seperti sinus, kosinus, atau tangen). Konsep dasarnya menggambarkan gerakan harmonik sederhana, gelombang, atau sudut segitiga di bidang kartesius. Fungsi utamanya dalam penelitian ini adalah sebagai kurva batas atas berbentuk gelombang sinusoidal y = sin(x) pada interval [0, 𝜋]. Contoh penerapannya adalah memutar kurva sinus tersebut mengelilingi sumbu-y menggunakan metode kulit tabung untuk menghasilkan benda putar berbentuk mirip drum atau kendang bergelombang simetris.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Metode Cakram (Disk Method)]
+Metode Cakram adalah salah satu teknik kalkulus untuk menghitung volume benda putar dengan cara mempartisi benda tersebut menjadi pias-pias tipis berbentuk silinder lingkaran padat (cakram) tegak lurus terhadap sumbu rotasi. Konsep dasarnya diturunkan dari luas lingkaran A = 𝜋 * r², di mana jari-jari r merupakan tinggi kurva y = f(x) dan ketebalan cakram adalah dx. Fungsi utamanya adalah menghitung volume benda putar pejal yang tidak berongga di tengahnya. Contoh penerapannya adalah merumuskan volume rotasi kurva y = 2x+1 terhadap sumbu-x dengan mengintegrasikan 𝜋 * (2x+1)² dx pada selang batas [0, 3].
+
+[Metode Kulit Tabung / Selimut Tabung (Shell Method)]
+Metode Kulit Tabung adalah teknik kalkulus untuk menghitung volume benda putar dengan cara mempartisi benda tersebut menjadi silinder-silinder tipis konsentris (kulit tabung berongga) yang sejajar dengan sumbu rotasi. Konsep dasarnya diturunkan dari luas selimut tabung A = 2𝜋 * r * h, di mana r adalah jari-jari rata-rata (jarak ke sumbu putar) and h adalah tinggi tabung (nilai fungsi kurva). Fungsi utamanya adalah mempermudah perhitungan volume benda putar yang sumbu rotasinya sejajar sumbu-y atau ketika metode cakram terlalu rumit diintegrasikan. Contoh penerapannya adalah menghitung volume rotasi y = sin(x) mengelilingi sumbu-y dengan mengintegrasikan 2𝜋 * x * sin(x) dx pada interval [0, 𝜋].
+
+[Metode Simpson (Simpson's Rule)]
+Metode Simpson adalah algoritma integrasi numerik yang membagi interval integrasi menjadi sejumlah genap sub-interval dan mendekati kurva fungsi pada setiap pasang sub-interval dengan menggunakan parabola interpolasi (polinomial derajat dua). Konsep dasarnya memberikan bobot lebih tinggi pada titik tengah pias untuk meningkatkan akurasi hampiran dibandingkan metode trapesium. Fungsi utamanya dalam komputasi program Python adalah menghitung nilai numerik volume benda putar dengan galat yang sangat kecil. Contoh penggunaannya adalah menghitung integrasi numerik volume di setiap studi kasus untuk dibandingkan dengan metode analitik murni.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[Sumbu Rotasi (Axis of Revolution / Axis of Rotation)]
+Sumbu Rotasi adalah garis lurus tetap yang bertindak sebagai poros atau pusat putaran dari suatu daerah kurva datar untuk membentuk benda putar 3D. Konsep dasarnya membatasi arah geometris putaran daerah koordinat. Fungsi utamanya dalam penentuan rumus integral adalah menentukan apakah variabel integrasi menggunakan dx atau dy, serta metode apa yang lebih praktis digunakan. Contoh penerapannya dalam jurnal adalah memutar kurva mengelilingi sumbu-X untuk metode cakram dan mengelilingi sumbu-Y untuk metode kulit tabung.
+
+--------------------------------------------------------------------------------
+V
+--------------------------------------------------------------------------------
+
+[Visualisasi 3D (Three-Dimensional Visualization)]
+Visualisasi 3D adalah proses penyajian data geometris atau spasial dalam bentuk gambar tiga dimensi yang realistis pada media layar dua dimensi dengan memanfaatkan teknik proyeksi perspektif, pencahayaan, arsiran warna, dan perputaran sudut pandang (rendering). Konsep dasarnya memberikan ilusi kedalaman ruang (sumbu Z) di samping sumbu X dan Y. Fungsi utamanya dalam pembelajaran matematika adalah memperkuat pemahaman intuitif mahasiswa pemula dengan menyajikan bentuk konkret benda putar hasil rotasi. Contoh penerapannya adalah visualisasi permukaan benda putar berbentuk Blues (cakram sumbu-x) dan Greens (kulit tabung sumbu-y) menggunakan pustaka Matplotlib 3D pada program Python.

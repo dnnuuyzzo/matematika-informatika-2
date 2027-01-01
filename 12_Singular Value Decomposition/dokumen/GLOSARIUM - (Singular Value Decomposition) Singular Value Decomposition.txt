@@ -1,0 +1,82 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: SINGULAR VALUE DECOMPOSITION (SVD) KOMPLEKS
+================================================================================
+Materi Acuan : [JURNAL] Aplikasi Singular Value Decomposition (SVD) pada Sistem 
+                Persamaan Linear Kompleks
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+B
+--------------------------------------------------------------------------------
+
+[Basis Ortonormal (Orthonormal Basis)]
+Basis Ortonormal adalah himpunan vektor dalam ruang hasil kali dalam di mana setiap pasangan vektor yang berbeda selalu tegak lurus satu sama lain (ortogonal), dan setiap vektor memiliki panjang (Euclidean norm) tepat sama dengan satu. Dalam konteks SVD, kolom-kolom dari matriks uniter U (vektor singular kiri) dan kolom-kolom dari matriks uniter V (vektor singular kanan) masing-masing membentuk basis ortonormal untuk ruang dimensi m dan n.
+
+--------------------------------------------------------------------------------
+H
+--------------------------------------------------------------------------------
+
+[Hasil Kali Dalam Kompleks (Hermitian Inner Product)]
+Hasil Kali Dalam Kompleks adalah operasi matematika yang memetakan dua vektor kompleks u dan v di ruang C^n ke sebuah nilai skalar kompleks. Untuk vektor kolom kompleks u dan v, operasi ini didefinisikan sebagai hasil kali dari konjugat transpos vektor kedua dengan vektor pertama: <u, v> = v^H * u. Hasil kali dalam digunakan untuk mendefinisikan konsep panjang (norm) dan sudut (ortogonalitas) di ruang bilangan kompleks.
+
+--------------------------------------------------------------------------------
+K
+--------------------------------------------------------------------------------
+
+[Konjugat Transpos (Hermitian Transpose / Conjugate Transpose)]
+Konjugat Transpos adalah operasi linear pada matriks kompleks di mana matriks tersebut ditranspos (baris ditukar menjadi kolom) dan setiap entri bilangan kompleks di dalamnya diganti dengan nilai konjugatnya (mengubah tanda bagian imajiner). Dinotasikan dengan simbol A^H atau A*. Operasi ini setara dengan operasi transpos biasa pada matriks riil.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Matriks Kompleks (Complex Matrix)]
+Matriks Kompleks adalah matriks matematika di mana elemen-elemen di dalamnya berupa bilangan kompleks z = a + bi (dengan i sebagai unit imajiner sqrt(-1)). Operasi aritmatika pada matriks kompleks mengikuti kaidah aljabar bilangan kompleks, termasuk penjumlahan, perkalian matriks, dan pencarian nilai eigen.
+
+[Matriks Uniter (Unitary Matrix)]
+Matriks Uniter adalah matriks persegi kompleks U di mana konjugat transposnya setara dengan inversnya sendiri, memenuhi hubungan U^H * U = U * U^H = I (dengan I adalah matriks identitas). Matriks uniter mempertahankan panjang vektor dan sudut setelah perkalian matriks, analog dengan matriks ortogonal pada ruang riil.
+
+--------------------------------------------------------------------------------
+N
+--------------------------------------------------------------------------------
+
+[Nilai Singular (Singular Value)]
+Nilai Singular adalah nilai riil non-negatif sigma_i dari suatu matriks A yang diperoleh dengan menarik akar kuadrat dari nilai eigen positif dari matriks A^H * A (atau A * A^H). Nilai-nilai singular ini melambangkan faktor pengali sepanjang arah vektor singular utama dan disusun secara menurun di diagonal matriks S.
+
+[Norm Euclidean (Euclidean Norm / L2-norm)]
+Norm Euclidean adalah ukuran panjang dari sebuah vektor di ruang kompleks. Untuk vektor u, dihitung sebagai akar kuadrat dari hasil kali dalam vektor tersebut dengan dirinya sendiri: ||u||_2 = sqrt(u^H * u). Dalam metode kuadrat terkecil (least-squares), norm ini digunakan untuk mengukur besar galat dari vektor residual.
+
+--------------------------------------------------------------------------------
+P
+--------------------------------------------------------------------------------
+
+[Pseudoinverse Moore-Penrose]
+Pseudoinverse Moore-Penrose adalah generalisasi dari operasi invers matriks yang berlaku untuk matriks non-persegi (persegi panjang) atau matriks singular, dinotasikan dengan A^+. Melalui SVD, pseudoinverse dirumuskan sebagai A^+ = V * S^+ * U^H, di mana S^+ dibentuk dengan membalik setiap nilai singular non-nol (1/sigma_i) dan men-transposisikannya.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[Singular Value Decomposition (SVD)]
+Singular Value Decomposition adalah metode faktorisasi matriks kompleks A berukuran m x n menjadi perkalian tiga komponen matriks: A = U * S * V^H. Metode ini memisahkan matriks menjadi rotasi pertama (oleh V^H), peregangan skala sepanjang koordinat utama (oleh S), dan rotasi kedua (oleh U). SVD merupakan salah satu alat paling kuat dalam aljabar linear untuk analisis data, kompresi citra, dan penyelesaian masalah kuadrat terkecil.
+
+[Sistem Persamaan Linear Konsisten (Consistent Linear System)]
+Sistem Persamaan Linear Konsisten adalah sistem persamaan linear yang memiliki setidaknya satu solusi nilai variabel yang memenuhi seluruh persamaan secara tepat. Solusi tersebut dapat berupa solusi unik tunggal atau tak hingga banyaknya solusi.
+
+[Sistem Persamaan Linear Tidak Konsisten (Inconsistent Linear System)]
+Sistem Persamaan Linear Tidak Konsisten adalah sistem persamaan linear yang tidak memiliki solusi eksak karena persamaan-persamaannya saling bertentangan (misalnya sistem yang overdetermined di mana jumlah persamaan lebih banyak dari variabel). Pada sistem seperti ini, perkalian A * X tidak akan pernah tepat menghasilkan B.
+
+[Solusi Pendekatan Terbaik (Best Approximation Solution)]
+Solusi Pendekatan Terbaik adalah solusi hampiran X_opt untuk sistem persamaan linear tidak konsisten AX = B yang diperoleh dengan meminimalkan panjang dari vektor residual ||AX - B||_2. Solusi ini mewakili titik proyeksi terdekat dari vektor B ke ruang kolom matriks A.
+
+--------------------------------------------------------------------------------
+V
+--------------------------------------------------------------------------------
+
+[Vektor Singular Kanan (Right Singular Vectors)]
+Vektor Singular Kanan adalah vektor-vektor kolom dari matriks uniter V yang diperoleh sebagai vektor eigen orthonormal dari matriks A^H * A. Vektor-vektor ini mewakili sumbu koordinat input utama matriks A.
+
+[Vektor Singular Kiri (Left Singular Vectors)]
+Vektor Singular Kiri adalah vektor-vektor kolom dari matriks uniter U yang diperoleh sebagai vektor eigen orthonormal dari matriks A * A^H. Vektor-vektor ini mewakili basis koordinat output utama matriks A.

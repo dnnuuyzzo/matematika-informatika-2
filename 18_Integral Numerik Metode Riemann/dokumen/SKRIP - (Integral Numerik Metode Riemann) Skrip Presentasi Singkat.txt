@@ -1,0 +1,38 @@
+==================================================
+SKRIP PRESENTASI: #3 INTEGRAL NUMERIK METODE RIEMANN
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Halo Pak Dosen dan teman-teman sekalian. Sekarang kelompok kami akan memaparkan tentang 'Integral Numerik Metode Riemann'. Presentasi ini didasarkan pada jurnal ilmiah 'Penerapan Integral Numerik dalam Menghitung Luas Daerah Tidak Beraturan'. Kami ingin menunjukkan bagaimana komputer menghitung luas daerah di bawah kurva tanpa perlu tahu fungsi antiturunannya (antiderivative)."
+
+[LANDASAN TEORI SINGKAT]
+"Metode Riemann Sum adalah dasar dari konsep integral tentu. Luas di bawah kurva f(x) didekati dengan membagi area tersebut menjadi n buah persegi panjang dengan lebar delta x = (b - a)/n. Luas totalnya adalah jumlah dari semua persegi panjang tersebut:
+    L = sum_{i=1}^{n} f(x_i) * delta x
+Ada tiga variasi titik sampel x_i: Riemann Kiri (Left), Riemann Kanan (Right), dan Riemann Tengah (Midpoint). Metode ini sering dipakai untuk menghitung luas wilayah pada peta digital atau luas penampang sungai yang bentuk pinggirannya acak."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Di dalam kode Python, kami merancang skrip modular yang memuat fungsi `riemann_kiri`, `riemann_kanan`, dan `riemann_tengah`. Kami menguji kode ini pada fungsi non-linear f(x) = x^2 + 2x pada interval [0, 3]. Kita bisa mengatur jumlah partisi n secara dinamis untuk membandingkan seberapa cepat galat (error) menyusut seiring bertambahnya n."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Untuk n = 100 partisi pada interval [0, 3], nilai eksak integral adalah 18.0. Hasil perhitungan kami menunjukkan: Riemann Kiri = 17.79, Riemann Kanan = 18.20, dan Riemann Tengah = 17.99. Terlihat jelas bahwa Riemann Tengah (Midpoint) memiliki tingkat akurasi paling tinggi dengan galat mendekati 0. Grafik batang yang dihasilkan menunjukkan bagaimana persegi panjang tersebut mengisi ruang di bawah kurva f(x)."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Mengapa Riemann Tengah lebih akurat dibandingkan Riemann Kiri dan Kanan?"
+   Jawab: "Karena pada Riemann Tengah, error yang berupa kelebihan area (overestimate) dan kekurangan area (underestimate) di setiap subinterval saling mengompensasi atau membatalkan satu sama lain, sehingga menghasilkan pendekatan yang lebih dekat ke nilai eksak."
+2. Dosen: "Berapa kompleksitas komputasi dari algoritma ini?"
+   Jawab: "Kompleksitasnya adalah O(n), di mana waktu eksekusi berbanding lurus dengan jumlah partisi n. Komputasinya sangat ringan bahkan untuk n bernilai jutaan."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Materi ini mengimplementasikan Integral Numerik Riemann Sum (Kiri, Kanan, Tengah) untuk mendekati luas di bawah kurva f(x) = x^2 + 2x pada interval [0, 3]. Hasil eksekusi menunjukkan Riemann Tengah paling mendekati nilai eksak (18.0) dengan hasil 17.99 pada n = 100. Visualisasi menunjukkan persegi panjang partisi mengisi area di bawah kurva.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Riemann Sum, Partisi Persegi Panjang, Midpoint Rule, Analisis Galat.
+Rumus Penting: L = sum f(x_i) * delta x
+Output Utama: Riemann Tengah = 17.99 (Eksak = 18.0).

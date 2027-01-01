@@ -1,0 +1,43 @@
+GLOSARIUM - ELIMINASI GAUSS
+===========================
+
+Berikut adalah glosarium istilah penting yang terdapat pada materi "Penerapan Aljabar Linear Dalam Penyelesaian Sistem Persamaan Linear Menggunakan Metode Eliminasi Gauss" disusun berdasarkan urutan alfabet (A–Z) beserta penjelasan lengkap:
+
+1. Aljabar Linear
+   Aljabar linear merupakan cabang matematika yang mempelajari sistem persamaan linear beserta pemetaannya, vektor, matriks, ruang vektor, dan transformasi linear. Konsep dasarnya berakar pada penyelesaian sistem persamaan yang memiliki hubungan linier. Fungsi aljabar linear adalah menyediakan fondasi matematis bagi analisis numerik modern, ilmu data, dan pemrograman komputer. Dalam materi ini, aljabar linear berperan sebagai payung teori utama yang membawahi konsep matriks augmented dan metode penyelesaian eliminasi.
+
+2. Dekomposisi LU
+   Dekomposisi LU adalah metode faktorisasi matriks yang memecah matriks koefisien persegi $A$ menjadi perkalian dua matriks, yaitu matriks segitiga bawah (L - Lower) dan matriks segitiga atas (U - Upper), sehingga $A = LU$. Metode ini sangat berguna untuk menyelesaikan sistem persamaan linear dengan matriks koefisien yang sama tetapi memiliki vektor konstanta $B$ yang berbeda secara efisien. Keterkaitannya sangat erat dengan eliminasi Gauss karena proses pencarian matriks segitiga atas $U$ memiliki algoritma dan langkah operasi baris elementer yang identik.
+
+3. Eselon Baris (Echelon Form / Segitiga Atas)
+   Bentuk eselon baris atau matriks segitiga atas adalah representasi matriks persegi di mana seluruh elemen di bawah diagonal utamanya bernilai nol. Konsep dasarnya adalah menyederhanakan sistem agar variabel terakhir hanya memiliki satu koefisien aktif. Fungsi utamanya adalah mempermudah proses substitusi balik karena nilai variabel terbawah dapat langsung ditemukan tanpa eliminasi tambahan. Bentuk eselon baris dicapai sebagai hasil akhir dari tahapan eliminasi maju.
+
+4. Eliminasi Gauss-Jordan
+   Eliminasi Gauss-Jordan adalah pengembangan lanjut dari metode eliminasi Gauss konvensional. Perbedaan utamanya terletak pada bentuk akhir matriks, di mana eliminasi Gauss-Jordan tidak hanya membuat elemen di bawah diagonal utama menjadi nol (segitiga atas), tetapi juga mengubah elemen di atas diagonal utama menjadi nol dan membuat elemen diagonal utama bernilai satu (menjadi matriks identitas). Fungsi utamanya adalah langsung memberikan solusi akhir secara langsung tanpa memerlukan proses substitusi balik lagi.
+
+5. Eliminasi Maju (Forward Elimination)
+   Eliminasi maju adalah tahapan pertama dalam metode eliminasi Gauss yang bertujuan mengubah matriks augmented awal menjadi matriks berbentuk eselon baris (segitiga atas). Cara kerjanya adalah dengan melakukan operasi baris elementer secara bertahap pada baris-baris di bawah elemen pivot untuk membuat elemen-elemen kolom di bawah diagonal utama bernilai nol. Keterkaitannya sangat erat dengan substitusi balik karena hasil dari eliminasi maju merupakan input wajib sebelum substitusi balik dapat dijalankan.
+
+6. Matriks Augmented (Matriks Diperluas)
+   Matriks augmented adalah representasi tabel matriks yang menggabungkan matriks koefisien variabel $A$ dengan matriks konstanta hasil $B$ ke dalam satu matriks tunggal yang dipisahkan oleh garis vertikal $[A | B]$. Konsep dasarnya adalah menyederhanakan penulisan SPL agar manipulasi aljabar hanya dilakukan pada angka koefisiennya saja tanpa menuliskan variabel berulang kali. Matriks ini merupakan objek utama yang dikenai Operasi Baris Elementer (OBE) dalam proses eliminasi.
+
+7. Matriks Singuler
+   Matriks singuler adalah matriks persegi yang memiliki nilai determinan tepat sama dengan nol ($\det(A) = 0$). Karakteristik utama dari matriks ini adalah tidak memiliki matriks balikan (invers). Dalam kaitannya dengan SPL, matriks koefisien yang bersifat singuler menandakan bahwa sistem persamaan tersebut tidak memiliki solusi unik (mungkin memiliki solusi tak terhingga atau tidak memiliki solusi sama sekali) karena nilai diagonal utama (pivot) akan menghasilkan nol selama eliminasi tanpa adanya baris pengganti.
+
+8. Operasi Baris Elementer (OBE)
+   Operasi Baris Elementer adalah serangkaian operasi aritmetika dasar yang diterapkan langsung pada baris-baris matriks augmented tanpa mengubah nilai kebenaran atau solusi dari sistem persamaan linear tersebut. OBE terdiri dari tiga jenis operasi legal, yaitu mengalikan suatu baris dengan bilangan real bukan nol, menjumlahkan kelipatan suatu baris ke baris yang lain, dan menukar posisi dua baris (pivoting). OBE merupakan instrumen utama yang digunakan selama proses eliminasi maju.
+
+9. Partial Pivoting (Pivoting Parsial)
+   Partial pivoting adalah teknik stabilisasi numerik yang dilakukan dengan cara mencari elemen dengan nilai mutlak terbesar di kolom yang sama di bawah baris pivot, lalu menukar baris tersebut ke posisi diagonal utama sebelum melakukan eliminasi. Fungsi utamanya adalah menghindari kesalahan pembagian dengan nol dan meminimalkan galat pembulatan (round-off error) pada sistem komputasi ketika menangani angka yang sangat kecil atau besar. Keterkaitannya adalah sebagai bagian modifikasi pengaman di dalam fungsi eliminasi maju.
+
+10. Pivot (Elemen Poros)
+    Pivot atau elemen poros adalah elemen diagonal utama matriks ($M[i][i]$) yang digunakan sebagai basis pembagi untuk mengeliminasi elemen-elemen di bawahnya pada kolom yang sama. Konsep dasarnya adalah bertindak sebagai jangkar operasi matematika. Jika nilai pivot mendekati atau bernilai nol, operasi eliminasi tidak dapat dilanjutkan kecuali dilakukan pertukaran baris dengan baris lain di bawahnya yang memiliki nilai kolom bukan nol melalui proses pivoting.
+
+11. Solusi Unik (Solusi Tunggal)
+    Solusi unik adalah kondisi di mana sistem persamaan linear memiliki tepat satu nilai penyelesaian yang pasti untuk masing-masing variabelnya (misalnya solusi dari SPL jurnal $x=0, y=4, z=2$). Konsep dasarnya tercapai apabila jumlah persamaan independen sama dengan jumlah variabel yang tidak diketahui, dan matriks koefisiennya non-singuler (determinan tidak nol). Metode eliminasi Gauss sangat efektif dan efisien untuk memecahkan sistem yang memiliki solusi unik.
+
+12. Substitusi Balik (Backward Substitution)
+    Substitusi balik adalah tahapan kedua dan terakhir dalam metode eliminasi Gauss. Cara kerjanya adalah dengan menyelesaikan nilai variabel terakhir dari baris paling bawah matriks segitiga atas, lalu mensubstitusikan nilai variabel yang telah diketahui tersebut ke baris di atasnya secara berurutan hingga variabel pertama ditemukan. Keterkaitannya adalah ia dijalankan langsung setelah tahapan eliminasi maju selesai dilakukan pada matriks augmented.
+
+13. Sistem Persamaan Linear (SPL)
+    Sistem Persamaan Linear adalah kumpulan dari dua atau lebih persamaan linear yang memiliki variabel-variabel yang sama. Persamaan linear dicirikan oleh variabel-variabel berpangkat satu dan tidak memuat fungsi non-linear (seperti perkalian antar variabel, trigonometri, atau eksponen). Fungsi utama dari pemecahan SPL adalah menemukan nilai variabel yang secara simultan memenuhi seluruh persamaan dalam sistem tersebut menggunakan representasi matriks.

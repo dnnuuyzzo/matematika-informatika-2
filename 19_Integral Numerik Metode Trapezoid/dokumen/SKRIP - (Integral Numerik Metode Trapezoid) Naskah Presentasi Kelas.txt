@@ -1,0 +1,38 @@
+==================================================
+SKRIP PRESENTASI: #4 INTEGRAL NUMERIK METODE TRAPEZOID
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Selamat pagi/siang rekan-rekan dan Pak Dosen. Kali ini kami membawa aplikasi kalkulus praktis di dunia elektro/energi melalui topik 'Integral Numerik Metode Trapezoida untuk Menghitung Konsumsi Listrik Harian'. Kami merujuk pada jurnal ilmiah yang menganalisis konsumsi energi listrik berdasarkan grafik daya dari sensor kWh meter."
+
+[LANDASAN TEORI SINGKAT]
+"Berbeda dengan Riemann yang memakai persegi panjang, Aturan Trapezoida (Trapezoidal Rule) menggunakan bentuk trapesium untuk mendekati luasan di bawah kurva. Logikanya, sisi atas trapesium mengikuti kemiringan kurva sehingga galatnya jauh lebih kecil. Rumus dasarnya adalah:
+    Integral = (delta x / 2) * [f(a) + 2*sum_{i=1}^{n-1} f(x_i) + f(b)]
+Di studi kasus ini, fungsi dayanya adalah f(t) (watt) yang berubah seiring waktu t (jam). Mengintegrasikan daya terhadap waktu akan memberikan total energi yang dikonsumsi dalam satuan watt-jam (Wh) atau kilowatt-jam (kWh)."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Dalam program Python, kami mensimulasikan data konsumsi daya harian dengan 24 titik data (mewakili 24 jam). Kami membuat fungsi `integrasi_trapezoid(x, y)` yang menerima array waktu dan daya, lalu menerapkan aturan trapezoid majemuk. Kami juga memanfaatkan DataFrame Pandas untuk menampilkan data daya per jam dan menyimpannya ke format CSV/JSON di folder `output`."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Berdasarkan simulasi profil daya listrik rumah tangga (kisaran 100W saat malam hingga 800W saat sore/malam hari), total energi listrik harian yang dihitung dengan metode trapezoida adalah sekitar 9.65 kWh. Grafik garis daya harian menunjukkan area di bawah kurva yang dibatasi oleh trapesium-trapesium kecil, memperlihatkan fluktuasi beban listrik rumah tangga secara dinamis."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Mengapa menggunakan metode Trapezoid untuk data sensor harian, bukan metode Simpson?"
+   Jawab: "Metode Trapezoid sangat cocok untuk data sensor diskrit dengan interval waktu yang tetap karena formulanya linear dan tidak memerlukan jumlah data yang harus genap seperti pada metode Simpson."
+2. Dosen: "Bagaimana implikasi galat dari Aturan Trapezoida ini?"
+   Jawab: "Galat Trapezoida sebanding dengan kuadrat dari lebar langkah (O(h^2)). Untuk data per jam (h=1), akurasinya sudah sangat memadai untuk estimasi tagihan listrik harian."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Topik ini menghitung konsumsi listrik harian (kWh) dari profil daya listrik harian menggunakan Aturan Trapezoida. Dengan input daya diskrit selama 24 jam, metode Trapezoid menghasilkan estimasi energi sebesar 9.65 kWh. Hasil disimpan dalam format terstruktur CSV/JSON serta divisualisasikan dalam grafik beban harian.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Aturan Trapezoida, Integrasi Beban Listrik, Energi Harian (kWh), Data Diskrit.
+Rumus Penting: Integral = (h/2) * [y_0 + 2*sum(y_i) + y_n]
+Output Utama: Konsumsi energi harian = 9.65 kWh.

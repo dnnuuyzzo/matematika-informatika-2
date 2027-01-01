@@ -1,0 +1,49 @@
+GLOSARIUM - EIGENVALUE DAN EIGENVECTOR
+======================================
+
+Berikut adalah glosarium istilah penting yang terdapat pada materi "Penggunaan Nilai dan Vektor Eigen Untuk Menentukan Prioritas Faktor-Faktor Penentu Pemilihan Tempat Makan" disusun berdasarkan urutan alfabet (A–Z) beserta penjelasan lengkap:
+
+1. Analytic Hierarchy Process (AHP)
+   Analytic Hierarchy Process atau Proses Hierarki Analitik adalah suatu metode pengambilan keputusan terstruktur untuk memecahkan masalah multi-kriteria yang kompleks. Konsep dasarnya adalah memecah masalah ke dalam suatu hierarki (sasaran, kriteria, dan alternatif), melakukan perbandingan berpasangan antar kriteria, dan mensintesis hasil perbandingan untuk memperoleh bobot prioritas. Fungsi utamanya adalah membantu pembuat keputusan menentukan prioritas terbaik secara logis dan terukur. Metode ini memanfaatkan nilai dan vektor eigen dari matriks perbandingan untuk menentukan bobot kepentingan relatif dari setiap kriteria.
+
+2. Consistency Index (CI)
+   Consistency Index atau Indeks Konsistensi adalah parameter kuantitatif yang digunakan untuk mengukur tingkat ketidakberaturan atau penyimpangan konsistensi logis dalam matriks perbandingan berpasangan AHP. CI dihitung dengan rumus $CI = (\lambda_{max} - n)/(n - 1)$, di mana $\lambda_{max}$ adalah nilai eigen maksimum dan $n$ adalah ukuran matriks (jumlah kriteria). Fungsi dari CI adalah menjadi langkah perantara sebelum menghitung rasio konsistensi (CR) guna memastikan bahwa penilaian yang diberikan responden tidak bersifat acak atau bertentangan satu sama lain.
+
+3. Consistency Ratio (CR)
+   Consistency Ratio atau Rasio Konsistensi adalah perbandingan antara Consistency Index (CI) dengan Random Index (RI) ($CR = CI / RI$). Konsep dasarnya dikembangkan oleh Thomas L. Saaty untuk memvalidasi tingkat keandalan matriks perbandingan. Fungsi utamanya adalah menentukan apakah matriks perbandingan berpasangan dinilai secara konsisten oleh responden. Matriks perbandingan dianggap valid dan memiliki konsistensi yang dapat diterima jika nilai $CR < 0.10$ ($10\%$). Keterkaitannya sangat erat dengan CI dan RI karena CR bergantung langsung pada kedua nilai tersebut.
+
+4. Determinan Matriks
+   Determinan matriks adalah nilai skalar unik yang diperoleh dari operasi elemen-elemen matriks persegi. Konsep dasarnya digunakan dalam aljabar linier untuk menentukan apakah suatu matriks memiliki invers atau tidak. Keterkaitannya dengan nilai eigen adalah determinan digunakan untuk menyusun persamaan karakteristik, di mana nilai eigen ($\lambda$) adalah akar-akar dari persamaan $\det(A - \lambda I) = 0$.
+
+5. Eigenvalue (Nilai Eigen)
+   Nilai Eigen adalah skalar $\lambda$ yang memenuhi persamaan linier $Ax = \lambda x$, di mana $A$ adalah matriks persegi dan $x$ adalah vektor eigen (vektor tak nol). Secara geometris, nilai eigen merepresentasikan faktor skala pengali (pembesaran atau penyusutan) dari vektor eigen setelah ditransformasikan oleh matriks $A$. Fungsi nilai eigen dalam AHP sangat penting karena nilai eigen maksimum ($\lambda_{max}$) digunakan untuk menguji konsistensi matriks perbandingan berpasangan.
+
+6. Eigenvector (Vektor Eigen)
+   Vektor Eigen adalah vektor tak nol $x$ yang arahnya tidak berubah ketika dikalikan dengan matriks transformasi persegi $A$, melainkan hanya mengalami perubahan panjang (magnitudo) sebesar nilai eigen ($\lambda$). Konsep dasarnya adalah arah vektor yang tetap invarian terhadap transformasi linier. Dalam AHP, vektor eigen yang telah dinormalkan (dengan membagi setiap elemen dengan jumlah total elemen) digunakan sebagai bobot prioritas akhir untuk menentukan kriteria yang paling dominan dalam pengambilan keputusan.
+
+7. Matriks Perbandingan Berpasangan (Pairwise Comparison Matrix)
+   Matriks perbandingan berpasangan adalah matriks persegi berdimensi $n \times n$ yang merepresentasikan perbandingan tingkat kepentingan relatif antara kriteria satu terhadap kriteria lainnya. Dalam jurnal, kriteria dibandingkan berpasangan (misal Harga vs Rasa, Harga vs Service, Rasa vs Service) menggunakan skala penilaian 1 hingga 4. Konsep dasarnya bersifat resiprokal, di mana jika kriteria A bernilai $a$ kali lebih dominan dibanding B, maka B terhadap A bernilai $1/a$. Matriks ini menjadi basis data awal untuk mencari nilai eigen dan vektor eigen prioritas.
+
+8. Matriks Positif
+   Matriks positif adalah matriks persegi dengan entri atau elemen berupa bilangan real yang seluruhnya bernilai positif (lebih besar dari nol). Karakteristik ini menjadi syarat mutlak dalam Teorema Perron-Frobenius yang menjamin keberadaan nilai eigen real positif dominan tunggal dan vektor eigen yang seluruh komponennya positif. Keterkaitannya dengan AHP adalah bahwa semua entri dalam matriks perbandingan berpasangan merupakan bilangan positif (skala kepentingan $> 0$), sehingga matriks perbandingan AHP selalu diklasifikasikan sebagai matriks positif.
+
+9. Nilai Eigen Maksimum (Lambda Max - $\lambda_{max}$)
+   Lambda Max adalah nilai eigen terbesar (dominan) dari matriks perbandingan berpasangan. Dalam matriks perbandingan yang konsisten sempurna, nilai $\lambda_{max}$ akan sama dengan ukuran matriks ($n$). Namun, dalam praktiknya, $\lambda_{max}$ biasanya sedikit lebih besar dari $n$. Nilai $\lambda_{max}$ ini berfungsi sebagai input utama dalam perhitungan Consistency Index (CI) untuk menguji konsistensi logis dari penilaian responden.
+
+10. Normalisasi Matriks
+    Normalisasi matriks adalah proses transformasi elemen-elemen matriks mentah agar berada pada rentang skala yang sebanding. Dalam konteks AHP dan SAW, normalisasi dilakukan dengan membagi setiap entri pada suatu kolom dengan jumlah total nilai pada kolom yang bersangkutan sehingga total jumlah kolom menjadi 1. Fungsi normalisasi adalah menghilangkan bias dimensi dan satuan serta menghasilkan nilai representatif dalam bentuk probabilitas atau bobot fraksional.
+
+11. Persamaan Karakteristik
+    Persamaan karakteristik adalah persamaan polinomial berderajat $n$ berbentuk $\det(A - \lambda I) = 0$, di mana $A$ adalah matriks persegi $n \times n$, $\lambda$ adalah variabel skalar nilai eigen, dan $I$ adalah matriks identitas. Solusi atau akar-akar dari persamaan polinomial karakteristik ini merupakan nilai-nilai eigen dari matriks $A$. Persamaan ini merupakan jembatan analitis utama untuk menemukan nilai eigen secara matematis.
+
+12. Random Index (RI)
+    Random Index atau Indeks Acak adalah rata-rata nilai Consistency Index (CI) yang diperoleh dari matriks perbandingan berpasangan yang diisi secara acak dengan ukuran matriks tertentu ($n$). Nilai RI telah ditabelkan secara standar oleh Thomas L. Saaty (contohnya RI = 0.90 untuk $n = 4$). Fungsi utama RI adalah bertindak sebagai konstanta pembanding (penyebut) untuk menghitung Consistency Ratio (CR) guna memastikan deviasi konsistensi matriks masih dalam batas wajar.
+
+13. Simple Additive Weighting (SAW)
+    Simple Additive Weighting adalah salah satu metode pengambilan keputusan multi-kriteria (MADM) yang sering disebut metode penjumlahan terbobot. Konsep dasarnya adalah mencari penjumlahan terbobot dari rating kinerja pada setiap alternatif di semua atribut. Proses ini diawali dengan normalisasi matriks keputusan ke skala yang dapat diperbandingkan, dilanjutkan dengan perkalian dengan bobot prioritas untuk menentukan alternatif terbaik berdasarkan skor tertinggi.
+
+14. Teorema Perron-Frobenius
+    Teorema Perron-Frobenius adalah teorema aljabar linier penting yang menjamin bahwa setiap matriks persegi positif memiliki nilai eigen real positif dominan tunggal ($\lambda_{max}$) yang nilai mutlaknya lebih besar daripada nilai eigen lainnya, dan memiliki vektor eigen yang seluruh entri koordinatnya bernilai positif. Teorema ini mendasari keabsahan matematika dari metode AHP, karena menjamin vektor bobot prioritas yang dihasilkan (vektor eigen) selalu positif dan tidak bernilai nol atau imajiner.
+
+15. Vektor Eigen Ternormalisasi
+    Vektor eigen ternormalisasi adalah vektor eigen yang seluruh elemennya telah ditransformasikan secara proporsional sehingga jumlah total elemen di dalam vektor tersebut bernilai tepat sama dengan 1 (atau $100\%$). Proses ini dilakukan dengan membagi setiap elemen vektor eigen dengan jumlah total seluruh elemennya. Dalam AHP, vektor eigen ternormalisasi inilah yang menjadi representasi persentase bobot prioritas akhir (misalnya, faktor Harga mendapatkan prioritas tertinggi sebesar 45.7%).

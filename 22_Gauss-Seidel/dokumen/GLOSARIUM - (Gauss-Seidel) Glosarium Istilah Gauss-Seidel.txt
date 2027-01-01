@@ -1,0 +1,216 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: ITERASI JACOBI & GAUSS-SEIDEL UNTUK RANGKAIAN LISTRIK
+================================================================================
+Materi Acuan : [JURNAL] - Analisis Efektivitas Metode Jacobi dan Gauss-Seidel 
+               dalam Penyelesaian Sistem Persamaan Linear pada Rangkaian Listrik
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+A
+--------------------------------------------------------------------------------
+
+[Analisis Rangkaian Listrik]
+Analisis Rangkaian Listrik adalah studi sistematis untuk menentukan besaran arus listrik, 
+tegangan, dan daya pada setiap komponen yang terdapat di dalam suatu jaringan listrik. 
+Konsep dasarnya menggunakan hukum-hukum dasar fisika kelistrikan seperti Hukum Ohm dan 
+Hukum Kirchhoff untuk menyusun hubungan matematis antar-komponen. Fungsi utamanya adalah 
+memastikan rancangan sistem kelistrikan bekerja secara optimal, aman, dan memenuhi spesifikasi 
+daya yang dibutuhkan tanpa menyebabkan beban berlebih. Contoh penerapannya adalah 
+menghitung distribusi tegangan simpul pada sirkuit elektronika analog. Istilah ini 
+berkaitan erat dengan rangkaian resistif, Hukum Kirchhoff, serta Sistem Persamaan Linear 
+(SPL) yang memodelkan hubungan arus kelistrikan tersebut.
+
+[Arus Listrik (Electric Current)]
+Arus Listrik adalah laju aliran muatan listrik (elektron) yang mengalir melalui suatu 
+titik atau penampang konduktor dalam satuan waktu, diukur dalam satuan Ampere (A). Konsep 
+dasarnya didorong oleh adanya perbedaan potensial (tegangan) di antara ujung-ujung 
+penghantar, sesuai dengan Hukum Ohm (I = V/R). Fungsi utamanya dalam sirkuit adalah 
+menyalurkan energi listrik ke beban guna diubah menjadi bentuk energi lain (seperti panas, 
+cahaya, atau gerak). Contoh penerapannya adalah arus cabang I1, I2, dan I3 yang mengalir 
+pada masing-masing cabang rangkaian resistif 3 simpul. Istilah ini dicari nilainya 
+sebagai variabel tidak diketahui dalam sistem persamaan linear rangkaian menggunakan 
+Metode Jacobi dan Gauss-Seidel.
+
+--------------------------------------------------------------------------------
+D
+--------------------------------------------------------------------------------
+
+[Dominansi Diagonal (Diagonal Dominance)]
+Dominansi Diagonal adalah kondisi karakteristik suatu matriks persegi di mana nilai mutlak 
+elemen diagonal utama pada setiap baris lebih besar daripada jumlah nilai mutlak dari 
+seluruh elemen non-diagonal pada baris yang sama. Konsep dasarnya merupakan prasyarat utama 
+yang menjamin konvergensi iterasi numerik secara mutlak, terlepas dari nilai tebakan awal 
+yang diberikan. Fungsi utamanya adalah memastikan bahwa nilai hampiran variabel pada setiap 
+langkah iterasi akan semakin mendekati solusi eksak (tidak melenceng ke tak hingga). Contoh 
+penerapannya adalah matriks resistansi rangkaian sirkuit listrik yang diatur sedemikian rupa 
+agar elemen diagonal utama mendominasi koefisien persamaan. Istilah ini berkaitan dengan 
+Sistem Persamaan Linear (SPL), Metode Jacobi, dan Metode Gauss-Seidel sebagai penentu 
+keberhasilan konvergensi.
+
+--------------------------------------------------------------------------------
+E
+--------------------------------------------------------------------------------
+
+[Error Relatif (Relative Error)]
+Error Relatif adalah ukuran kesalahan atau penyimpangan nilai hampiran iterasi berjalan 
+terhadap iterasi sebelumnya, yang dinyatakan secara relatif terhadap nilai hampiran terbesar. 
+Konsep dasarnya mengukur laju penurunan galat menggunakan norma matematis untuk memantau 
+kestabilan proses konvergensi. Fungsi utamanya adalah sebagai parameter pengendali untuk 
+menghentikan siklus iterasi (looping) ketika nilai error telah berada di bawah batas toleransi 
+yang diinginkan. Contoh penerapannya adalah menghentikan program iterasi Gauss-Seidel saat 
+nilai error mencapai 0.0007 (lebih kecil dari toleransi 0.001). Istilah ini berkaitan dengan 
+Kriteria Henti, L-infinity Norm, dan Iterasi.
+
+--------------------------------------------------------------------------------
+H
+--------------------------------------------------------------------------------
+
+[Hukum Arus Kirchhoff / KCL (Kirchhoff's Current Law)]
+Hukum Arus Kirchhoff atau KCL menyatakan bahwa jumlah aljabar dari seluruh arus listrik 
+yang masuk ke sebuah titik simpul (node) dalam rangkaian listrik harus sama dengan jumlah 
+arus yang keluar dari simpul tersebut. Konsep dasarnya berlandaskan hukum kekekalan muatan 
+listrik di mana muatan tidak dapat diciptakan atau dimusnahkan di dalam simpul. Fungsi 
+utamanya adalah memodelkan hubungan matematis arus cabang pada simpul menjadi persamaan 
+linear. Contoh penerapannya adalah menyusun persamaan arus masuk dan keluar pada sirkuit 
+listrik multi-simpul. KCL berpasangan dengan Hukum Tegangan Kirchhoff (KVL) dan berkontribusi 
+langsung dalam merumuskan SPL resistansi rangkaian listrik.
+
+[Hukum Tegangan Kirchhoff / KVL (Kirchhoff's Voltage Law)]
+Hukum Tegangan Kirchhoff atau KVL menyatakan bahwa jumlah aljabar dari semua perbedaan 
+potensial listrik (tegangan) di sekitar lintasan tertutup (loop) dalam suatu rangkaian 
+listrik adalah sama dengan nol. Konsep dasarnya berlandaskan hukum kekekalan energi di mana 
+total kenaikan energi potensial harus sama dengan total penurunan energi potensial di dalam 
+satu siklus loop tertutup. Fungsi utamanya adalah merumuskan hubungan tegangan komponen dan 
+sumber daya dalam satu sirkuit tertutup. Contoh penerapannya adalah menghitung total tegangan 
+pada loop sirkuit resistif seri-paralel. KVL berpasangan dengan Hukum Arus Kirchhoff (KCL) 
+untuk membentuk SPL komplit rangkaian.
+
+--------------------------------------------------------------------------------
+I
+--------------------------------------------------------------------------------
+
+[Inisialisasi / Tebakan Awal (Initial Guess)]
+Inisialisasi atau Tebakan Awal adalah langkah penentuan nilai permulaan bagi semua variabel 
+tidak diketahui (vektor x^(0)) sebelum siklus iterasi numerik dijalankan pertama kali. 
+Konsep dasarnya menyediakan titik berangkat bagi algoritma iteratif untuk menghitung nilai hampiran berikutnya. Fungsi utamanya adalah meminimalkan jumlah langkah iterasi jika tebakan 
+awal dipilih mendekati estimasi solusi yang sebenarnya, meskipun tebakan awal berupa vektor nol 
+(0, 0, ..., 0) tetap dijamin konvergen pada matriks dominan diagonal. Contoh penerapannya 
+adalah menetapkan I1^(0) = 0, I2^(0) = 0, dan I3^(0) = 0 pada penyelesaian arus sirkuit. 
+Tebakan awal berkaitan langsung dengan Iterasi dan Konvergensi.
+
+[Iterasi (Iteration)]
+Iterasi adalah proses eksekusi perhitungan matematis yang dilakukan secara berulang-ulang 
+menggunakan aturan rekursif yang sama guna menghasilkan nilai hampiran yang semakin mendekati 
+solusi eksak. Konsep dasarnya memanfaatkan hasil kalkulasi langkah ke-k sebagai input masukan 
+untuk menghitung langkah ke-(k+1). Fungsi utamanya dalam metode numerik adalah menyederhanakan 
+pemecahan masalah nonlinear atau SPL berdimensi besar yang tidak praktis diselesaikan secara 
+analitis. Contoh penerapannya adalah melakukan 7 langkah iterasi Gauss-Seidel hingga diperoleh 
+solusi konvergen arus listrik. Istilah ini terkait erat dengan metode iteratif, kriteria 
+henti, hampiran, dan galat.
+
+--------------------------------------------------------------------------------
+K
+--------------------------------------------------------------------------------
+
+[Kriteria Henti / Batas Toleransi (Stopping Criterion / Tolerance)]
+Kriteria Henti adalah parameter nilai batas terkecil (biasanya disimbolkan dengan epsilon, e) 
+yang digunakan untuk menentukan kapan proses iterasi harus dihentikan secara otomatis. Konsep 
+dasarnya didasarkan pada asumsi bahwa jika perubahan nilai variabel antar-iterasi sudah sangat 
+kecil (kurang dari batas toleransi), maka solusi hampiran dianggap sudah cukup akurat dan 
+stabil mendekati nilai sebenarnya. Fungsi utamanya adalah mencegah komputer melakukan 
+perhitungan tanpa akhir (infinite loop) serta menghemat waktu komputasi. Contoh penerapannya 
+adalah menetapkan batas toleransi sebesar 0.001 dalam program Python rangkaian listrik. 
+Kriteria henti berkaitan dengan error relatif, konvergensi, dan terminasi program.
+
+--------------------------------------------------------------------------------
+L
+--------------------------------------------------------------------------------
+
+[L-infinity Norm (Norma L-infinity)]
+L-infinity Norm adalah fungsi matematika yang digunakan untuk mencari nilai mutlak maksimum 
+dari selisih elemen-elemen di antara dua buah vektor. Konsep dasarnya memetakan besarnya 
+perubahan koordinat terbesar di antara vektor hampiran baru x^(k) dengan vektor hampiran lama 
+x^(k-1). Fungsi utamanya adalah mendeteksi batas error terburuk pada sistem multidimensi 
+guna memastikan seluruh variabel telah memenuhi kriteria henti konvergensi. Contoh penerapannya 
+adalah menghitung E = max|x_i^(k) - x_i^(k-1)| pada setiap akhir siklus pemrograman Python. 
+Norma ini erat kaitannya dengan error relatif dan kriteria henti.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Metode Gauss-Seidel]
+Metode Gauss-Seidel adalah algoritma iteratif numerik untuk menyelesaikan sistem persamaan 
+linear dengan cara memperbarui nilai setiap variabel secara langsung *in-place* di dalam 
+langkah iterasi berjalan. Konsep dasarnya menggunakan nilai variabel ter-update x_j^(k+1) 
+untuk variabel berindeks j < i secara langsung saat menghitung variabel x_i^(k+1) pada iterasi 
+yang sama. Fungsi utamanya adalah meningkatkan kecepatan konvergensi (rata-rata 2 kali lipat 
+lebih cepat dibanding Metode Jacobi) serta menghemat penggunaan memori penyimpanan komputer. 
+Contoh penerapannya adalah memecahkan SPL arus cabang rangkaian listrik dalam 7 iterasi. 
+Metode Gauss-Seidel berkaitan erat dengan Metode Jacobi, Metode Iteratif, dan Dominansi 
+Diagonal.
+
+[Metode Iteratif (Iterative Method)]
+Metode Iteratif adalah pendekatan penyelesaian masalah matematika dengan melakukan serangkaian 
+langkah kalkulasi berulang dari tebakan awal guna mendekati solusi eksak dengan batas kesalahan 
+tertentu. Konsep dasarnya memecah operasi matriks rumit menjadi persamaan aljabar sederhana 
+yang ramah terhadap memori komputer. Fungsi utamanya adalah memecahkan SPL berskala besar dan 
+matriks jarang (sparse matrices) yang sering ditemui pada pemodelan teknik dan sains. Contoh 
+penerapannya adalah penggunaan metode Jacobi dan Gauss-Seidel dalam simulasi sirkuit listrik. 
+Metode iteratif dikontraskan dengan metode langsung, dan terkait erat dengan iterasi dan 
+konvergensi.
+
+[Metode Jacobi]
+Metode Jacobi adalah algoritma iteratif numerik untuk menyelesaikan sistem persamaan linear 
+di mana seluruh variabel diperbarui secara serentak di akhir setiap siklus iterasi. Konsep 
+dasarnya menghitung nilai baru x_i^(k+1) hanya menggunakan nilai-nilai variabel dari iterasi 
+sebelumnya x_j^(k) secara simultan, tanpa menggunakan nilai terupdate pada iterasi berjalan. 
+Fungsi utamanya adalah mempermudah komputasi paralel karena perhitungan setiap variabel tidak 
+saling bergantung pada langkah iterasi yang sama. Contoh penerapannya adalah penyelesaian SPL 
+arus listrik simpul dalam 21 iterasi. Metode Jacobi dikontraskan dengan Metode Gauss-Seidel, 
+dan terkait dengan metode iteratif.
+
+[Metode Langsung (Direct Method)]
+Metode Langsung adalah prosedur matematika yang dirancang untuk menghasilkan solusi eksak dari 
+sistem persamaan linear setelah melalui sejumlah langkah operasi aritmatika terbatas yang dapat 
+diprediksi (seperti O(n^3)). Konsep dasarnya melakukan manipulasi elemen matriks secara langsung. 
+Fungsi utamanya adalah menyelesaikan SPL berdimensi kecil hingga menengah dengan keakuratan 
+tinggi. Contoh penerapannya adalah Eliminasi Gauss dan Eliminasi Gauss-Jordan. Metode langsung 
+dikontraskan dengan metode iteratif, di mana metode langsung memiliki kelemahan rentan terhadap 
+error pembulatan dan membutuhkan memori sangat besar untuk SPL berdimensi raksasa.
+
+--------------------------------------------------------------------------------
+R
+--------------------------------------------------------------------------------
+
+[Rangkaian Resistif (Resistive Circuit)]
+Rangkaian Resistif adalah jaringan sirkuit listrik yang komponen utamanya hanya terdiri dari 
+sumber daya (tegangan/arus) dan tahanan (resistor), tanpa adanya komponen reaktif seperti 
+induktor atau kapasitor. Konsep dasarnya memodelkan hubungan linier antara arus listrik dan 
+tegangan secara instan tanpa adanya pergeseran fase waktu (semua parameter bernilai real, bukan 
+kompleks). Fungsi utamanya adalah sebagai sistem pembagi tegangan atau pembatas arus dalam 
+sirkuit elektronika. Contoh penerapannya adalah sirkuit jembatan Wheatstone atau rangkaian 3 simpul 
+resistor. Rangkaian resistif memodelkan persamaan fisik sirkuit menjadi SPL linier koefisien real.
+
+[Resistansi / Hambatan (Resistance)]
+Resistansi adalah ukuran kemampuan suatu komponen atau bahan sirkuit untuk merintangi, menghambat, 
+atau menahan aliran arus listrik, dinyatakan dalam satuan Ohm (Ω). Konsep dasarnya berlandaskan 
+sifat resistif bahan konduktor yang mengubah energi listrik menjadi energi panas. Fungsi utamanya 
+adalah mengontrol besarnya arus yang mengalir dalam sirkuit agar sesuai dengan kebutuhan operasional. 
+Contoh penerapannya adalah resistor 4 Ohm, 3 Ohm, dan 2 Ohm yang membatasi arus cabang I1, I2, dan 
+I3. Resistansi bertindak sebagai koefisien utama pembentuk matriks persegi koefisien A dalam SPL.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[Sistem Persamaan Linear (SPL)]
+Sistem Persamaan Linear adalah kumpulan dari dua atau lebih persamaan linear dengan variabel-variabel 
+tidak diketahui yang sama yang harus diselesaikan secara serentak. Konsep dasarnya merepresentasikan 
+keseimbangan gaya, arus, atau tegangan sistem fisik ke dalam bentuk persamaan linear simultan 
+A x = b. Fungsi utamanya adalah menyederhanakan perhitungan matematika multivariabel yang kompleks. 
+Contoh penerapannya adalah SPL 3 variabel arus listrik simpul pada rangkaian resistif. SPL 
+merupakan objek matematika utama yang diselesaikan menggunakan Metode Jacobi dan Gauss-Seidel.
+================================================================================

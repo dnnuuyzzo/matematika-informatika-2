@@ -1,0 +1,43 @@
+==================================================
+SKRIP PRESENTASI: #9 EIGENVALUE & EIGENVECTOR (AHP)
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Halo Pak Dosen dan teman-teman sekalian. Hari ini kami akan mempresentasikan topik kalkulus matriks yang sangat aplikatif di dunia pengambilan keputusan, yaitu 'Implementasi Eigenvalue & Eigenvector dalam Metode AHP untuk Penentuan Prioritas Tempat Makan'. Kami merujuk pada jurnal ilmiah karya Erick Pranata dkk., yang mengukur preferensi konsumen restoran menggunakan nilai dan vektor eigen dominan."
+
+[LANDASAN TEORI SINGKAT]
+"Secara matematika, jika kita punya matriks persegi A, vektor tak nol x disebut Vektor Eigen dan skalar lambda disebut Nilai Eigen jika memenuhi:
+    A x = lambda x
+Dalam metode Analytic Hierarchy Process (AHP), matriks perbandingan berpasangan (pairwise comparison) disusun berdasarkan survei responden. Vektor eigen dominan yang berkorespondensi dengan nilai eigen terbesar (lambda_max) mewakili bobot prioritas dari setiap kriteria. Kami juga menguji konsistensi matriks menggunakan nilai Consistency Ratio (CR = CI / RI). Matriks dinyatakan konsisten jika CR < 0.1."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Di Python, kami menulis solver AHP menggunakan pustaka NumPy untuk ekstraksi nilai dan vektor eigen melalui fungsi `np.linalg.eig`. Program melakukan normalisasi kolom matriks perbandingan, menghitung rata-rata baris sebagai alternatif perhitungan manual, dan membandingkannya dengan metode eigen numerik. Kami juga menulis modul visualisasi untuk menggambar heatmap matriks serta diagram batang bobot prioritas."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Dari survei 28 responden terhadap 4 kriteria pemilihan tempat makan (Harga, Rasa, Pelayanan, Jarak), diperoleh bobot prioritas akhir:
+    1. Harga (Prioritas Utama): 45.7%
+    2. Rasa: 26.2%
+    3. Pelayanan: 18.8%
+    4. Jarak: 9.3%
+Nilai Consistency Ratio (CR) yang dihitung adalah 0.052 (< 0.1), yang berarti penilaian responden sangat konsisten dan valid. Grafik bobot prioritas menyajikan data ini secara intuitif dalam bentuk diagram batang dan pie chart."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Mengapa vektor eigen dominan dipilih sebagai representasi bobot prioritas dalam AHP?"
+   Jawab: "Berdasarkan Teorema Perron-Frobenius, matriks positif berpasangan memiliki nilai eigen real positif dominan yang unik, dan vektor eigen yang berkorespondensi dengannya dijamin memiliki semua entri positif. Vektor ini merepresentasikan kontribusi relatif masing-masing kriteria secara konsisten."
+2. Dosen: "Apa yang harus dilakukan jika Consistency Ratio (CR) bernilai lebih besar dari 0.1?"
+   Jawab: "Jika CR >= 0.1, artinya penilaian dalam matriks perbandingan berpasangan tidak konsisten (misalnya, A lebih disukai dari B, B lebih disukai dari C, tapi C lebih disukai dari A). Solusinya adalah meminta responden mengisi ulang kuesioner atau meninjau kembali matriks penilaian."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Materi ini menerapkan konsep Nilai dan Vektor Eigen untuk menghitung bobot prioritas pemilihan tempat makan menggunakan metode AHP. Program Python berhasil mengekstrak prioritas utama yaitu kriteria Harga (45.7%) dengan tingkat konsistensi valid (CR = 0.052). Hasil divisualisasikan dalam bentuk diagram prioritas kriteria.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Nilai Eigen, Vektor Eigen, AHP, Consistency Ratio (CR), Teorema Perron-Frobenius.
+Rumus Penting: A x = lambda x; CR = CI / RI
+Output Utama: Bobot prioritas Harga = 45.7%, CR = 0.052 (Konsisten).

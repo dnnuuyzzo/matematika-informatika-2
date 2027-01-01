@@ -1,0 +1,180 @@
+================================================================================
+GLOSARIUM MATERI UTAMA: INTEGRAL METODE TRAPEZOIDA UNTUK KONSUMSI LISTRIK
+================================================================================
+Materi Acuan : [JURNAL] - Pengimplementasian Metode Trapezoida untuk Menghitung 
+               Konsumsi Listrik Harian Berdasarkan Grafik Daya
+Disusun Oleh : Antigravity (AI Coding Assistant)
+Format       : Teks Berparagraf Berurutan Alfabet (A-Z)
+================================================================================
+
+--------------------------------------------------------------------------------
+D
+--------------------------------------------------------------------------------
+
+[Daya Listrik (Electric Power)]
+Daya Listrik adalah laju hantaran energi listrik atau kapasitas usaha listrik per satuan 
+waktu, diukur dalam satuan Watt (W) atau Kilowatt (kW). Konsep dasarnya dalam fisika 
+kelistrikan menyatakan seberapa cepat suatu perangkat elektronik menggunakan atau menyerap 
+energi listrik pada momen waktu tertentu. Fungsi utamanya adalah menjadi variabel dasar 
+yang diukur secara berkala sepanjang hari guna menggambarkan profil konsumsi energi. Contoh 
+penerapan nyata dalam jurnal ini adalah pencatatan daya listrik kulkas atau lampu rumah yang 
+fluktuatif (misal 0.8 kW pada pukul 00:00 dan mencapai puncak 2.5 kW pada pukul 12:00 siang). 
+Daya listrik berkaitan erat dengan energi listrik, grafik daya, dan unit kWh.
+
+--------------------------------------------------------------------------------
+E
+--------------------------------------------------------------------------------
+
+[Energi Listrik (Electric Energy)]
+Energi Listrik adalah total usaha atau energi yang dihasilkan oleh aliran muatan listrik 
+(arus) dalam suatu selang waktu tertentu, diukur dalam satuan Joule (J) atau Kilowatt-hour 
+(kWh). Konsep dasarnya diperoleh dengan mengalikan daya listrik yang dikonsumsi dengan durasi 
+waktu pemakaian sirkuit tersebut. Fungsi utamanya dalam rumah tangga adalah sebagai besaran 
+akumulasi fisik yang dihitung untuk menentukan besar tagihan listrik bulanan. Contoh 
+penerapannya adalah pemakaian energi listrik harian keluarga yang diestimasi menggunakan 
+metode integrasi numerik. Energi listrik dikalkulasikan sebagai integral tentu dari kurva daya, 
+dan berkaitan erat dengan daya listrik, interval waktu, dan metode trapezoida.
+
+--------------------------------------------------------------------------------
+G
+--------------------------------------------------------------------------------
+
+[Galat (Error)]
+Galat atau Error adalah besarnya selisih, penyimpangan, atau batas ketidakpastian antara hasil 
+kalkulasi numerik (pendekatan/hampiran) dengan hasil analitis (nilai eksak/sebenarnya). 
+Konsep dasarnya dalam integrasi metode trapezoida dipengaruhi oleh jarak atau kerapatan titik-titik 
+pengukuran daya; semakin renggang interval waktu pengukuran, maka galat integrasi akan cenderung 
+semakin besar. Fungsi utamanya dalam pemodelan numerik adalah sebagai tolok ukur validitas dan 
+akurasi program simulasi. Contoh penerapannya adalah galat kalkulasi yang diakibatkan oleh 
+fluktuasi daya ekstrem di antara interval waktu 4 jam. Galat berkaitan langsung dengan metode 
+numerik, interval waktu, dan metode trapezoida.
+
+[Grafik Daya / Power Curve]
+Grafik Daya adalah representasi visual dua dimensi yang menggambarkan variasi konsumsi daya 
+listrik (dalam kW) terhadap waktu berjalan (dalam jam) selama periode tertentu. Konsep dasarnya 
+memetakan titik-titik data pengukuran daya sebagai ordinat (sumbu-y) dan waktu sebagai absis 
+(sumbu-x) untuk memperlihatkan pola naik-turun penggunaan energi sirkuit. Fungsi utamanya adalah 
+sebagai basis input data kontinu atau diskret yang akan diintegralkan secara numerik. Contoh 
+penerapannya adalah grafik fluktuasi daya listrik rumah tangga selama 24 jam dengan puncak 
+aktivitas di siang hari. Grafik daya mengaitkan daya listrik dengan variabel waktu, dan menjadi 
+objek integral tentu bagi metode trapezoida.
+
+--------------------------------------------------------------------------------
+I
+--------------------------------------------------------------------------------
+
+[Integrasi Numerik (Numerical Integration)]
+Integrasi Numerik adalah sekumpulan teknik atau algoritma matematika yang digunakan untuk 
+menghitung perkiraan (hampiran) nilai integral tentu dari suatu fungsi ketika fungsi tersebut 
+sulit atau tidak mungkin diselesaikan secara analitis, atau ketika data fungsi hanya tersedia 
+dalam bentuk titik-titik koordinat diskret hasil pengukuran. Konsep dasarnya adalah membagi 
+area di bawah kurva fungsi menjadi segmen-segmen geometri teratur yang mudah dihitung luasnya. 
+Fungsi utamanya adalah menyederhanakan perhitungan luas bidang tidak beraturan pada program 
+komputer. Contoh penerapannya adalah menghitung total energi listrik dari deret waktu pengukuran 
+daya. Integrasi numerik terkait erat dengan metode numerik, metode trapezoida, dan integral tentu.
+
+[Integral Tentu (Definite Integral)]
+Integral Tentu adalah konsep kalkulus yang menyatakan akumulasi total nilai luasan bersih yang 
+dibatasi oleh kurva fungsi f(x), sumbu-x, serta garis batas tegak x = a dan x = b. Konsep 
+dasarnya dalam aplikasi praktis kelistrikan digunakan untuk menghitung total energi listrik (kWh) 
+sebagai integral dari fungsi daya terhadap waktu: E = Integral_a^b P(t) dt. Fungsi utamanya 
+adalah mengonversi data laju kontinu (daya) menjadi nilai akumulatif fisik (energi). Contoh 
+penerapannya adalah kalkulasi luas di bawah kurva daya listrik harian dari jam 00:00 hingga 24:00. 
+Integral tentu dipecahkan secara eksak oleh metode analitik atau didekati oleh integrasi numerik.
+
+[Interval Waktu (Time Interval)]
+Interval Waktu adalah selisih atau selang waktu di antara dua buah titik pengukuran daya listrik 
+yang berurutan, biasanya disimbolkan dengan delta_t. Konsep dasarnya bertindak sebagai lebar pias 
+horizontal dari segmen geometri pembagi kurva. Fungsi utamanya adalah sebagai pengali dasar 
+(lebar trapezium) dalam menghitung sub-luas energi per segmen waktu. Contoh penerapan dalam 
+jurnal adalah pengukuran daya yang dilakukan secara berkala setiap interval waktu 4 jam (delta_t = 4). 
+Interval waktu berbanding lurus dengan kerapatan data dan berbanding terbalik dengan nilai galat 
+hasil integrasi trapezoida.
+
+--------------------------------------------------------------------------------
+K
+--------------------------------------------------------------------------------
+
+[Konsumsi Listrik Harian (Daily Electricity Consumption)]
+Konsumsi Listrik Harian adalah total akumulasi energi listrik yang digunakan oleh suatu rumah 
+tangga, industri, atau perkantoran dalam jangka waktu 24 jam penuh, dinyatakan dalam satuan kWh. 
+Konsep dasarnya diperoleh dengan menjumlahkan seluruh sub-energi dari setiap interval waktu 
+pengukuran sepanjang hari. Fungsi utamanya adalah sebagai parameter audit energi guna mengevaluasi 
+tingkat kehematan, efisiensi penggunaan alat elektronik, dan pemborosan listrik harian. Contoh 
+penerapannya adalah laporan akhir penggunaan listrik rumah tangga sebesar 27.2 kWh. Istilah ini 
+merupakan hasil luasan total di bawah kurva daya yang diselesaikan dengan metode trapezoida.
+
+--------------------------------------------------------------------------------
+M
+--------------------------------------------------------------------------------
+
+[Metode Analitik (Analytical Method)]
+Metode Analitik adalah metode penyelesaian masalah matematika secara deduktif menggunakan 
+rumus-rumus aljabar dan aturan kalkulus baku guna menghasilkan solusi eksak (nilai sebenarnya) 
+tanpa adanya kesalahan pembulatan. Konsep dasarnya berorientasi pada manipulasi simbolik kontinu. 
+Fungsi utamanya adalah mencari solusi teoritis presisi tinggi yang digunakan sebagai standar acuan 
+validitas. Contoh penerapannya adalah mengintegralkan fungsi daya teoritis P(t) = 3t^2 + 2 secara 
+simbolik. Metode analitik dikontraskan dengan metode numerik, dan tidak dapat digunakan jika data 
+daya hanya tersedia berupa titik-titik diskret acak dari alat pengukur.
+
+[Metode Numerik (Numerical Method)]
+Metode Numerik adalah teknik matematika yang digunakan untuk merumuskan masalah matematis agar 
+dapat diselesaikan dengan operasi aritmatika biasa (penjumlahan, pengurangan, perkalian, 
+pembagian) oleh program komputer guna menghasilkan solusi pendekatan (aproksimasi). Konsep 
+dasarnya memecah analisis kontinu menjadi diskret yang ramah terhadap pemrosesan komputer. 
+Fungsi utamanya adalah memecahkan persamaan matematika rumit yang tidak memiliki rumus analitis 
+baku. Contoh penerapannya adalah penghitungan total energi listrik menggunakan algoritma Matlab 
+atau Python. Metode numerik dikontraskan dengan metode analitik, dan selalu menyertakan analisis 
+galat hampiran.
+
+[Metode Trapezoida (Trapezoidal Method)]
+Metode Trapezoida adalah salah satu teknik integrasi numerik yang mendekati luasan di bawah 
+kurva fungsi dengan cara membagi daerah integrasi menjadi sejumlah segmen berbentuk trapezium 
+yang saling bersebelahan, lalu menjumlahkan seluruh luas trapezium tersebut. Konsep dasarnya 
+menghubungkan titik-titik data koordinat berurutan dengan garis lurus, sehingga luas satu segmen 
+adalah rata-rata daya awal dan akhir dikalikan interval waktu: E_i = (1/2) * (P_awal + P_akhir) * delta_t. 
+Fungsi utamanya adalah menyederhanakan kalkulasi integral dari grafik daya diskret secara efisien. 
+Contoh penerapannya adalah kalkulasi total energi harian 27.2 kWh dalam 6 interval waktu. Metode 
+trapezoida terkait erat dengan integrasi numerik, segmen trapezium, dan interval waktu.
+
+--------------------------------------------------------------------------------
+P
+--------------------------------------------------------------------------------
+
+[Pemantauan Energi Real-time (Real-time Energy Monitoring)]
+Pemantauan Energi Real-time adalah sistem pengamatan dan pencatatan penggunaan daya listrik secara 
+terus-menerus dan instan pada saat penggunaan sedang berlangsung menggunakan sensor sensor cerdas. 
+Konsep dasarnya mengintegrasikan alat ukur digital (smart meter) dengan perangkat lunak komputasi 
+untuk menampilkan konsumsi energi saat itu juga. Fungsi utamanya adalah mendeteksi pemborosan energi, 
+menganalisis pola beban puncak, dan mendukung otomatisasi konservasi energi. Contoh penerapannya 
+adalah aplikasi dasbor konsumsi listrik rumah tangga pintar. Istilah ini memanfaatkan metode 
+trapezoida sebagai algoritma komputasi di latar belakang guna mengubah data sensor daya menjadi 
+akumulasi energi instan.
+
+--------------------------------------------------------------------------------
+S
+--------------------------------------------------------------------------------
+
+[Segmen Trapezium (Trapezoidal Segment)]
+Segmen Trapezium adalah satu potongan pias vertikal di bawah kurva daya yang dibatasi oleh garis 
+lurus penghubung dua koordinat daya berturut-turut di bagian atas, sumbu-x di bagian bawah, 
+serta dua garis tegak waktu di sisi kiri dan kanan. Konsep dasarnya memproksimasi bentuk 
+lengkung kurva kontinu menjadi bentuk trapesium siku-siku sederhana agar luasnya mudah dihitung: 
+L = (a + b) * t / 2. Fungsi utamanya adalah sebagai elemen pembangun luasan integral total. Contoh 
+penerapannya adalah pias pertama dari jam 00:00 hingga 04:00 yang menghasilkan energi 3.4 kWh. 
+Segmen trapezium terkait erat dengan lebar interval waktu (tinggi trapesium) dan daya listrik 
+(sisi sejajar trapesium).
+
+--------------------------------------------------------------------------------
+U
+--------------------------------------------------------------------------------
+
+[Unit kWh (Kilowatt-hour)]
+Unit kWh atau Kilowatt-hour adalah satuan turunan energi listrik yang setara dengan konsumsi daya 
+sebesar 1 Kilowatt (1.000 Watt) yang dijalankan secara terus-menerus selama jangka waktu 1 jam. 
+Konsep dasarnya digunakan sebagai unit standar komersial oleh perusahaan penyedia listrik (seperti 
+PLN) untuk mengukur volume konsumsi listrik konsumen. Fungsi utamanya adalah menyederhanakan pembacaan 
+angka penggunaan daya kumulatif harian atau bulanan dibandingkan satuan Joule yang terlalu besar. 
+Contoh penerapannya adalah total energi harian rumah sebesar 27.2 kWh. Unit kWh diperoleh dari hasil 
+integrasi numerik metode trapezoida terhadap grafik daya (dalam kW) dikalikan waktu (dalam jam).
+================================================================================

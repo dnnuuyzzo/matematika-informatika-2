@@ -1,0 +1,11 @@
+Kategori,Komponen,Nilai
+AHP Bobot,Lokasi,0.277140
+AHP Bobot,Harga,0.161070
+AHP Bobot,Cita Rasa,0.465819
+AHP Bobot,Suasana,0.095970
+AHP Konsistensi,lambda_max,4.031040
+AHP Konsistensi,CR,0.011496
+PCA Eigenvalue,PC1,4.228242 (92.46%)
+PCA Eigenvalue,PC2,0.242671 (5.31%)
+PCA Eigenvalue,PC3,0.078210 (1.71%)
+PCA Eigenvalue,PC4,0.023835 (0.52%)

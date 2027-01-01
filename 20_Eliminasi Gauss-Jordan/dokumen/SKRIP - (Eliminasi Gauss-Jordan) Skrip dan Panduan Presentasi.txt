@@ -1,0 +1,38 @@
+==================================================
+SKRIP PRESENTASI: #6 ELIMINASI GAUSS-JORDAN
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Selamat pagi/siang Pak Dosen dan teman-teman. Kami akan mempresentasikan kelanjutan dari metode Gauss, yaitu 'Metode Eliminasi Gauss-Jordan untuk Analisis Struktur Rangka Batang (Truss)'. Kami merujuk pada jurnal teknik sipil/mesin yang memodelkan gaya-gaya pada rangka batang segitiga sederhana menggunakan sistem persamaan linear."
+
+[LANDASAN TEORI SINGKAT]
+"Perbedaan utama Gauss-Jordan dengan Gauss biasa adalah pada Gauss-Jordan, kita mereduksi matriks augmented menjadi bentuk eselon baris tereduksi (Reduced Row Echelon Form / RREF). Matriks koefisien diubah menjadi matriks identitas I:
+    [A | B] -> [I | X]
+Dengan cara ini, kita tidak memerlukan substitusi balik lagi karena solusi variabel langsung terbaca pada kolom konstanta paling kanan. Pada struktur rangka batang statis tertentu, hukum kesetimbangan gaya di setiap titik simpul (node) menghasilkan SPL yang harus dipecahkan untuk mengetahui gaya tarik/tekan pada batang."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Kami mengimplementasikan fungsi `eliminasi_gauss_jordan` secara mandiri tanpa numpy. Algoritma melakukan eliminasi baik ke bawah maupun ke atas diagonal utama untuk membuat elemen di luar diagonal menjadi nol, serta membagi baris dengan pivot agar elemen diagonal bernilai 1. Input program berupa gaya eksternal pada rangka batang, dan outputnya adalah gaya internal pada masing-masing batang."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Studi kasus gaya rangka batang segitiga dengan beban eksternal menghasilkan gaya-gaya internal batang yang seimbang secara mekanika. Hasil perhitungan menunjukkan beberapa batang mengalami gaya tekan (nilai negatif) dan batang lainnya mengalami gaya tarik (nilai positif). Solusi matriks tersimpan rapi dalam format CSV/JSON di folder `output`."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Mana yang lebih efisien, Eliminasi Gauss atau Gauss-Jordan?"
+   Jawab: "Eliminasi Gauss lebih efisien karena membutuhkan sekitar n^3/3 operasi perkalian/pembagian, sedangkan Gauss-Jordan membutuhkan sekitar n^3/2 operasi. Gauss-Jordan lebih disukai jika kita ingin mencari matriks invers secara langsung."
+2. Dosen: "Bagaimana program menangani kondisi gaya luar yang berubah-ubah?"
+   Jawab: "Karena struktur rangka batangnya tetap, matriks koefisien A tetap sama. Kita hanya perlu mengganti vektor beban B dan menjalankan solver Gauss-Jordan untuk mendapatkan solusi gaya yang baru."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Topik ini menggunakan Eliminasi Gauss-Jordan (RREF) untuk menghitung gaya internal pada struktur rangka batang (truss) segitiga. Solver dikembangkan menggunakan Python murni dan menghasilkan nilai gaya tarik/tekan secara instan tanpa perlu substitusi balik. Hasil perhitungan disimpan dalam format CSV/JSON.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Gauss-Jordan, Eselon Baris Tereduksi (RREF), Rangka Batang (Truss), Gaya Internal.
+Rumus Penting: [A | B] -> [I | X]
+Output Utama: Matriks RREF dan nilai gaya internal batang.

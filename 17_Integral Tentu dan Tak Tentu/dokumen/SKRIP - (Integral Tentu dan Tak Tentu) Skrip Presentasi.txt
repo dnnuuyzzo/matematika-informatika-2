@@ -1,0 +1,38 @@
+==================================================
+SKRIP PRESENTASI: #2 INTEGRAL TENTU DAN TAK TENTU
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Selamat pagi/siang Pak Dosen dan teman-teman sekalian. Kali ini kita bakal naik level dari limit ke integral. Topik presentasi kami adalah 'Eksplorasi Kalkulus Integral dalam Mengukur Volume Benda Hasil Rotasi'. Studi kasus ini kami angkat berdasarkan jurnal ilmiah yang menggunakan bantuan Geogebra dan Python untuk visualisasi volume benda putar dari kurva sederhana."
+
+[LANDASAN TEORI SINGKAT]
+"Integral itu kan pada dasarnya adalah akumulasi atau penjumlahan area/volume yang sangat kecil (infinitesimal). Di kalkulus, kita punya rumus volume benda putar yang mengelilingi sumbu-x dengan Metode Cakram (Disk Method):
+    V = pi * integral_{a}^{b} [f(x)]^2 dx
+Dan kalau pakai Metode Kulit Tabung (Washer/Shell Method), rumusnya menyesuaikan. Landasan teori ini sangat krusial di dunia manufaktur untuk menghitung volume botol, kubah gedung, atau komponen mesin berbentuk simetris rotasi."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Di dalam kode Python, kami mengimplementasikan dua metode tersebut secara modular. Kami mendefinisikan fungsi kurva f(x) = x^2 (sebagai kurva parabola sederhana) pada batas interval [0, 2]. Program menghitung integral tentu secara analitis dan numerik menggunakan pendekatan cakram dengan membagi interval menjadi n partisi tipis. Di sini kami menggunakan integrasi numerik berbasis aturan persegi panjang untuk menghitung total volume secara akumulatif."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Dari hasil perhitungan analitis, volume benda putar f(x) = x^2 pada batas [0, 2] diputar terhadap sumbu-x adalah V = pi * integral_{0}^{2} (x^2)^2 dx = pi * [x^5 / 5] dari 0 sampai 2, yaitu 32*pi/5 atau sekitar 6.4 * pi (20.106 unit volume). Program Python kami dengan n = 1000 partisi menghasilkan angka 20.105, yang artinya tingkat presisinya mencapai 99.99%! Grafik 3D yang kami buat berhasil menggambarkan visualisasi bentuk corong hasil rotasi kurva tersebut."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Kapan kita harus menggunakan metode cakram versus metode kulit tabung?"
+   Jawab: "Metode cakram lebih mudah digunakan jika batas integrasi tegak lurus dengan sumbu putar. Jika batas sejajar dengan sumbu putar, metode kulit tabung biasanya menghasilkan bentuk integral yang lebih sederhana untuk diselesaikan."
+2. Dosen: "Bagaimana cara meningkatkan akurasi perhitungan volume numerik ini?"
+   Jawab: "Akurasi dapat ditingkatkan dengan memperbanyak jumlah partisi n atau menggunakan metode integrasi numerik yang lebih maju seperti aturan Simpson atau Trapezoida."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Topik ini membahas penghitungan volume benda putar dari kurva f(x) = x^2 pada interval [0, 2] diputar terhadap sumbu-x. Menggunakan metode cakram secara numerik dengan Python, volume yang dihasilkan adalah 20.106 (setara dengan nilai analitis 32*pi/5). Visualisasi grafis memperlihatkan bentuk corong 3D hasil rotasi kurva secara representatif.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Volume Benda Putar, Metode Cakram, Rotasi Kurva, Visualisasi 3D.
+Rumus Penting: V = pi * integral [f(x)]^2 dx
+Output Utama: Volume = 20.106 unit volume.

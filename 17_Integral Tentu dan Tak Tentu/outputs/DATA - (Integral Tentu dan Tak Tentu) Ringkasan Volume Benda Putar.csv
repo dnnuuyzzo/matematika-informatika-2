@@ -1,0 +1,7 @@
+Kasus,Kurva,Metode,Volume Eksak,Volume Numerik Simpson,Galat Relatif (%)
+Parabola,y = x^2,Cakram,20.106193,20.106193,4.187730e-12
+Parabola,y = x^2,Kulit Tabung,25.132741,25.132741,4.240740e-14
+Linear,y = 2x + 1,Cakram,179.070781,179.070781,2.856919e-13
+Linear,y = 2x + 1,Kulit Tabung,141.371669,141.371669,6.031274e-14
+Sinus,y = sin(x),Cakram,4.934802,4.934802,1.799826e-14
+Sinus,y = sin(x),Kulit Tabung,19.739209,19.739209,3.383672e-12

@@ -1,0 +1,40 @@
+==================================================
+SKRIP PRESENTASI: #5 ELIMINASI GAUSS
+==================================================
+Gaya Penyampaian: Gaul, Santai, tapi tetap Sopan dan Hormat kepada Dosen
+Target Durasi: ~5-6 Menit
+==================================================
+
+[PEMBUKAAN]
+"Halo semuanya, selamat pagi/siang Pak Dosen dan rekan-rekan. Kita masuk ke dunia Aljabar Linear Komputasi dengan topik 'Metode Eliminasi Gauss untuk Penyelesaian SPL'. Rujukan kami adalah jurnal ilmiah 'Penerapan Aljabar Linear Dalam Penyelesaian SPL Menggunakan Metode Eliminasi Gauss'. Di sini kami fokus membuat solver SPL murni tanpa bantuan library NumPy agar alur logikanya terlihat jelas."
+
+[LANDASAN TEORI SINGKAT]
+"Sistem Persamaan Linear (SPL) banyak dipakai untuk memodelkan sistem arus listrik, distribusi barang, hingga alokasi sumber daya. Metode Eliminasi Gauss bekerja dengan mengubah matriks augmented [A | B] menjadi matriks segitiga atas menggunakan Operasi Baris Elementer (OBE):
+    1. Tukar baris (Pivoting) jika elemen diagonal utama bernilai nol.
+    2. Kalikan baris dengan konstanta tak nol.
+    3. Tambahkan/kurangkan kelipatan suatu baris ke baris lainnya.
+Setelah matriks segitiga atas terbentuk, kita lakukan substitusi balik (Backward Substitution) untuk mendapatkan nilai variabel x_1, x_2, dst."
+
+[ALUR IMPLEMENTASI KODE PYTHON]
+"Kami membuat kode Python murni secara modular dengan fungsi `eliminasi_maju` untuk proses OBE segitiga atas dan `substitusi_balik` untuk mencari solusi akhir. Kode ini dilengkapi dengan fitur partial pivoting untuk menghindari pembagian dengan angka nol atau angka yang sangat kecil (untuk mencegah galat pembulatan numerik). Proses OBE direkam langkah-demi-langkah ke dalam sebuah list riwayat operasi."
+
+[HASIL EKSEKUSI & GRAFIK]
+"Studi kasus SPL 3x3 dari jurnal berhasil diselesaikan dengan hasil presisi: x = 0.0, y = 4.0, z = 2.0. Kami juga menguji performa kode ini pada matriks berordo tinggi, yaitu 4x4, 5x5, hingga 6x6. Semua uji coba berhasil diselesaikan dalam waktu kurang dari 1 milidetik dengan hasil solusi yang akurat. Riwayat langkah OBE disimpan secara otomatis ke dalam format JSON di folder `output`."
+
+[ANTISIPASI PERTANYAAN DOSEN]
+1. Dosen: "Mengapa proses Pivoting (penukaran baris) itu sangat penting?"
+   Jawab: "Pivoting mencegah pembagian dengan nol jika elemen diagonal bernilai nol. Selain itu, pivoting dengan memilih elemen terbesar di kolom (partial pivoting) dapat mengurangi galat pembulatan akibat presisi terbatas pada tipe data float."
+2. Dosen: "Bagaimana mendeteksi SPL yang tidak memiliki solusi unik?"
+   Jawab: "Jika setelah proses eliminasi maju terdapat baris yang seluruh koefisien variabelnya nol tetapi konstantanya tidak nol, maka SPL tidak memiliki solusi. Jika konstantanya juga nol, maka SPL memiliki solusi tak hingga."
+
+==================================================
+RINGKASAN 1 MENIT
+==================================================
+Topik ini mengimplementasikan algoritma Eliminasi Gauss dengan Pivoting menggunakan Python murni untuk menyelesaikan SPL multi-ordo (3x3 hingga 6x6). Berhasil menyelesaikan kasus jurnal 3x3 dengan solusi x=0, y=4, z=2, serta merekam riwayat baris OBE secara runut ke file eksternal JSON.
+
+==================================================
+CHEAT SHEET
+==================================================
+Keyword: Eliminasi Gauss, Operasi Baris Elementer, Substitusi Balik, Partial Pivoting.
+Rumus Karakteristik: A x = B -> U x = Y (Segitiga Atas)
+Output Utama: Solusi SPL 3x3: [0.0, 4.0, 2.0].
