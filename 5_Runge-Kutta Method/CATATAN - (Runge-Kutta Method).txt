@@ -1,0 +1,281 @@
+================================================================================
+CATATAN LENGKAP MATERI: METODE RUNGE-KUTTA ORDE 4 (RUNGE-KUTTA METHOD / RK4)
+Mata Kuliah : Matematika Informatika 2
+Topik       : Penyelesaian Numerik Persamaan Diferensial Biasa (PDB) Orde Tinggi
+              dan Simulasi Lintasan Peluru 2D pada Medan Gravitasi Bumi
+================================================================================
+
+--------------------------------------------------------------------------------
+1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
+--------------------------------------------------------------------------------
+Materi       : Metode Runge-Kutta Orde 4 (RK4 Klasik)
+Kode Folder  : 4_Runge-Kutta Method
+Prasyarat    : Kalkulus diferensial, deret Taylor, Metode Euler, Metode Heun (RK2),
+               serta reduksi PDB orde tinggi menjadi sistem PDB orde 1.
+
+Tujuan Pembelajaran:
+1. Memahami prinsip konstruksi metode Runge-Kutta eksplisit orde tinggi yang
+   mencapai akurasi deret Taylor orde 4 tanpa menghitung turunan analitik tingkat
+   tinggi secara eksplisit.
+2. Menerapkan skema RK4 klasik pada PDB skalar maupun sistem PDB vektor non-linear
+   berdimensi tinggi y' = f(t, y).
+3. Memodelkan dinamika gerak peluru (proyektil) 2D dalam medan gravitasi bumi,
+   baik pada kondisi vakum ideal maupun pada kondisi realistis dengan hambatan
+   udara kuadratik non-linear.
+4. Memverifikasi orde konvergensi empiris O(h^4) serta membandingkan efisiensi
+   komputasi RK4 terhadap Euler (O(h)), RK2 Heun (O(h^2)), RK3 (O(h^3)), dan
+   solver adaptif SciPy (solve_ivp RK45).
+
+--------------------------------------------------------------------------------
+2. INTUISI & KONSEP DASAR
+--------------------------------------------------------------------------------
+Metode Euler hanya mengambil satu sampel kemiringan di awal interval [t_n, t_{n+1}],
+sedangkan Metode Heun (RK2) mengambil dua sampel (awal dan ujung interval). Untuk
+masalah dinamika berkecepatan tinggi atau sistem non-linear seperti lintasan peluru
+dengan hambatan udara kuadratik, kelengkungan solusi berubah cepat sehingga orde 1
+dan orde 2 memerlukan langkah h yang sangat kecil.
+
+Metode Runge-Kutta Orde 4 (RK4) menyelesaikan masalah ini dengan mengambil EMPAT
+sampel kemiringan (k_1, k_2, k_3, k_4) di dalam satu langkah h:
+- k_1 : kemiringan di titik awal interval (t_n, y_n).
+- k_2 : kemiringan di titik tengah interval (t_n + h/2) memakai prediksi k_1.
+- k_3 : kemiringan kedua di titik tengah interval (t_n + h/2) memakai prediksi k_2
+        yang sudah terkoreksi.
+- k_4 : kemiringan di titik ujung interval (t_n + h) memakai prediksi k_3.
+
+Keempat kemiringan tersebut dirata-ratakan secara berbobot (1 : 2 : 2 : 1), mirip
+dengan aturan integrasi Simpson 1/3. Bobot ganda pada titik tengah (k_2 dan k_3)
+membuat galat hingga suku h^4 saling meniadakan.
+
+--------------------------------------------------------------------------------
+3. FORMULASI & PENURUNAN MATEMATIS
+--------------------------------------------------------------------------------
+Diberikan Masalah Nilai Awal (Initial Value Problem / IVP) sistem PDB orde 1:
+    dy/dt = f(t, y),    y(t_0) = y_0,    y in R^d
+
+3.1 Bentuk Umum Metode Runge-Kutta Eksplisit s-Tahap
+    y_{n+1} = y_n + h * sum_{i=1}^s (b_i * k_i)
+    k_i     = f(t_n + c_i * h, y_n + h * sum_{j=1}^{i-1} a_{ij} * k_j)
+
+    Agar metode cocok dengan ekspansi deret Taylor orde 4:
+        y(t_n + h) = y(t_n) + h*y' + (h^2/2!)*y'' + (h^3/3!)*y''' + (h^4/4!)*y'''' + O(h^5)
+    koefisien (a_{ij}, b_i, c_i) harus memenuhi 8 persamaan syarat orde untuk s = 4:
+        sum b_i = 1
+        sum b_i c_i = 1/2
+        sum b_i c_i^2 = 1/3,      sum b_i a_{ij} c_j = 1/6
+        sum b_i c_i^3 = 1/4,      sum b_i c_i a_{ij} c_j = 1/8
+        sum b_i a_{ij} c_j^2 = 1/12,   sum b_i a_{ij} a_{jk} c_k = 1/24
+
+3.2 Solusi Klasik RK4 (Butcher Tableau Klasik)
+        0   |
+        1/2 | 1/2
+        1/2 |  0   1/2
+        1   |  0    0    1
+        ----+------------------
+            | 1/6  1/3  1/3  1/6
+
+    Rumus Eksplisit RK4 Klasik:
+        k_1 = f(t_n, y_n)
+        k_2 = f(t_n + h/2, y_n + (h/2) * k_1)
+        k_3 = f(t_n + h/2, y_n + (h/2) * k_2)
+        k_4 = f(t_n + h,   y_n + h * k_3)
+        y_{n+1} = y_n + (h / 6) * (k_1 + 2*k_2 + 2*k_3 + k_4)
+
+    Sifat Galat:
+    - Galat pemotongan lokal (Local Truncation Error / LTE) : O(h^5)
+    - Galat pemotongan global (Global Truncation Error)     : O(h^4)
+    - Untuk solusi berbentuk polinomial berderajat <= 4, RK4 menghasilkan nilai
+      eksak hingga presisi titik-ambang mesin (~10^-15).
+
+3.3 Model Matematis Lintasan Peluru 2D pada Medan Gravitasi Bumi
+    Vektor keadaan 4 dimensi: y(t) = [x(t), y(t), v_x(t), v_y(t)]^T
+    Kondisi awal dari titik asal (0, 0) dengan kecepatan awal v_0 dan sudut theta:
+        x(0) = 0,   y(0) = 0,   v_x(0) = v_0 * cos(theta),   v_y(0) = v_0 * sin(theta)
+
+    (a) Medan Gravitasi Ideal (tanpa hambatan udara, c_d/m = 0):
+            dx/dt = v_x,    dy/dt = v_y,    dv_x/dt = 0,    dv_y/dt = -g
+        Solusi analitik eksak:
+            x(t)  = (v_0 * cos(theta)) * t
+            y(t)  = (v_0 * sin(theta)) * t - (1/2) * g * t^2
+            R     = (v_0^2 * sin(2 * theta)) / g       [Jarak horizontal total]
+            H_max = (v_0^2 * sin^2(theta)) / (2 * g)   [Tinggi maksimum]
+            T     = (2 * v_0 * sin(theta)) / g         [Waktu tempuh total]
+
+    (b) Medan Gravitasi + Hambatan Udara Kuadratik Non-Linear:
+        Gaya hambat F_d = -(1/2)*rho*C_D*A * |v| * v = -c_d * |v| * v,
+        dengan rasio parameter drag_over_m = c_d / m (satuan m^-1) dan
+        kelajuan sesaat v = sqrt(v_x^2 + v_y^2):
+            dx/dt   = v_x
+            dy/dt   = v_y
+            dv_x/dt = -(c_d / m) * v * v_x
+            dv_y/dt = -g - (c_d / m) * v * v_y
+        Karena komponen v_x dan v_y saling tergandeng (coupled) secara non-linear
+        melalui sqrt(v_x^2 + v_y^2), persamaan ini tidak memiliki solusi analitik
+        tertutup dalam fungsi elementer, sehingga metode numerik seperti RK4 wajib
+        digunakan.
+
+--------------------------------------------------------------------------------
+4. ALGORITMA & PSEUDOCODE
+--------------------------------------------------------------------------------
+ALGORITMA RK4_PROYEKTIL(v_0, theta_deg, g, drag_over_m, h):
+  1. Konversi theta = radians(theta_deg)
+  2. Inisialisasi t = 0, state = [0, 0, v_0*cos(theta), v_0*sin(theta)]
+  3. Simpan (t, state) ke riwayat lintasan
+  4. Selama t < max_time:
+       a. Hitung k1 = f(t, state)
+       b. Hitung k2 = f(t + h/2, state + (h/2)*k1)
+       c. Hitung k3 = f(t + h/2, state + (h/2)*k2)
+       d. Hitung k4 = f(t + h,   state + h*k3)
+       e. state_next = state + (h/6)*(k1 + 2*k2 + 2*k3 + k4)
+       f. Jika state.vy > 0 dan state_next.vy <= 0:
+            Cari langkah fraksional h_p in (0, h] via secant-bisection agar
+            vy(t + h_p) = 0 -> simpan H_max = y(t + h_p)
+       g. Jika state_next.y <= 0:
+            Cari langkah fraksional h_hit in (0, h] via secant-bisection agar
+            y(t + h_hit) = 0 -> simpan T = t + h_hit, R = x(t + h_hit)
+            Hentikan iterasi dan kembalikan hasil
+       h. Perbarui t = t + h, state = state_next, simpan ke riwayat
+  5. Kembalikan lintasan lengkap dan metrik (R, H_max, T, nfev)
+
+--------------------------------------------------------------------------------
+5. CONTOH PERHITUNGAN MANUAL (STEP-BY-STEP)
+--------------------------------------------------------------------------------
+Masalah uji: dy/dx = -1.5 * y,  y(0) = 1.0,  dengan ukuran langkah h = 0.2.
+Solusi eksak pada x = 0.2: y_eksak(0.2) = exp(-1.5 * 0.2) = exp(-0.3) = 0.7408182207.
+
+Langkah n = 0 (x_0 = 0.0, y_0 = 1.0, h = 0.2):
+  1. k_1 = f(0.0, 1.0) = -1.5 * 1.0                           = -1.5000000000
+  2. k_2 = f(0.1, 1.0 + 0.1 * (-1.5)) = -1.5 * 0.85           = -1.2750000000
+  3. k_3 = f(0.1, 1.0 + 0.1 * (-1.275)) = -1.5 * 0.8725       = -1.3087500000
+  4. k_4 = f(0.2, 1.0 + 0.2 * (-1.30875)) = -1.5 * 0.73825    = -1.1073750000
+  5. y_1 = 1.0 + (0.2 / 6) * (-1.5 + 2*(-1.275) + 2*(-1.30875) + (-1.107375))
+         = 1.0 + (0.2 / 6) * (-7.774875)
+         = 1.0 - 0.2591625                                     = 0.7408375000
+
+Perbandingan galat pada satu langkah h = 0.2:
+  - Euler Eksplisit : y_1 = 0.7000000000 -> galat = 4.08e-2
+  - Heun (RK2)      : y_1 = 0.7450000000 -> galat = 4.18e-3
+  - RK4 Klasik      : y_1 = 0.7408375000 -> galat = 1.93e-5 (lebih dari 2000x lebih teliti!)
+
+--------------------------------------------------------------------------------
+6. ANALISIS KOMPLEKSITAS, KONVERGENSI & STABILITAS NUMERIK
+--------------------------------------------------------------------------------
+6.1 Kompleksitas Komputasi
+    Untuk integrasi sepanjang interval L dengan ukuran langkah tetap h:
+    - Jumlah langkah N = ceil(L / h)
+    - Jumlah evaluasi fungsi f per langkah = 4 (k_1, k_2, k_3, k_4)
+    - Total evaluasi fungsi = 4*N -> Kompleksitas waktu O(d * N), memori O(d)
+      (atau O(d * N) bila seluruh riwayat lintasan disimpan).
+
+6.2 Bukti Empiris Orde Konvergensi (Hasil Eksperimen Mandiri)
+    Pengujian pada rentang h in {0.2, 0.1, 0.05, 0.025, 0.0125}:
+    (a) PDB y' = -1.5y, x in [0, 2]:
+        - Euler : slope log-log p = 0.9873  (teori: 1.00) | galat h=0.0125: 1.40e-3
+        - RK2   : slope log-log p = 2.0817  (teori: 2.00) | galat h=0.0125: 8.88e-6
+        - RK3   : slope log-log p = 3.0777  (teori: 3.00) | galat h=0.0125: 4.16e-8
+        - RK4   : slope log-log p = 4.0815  (teori: 4.00) | galat h=0.0125: 1.56e-10
+    (b) PDB y' = cos(3x) - 0.5y, x in [0, 4]:
+        - Euler : slope log-log p = 1.0114  | galat h=0.0125: 5.10e-3
+        - RK2   : slope log-log p = 2.0119  | galat h=0.0125: 2.66e-5
+        - RK3   : slope log-log p = 3.0567  | galat h=0.0125: 1.68e-8
+        - RK4   : slope log-log p = 4.0037  | galat h=0.0125: 1.75e-10
+
+    Interpretasi: Memperkecil langkah h menjadi 1/2 menurunkan galat global RK4
+    sebesar faktor 2^4 = 16 kali lipat.
+
+6.3 Daerah Stabilitas Absolut
+    Untuk persamaan uji y' = lambda * y dengan z = h * lambda:
+        R_RK4(z) = 1 + z + z^2/2 + z^3/6 + z^4/24
+    Syarat stabilitas absolut |R_RK4(z)| <= 1:
+    - Pada sumbu real negatif (peluruhan murni): -2.7853 <= h * lambda <= 0
+      (lebih luas dibanding Euler [-2, 0] dan Heun [-2, 0]).
+    - Pada sumbu imajiner murni (osilasi tak teredam): |h * omega| <= 2*sqrt(2) ~= 2.8284
+      (jauh lebih stabil dibanding Euler/Heun yang tidak stabil di sumbu imajiner).
+
+--------------------------------------------------------------------------------
+7. STUDI KASUS & APLIKASI NYATA (SIMULASI LINTASAN PELURU 2D)
+--------------------------------------------------------------------------------
+7.1 Hasil Verifikasi Medan Gravitasi Ideal (g = 9.8 m/s^2, h = 0.01 s)
+    Seluruh 9 kombinasi v_0 in {20, 30, 40} m/s dan sudut {30, 45, 60} derajat
+    dicocokkan terhadap solusi analitik eksak:
+    - v0=20 m/s, 30 deg : R = 35.3480 m, H =  5.1020 m, T = 2.0408 s (galat <= 1.21e-13)
+    - v0=20 m/s, 45 deg : R = 40.8163 m, H = 10.2041 m, T = 2.8862 s (galat <= 4.55e-13)
+    - v0=20 m/s, 60 deg : R = 35.3480 m, H = 15.3061 m, T = 3.5348 s (galat <= 8.53e-14)
+    - v0=30 m/s, 30 deg : R = 79.5329 m, H = 11.4796 m, T = 3.0612 s (galat <= 1.42e-13)
+    - v0=30 m/s, 45 deg : R = 91.8367 m, H = 22.9592 m, T = 4.3292 s (galat <= 8.53e-14)
+    - v0=30 m/s, 60 deg : R = 79.5329 m, H = 34.4388 m, T = 5.3022 s (galat <= 1.56e-13)
+    - v0=40 m/s, 30 deg : R =141.3919 m, H = 20.4082 m, T = 4.0816 s (galat <= 1.62e-12)
+    - v0=40 m/s, 45 deg : R =163.2653 m, H = 40.8163 m, T = 5.7723 s (galat <= 1.68e-12)
+    - v0=40 m/s, 60 deg : R =141.3919 m, H = 61.2245 m, T = 7.0696 s (galat <= 1.02e-12)
+
+    Sifat fisis terkonfirmasi:
+    - Sudut komplementer (30 deg & 60 deg) menghasilkan jarak horizontal R identik.
+    - Sudut 45 deg memaksimalkan jarak horizontal R di ruang hampa.
+    - Waktu tempuh T dan tinggi maksimum H_max meningkat monoton terhadap sudut theta.
+
+7.2 Pengaruh Hambatan Udara Kuadratik Non-Linear (v0 = 40 m/s, 45 deg)
+    - Vakum (c_d/m = 0.000 m^-1) : R = 163.2653 m, H = 40.8163 m, T = 5.7723 s
+    - Ringan (c_d/m = 0.005 m^-1): R = 103.4074 m (-36.66%), H = 31.2507 m, T = 5.0362 s
+    - Sedang (c_d/m = 0.015 m^-1): R =  63.7684 m (-60.94%), H = 22.5965 m, T = 4.2574 s
+
+7.3 Pergeseran Sudut Optimal akibat Hambatan Udara (v0 = 40 m/s)
+    - c_d/m = 0.000 m^-1 -> theta* = 45 deg (R* = 163.2653 m)
+    - c_d/m = 0.005 m^-1 -> theta* = 42 deg (R* = 104.0159 m)
+    - c_d/m = 0.015 m^-1 -> theta* = 38 deg (R* =  65.0872 m)
+    - c_d/m = 0.030 m^-1 -> theta* = 35 deg (R* =  43.8837 m)
+    Hambatan udara membuat lintasan menjadi asimetris (turun lebih curam daripada naik)
+    sehingga peluncuran sudut lebih landai (< 45 deg) meminimalkan waktu terpapar gaya
+    hambat dan menghasilkan jangkauan lebih jauh.
+
+7.4 Perbandingan RK4 Mandiri vs SciPy solve_ivp RK45 (c_d/m = 0.015 m^-1)
+    - RK4 Mandiri (h=0.05 s) : |dR| = 1.05e-6 m, nfev =  384, waktu = 0.84 ms
+    - RK4 Mandiri (h=0.01 s) : |dR| = 1.58e-9 m, nfev = 1736, waktu = 3.69 ms
+    - SciPy RK45 (adaptif)   : |dR| = 8.98e-9 m, nfev =  200, waktu = 5.84 ms
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN, KETERBATASAN & KESALAHAN UMUM (PITFALLS)
+--------------------------------------------------------------------------------
+Kelebihan:
+- Akurasi sangat tinggi O(h^4) tanpa membutuhkan turunan analitik dari f(t, y).
+- Self-starting (tidak perlu metode pembuka seperti metode multi-langkah Adams).
+- Daerah stabilitas cukup luas untuk sistem osilatori maupun balistik non-linear.
+- Mudah diimplementasikan untuk sistem vektor berdimensi sembarang.
+
+Keterbatasan:
+- Memerlukan 4 evaluasi fungsi per langkah (biaya 4x Euler per langkah), walau
+  pada target akurasi ketat total evaluasi jauh lebih sedikit.
+- RK4 langkah tetap tidak mengontrol galat lokal secara otomatis; pada masalah
+  kaku (stiff ODE) seperti reaksi kimia cepat, RK4 eksplisit bisa tidak stabil
+  sehingga dibutuhkan metode implisit (BDF / Radau) atau adaptif (RK45 / DOP853).
+
+Kesalahan Umum (Pitfalls):
+1. Menggunakan titik grid akhir sebelum y <= 0 tanpa interpolasi kejadian (event
+   root-finding), menyebabkan galat jarak R dan waktu T tertahan di orde O(h)
+   meskipun integratornya berorde O(h^4).
+2. Mengabaikan penyegaran seluruh komponen vektor saat menghitung k_2, k_3, k_4
+   (menghitung x lalu y terpisah secara tidak sinkron pada sistem tergandeng).
+3. Memakai nilai gravitasi atau satuan sudut (derajat vs radian) yang tidak konsisten.
+
+--------------------------------------------------------------------------------
+9. RINGKASAN EKSEKUTIF & DAFTAR REFERENSI
+--------------------------------------------------------------------------------
+Ringkasan Eksekutif:
+Metode Runge-Kutta Orde 4 (RK4) merupakan standar emas integrator eksplisit langkah
+tetap untuk PDB non-kaku karena keseimbangan optimal antara kesederhanaan implementasi,
+stabilitas, dan laju konvergensi O(h^4). Pada simulasi lintasan peluru 2D, RK4 yang
+dipadukan dengan deteksi kejadian fraksional mereproduksi hasil analitik medan ideal
+hingga ketelitian 10^-12 serta secara akurat menangkap fenomena non-linear seperti
+asimetri lintasan dan pergeseran sudut peluncuran optimal di bawah hambatan udara.
+
+Daftar Referensi:
+1. Chapra, S. C., & Canale, R. P. (2015). Numerical Methods for Engineers (7th ed.).
+   McGraw-Hill Education.
+2. Burden, R. L., Faires, J. D., & Burden, A. M. (2016). Numerical Analysis (10th ed.).
+   Cengage Learning.
+3. Butcher, J. C. (2016). Numerical Methods for Ordinary Differential Equations (3rd ed.).
+   John Wiley & Sons.
+4. Hairer, E., Norsett, S. P., & Wanner, G. (1993). Solving Ordinary Differential
+   Equations I: Nonstiff Problems. Springer-Verlag.
+5. Dokumen referensi lokal pada folder `dokumen/`:
+   `JURNAL - (Runge-Kutta Method) Implementasi Metode Runge-Kutta dalam Simulasi Lintasan Peluru pada Medan Gravitasi Bumi.pdf`.
+================================================================================
