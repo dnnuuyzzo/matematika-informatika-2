@@ -1,0 +1,215 @@
+================================================================================
+CATATAN LENGKAP MATERI: METODE EULER (EULER METHOD)
+Mata Kuliah : Matematika Informatika 2
+Folder      : 2_Euler Method
+================================================================================
+
+--------------------------------------------------------------------------------
+1. PENGERTIAN & INTUISI DASAR
+--------------------------------------------------------------------------------
+Metode Euler adalah metode numerik satu-langkah (one-step) orde pertama yang paling
+fundamental untuk menyelesaikan Masalah Nilai Awal (Initial Value Problem / IVP)
+pada Persamaan Diferensial Biasa (PDB):
+
+    dy/dx = f(x, y),   dengan syarat awal y(x_0) = y_0.
+
+Intuisi Geometris:
+Karena solusi analitik eksak y(x) sering kali sulit atau tidak mungkin dicari dalam
+bentuk tertutup, Metode Euler mendekati kurva solusi dengan rangkaian segmen garis
+lurus (garis singgung lokal). Pada titik (x_n, y_n), kemiringan kurva diketahui
+tepat sebesar f(x_n, y_n). Kita bergerak maju sejauh ukuran langkah h mengikuti
+garis singgung tersebut untuk menaksir y_{n+1}, lalu mengulangi prosesnya sampai
+titik akhir x_end.
+
+--------------------------------------------------------------------------------
+2. RUMUS-RUMUS PENTING
+--------------------------------------------------------------------------------
+A. Penurunan dari Deret Taylor di sekitar x_n:
+   y(x_n + h) = y(x_n) + h * y'(x_n) + (h^2 / 2!) * y''(xi)
+   Dengan memotong suku O(h^2) dan mengganti y'(x_n) = f(x_n, y_n), diperoleh
+   Metode Euler Eksplisit.
+
+B. Euler Eksplisit (Forward Euler):
+   y_{n+1} = y_n + h * f(x_n, y_n)
+   x_{n+1} = x_n + h
+   - Galat pemotongan lokal (LTE)  : O(h^2)
+   - Galat pemotongan global (GTE) : O(h)  [orde konvergensi p = 1]
+
+C. Syarat Stabilitas Absolut (Persamaan Uji Dahlquist y' = lambda * y):
+   - Euler Eksplisit:
+     y_{n+1} = (1 + h * lambda) * y_n  ==>  R(h*lambda) = 1 + h * lambda
+     Stabil absolut jika dan hanya jika: |1 + h * lambda| <= 1.
+     Untuk lambda real negatif (lambda < 0): 0 < h <= 2 / |lambda| = h_kritis.
+   - Euler Implisit (Backward Euler):
+     R(h*lambda) = 1 / (1 - h * lambda)
+     Stabil tanpa syarat (A-stable) untuk seluruh Re(lambda) <= 0 berapapun h > 0!
+
+D. Euler Implisit (Backward Euler):
+   y_{n+1} = y_n + h * f(x_{n+1}, y_{n+1})
+   Diselesaikan secara numerik memakai iterasi Newton-Raphson pada fungsi residu:
+   g(u)    = u - y_n - h * f(x_{n+1}, u) = 0
+   g'(u)   = 1 - h * (df / dy)(x_{n+1}, u)
+   u_{k+1} = u_k - g(u_k) / g'(u_k)
+
+E. Sistem PDB Vektor Orde-1 (y in R^d):
+   y_{n+1} = y_n + h * f(x_n, y_n)
+   (PDB orde-2 seperti y'' + y = 0 diubah menjadi sistem orde-1: q' = p, p' = -q).
+
+F. Euler Semi-Implisit (Symplectic Euler untuk Sistem Mekanik / Hamiltonian):
+   p_{n+1} = p_n + h * f_p(t_n, q_n)
+   q_{n+1} = q_n + h * f_q(t_n, p_{n+1})
+   (Melestarikan struktur ruang fase sehingga energi osilator harmonik tidak drift).
+
+G. Drift Energi Euler Eksplisit pada Osilator Harmonik (q' = p, p' = -q):
+   E_n     = 0.5 * (q_n^2 + p_n^2)
+   E_{n+1} = (1 + h^2) * E_n  ==>  energi tumbuh eksponensial sebesar (1 + h^2)^n!
+
+H. Metrik Galat & Estimasi Orde Konvergensi Empiris (p):
+   - MAE  = (1/N) * sum |y_eksak - y_numerik|
+   - RMSE = sqrt((1/N) * sum (y_eksak - y_numerik)^2)
+   - Orde konvergensi empiris p dari regresi linear log-log:
+     E(h) ≈ C * h^p  ==>  ln E(h) ≈ ln C + p * ln(h)
+
+(Catatan: Perbaikan prediktor-korektor orde-2 y_{n+1} = y_n + (h/2)(k_1 + k_2)
+ dibahas secara mendalam pada folder materi 3_Heun Method.)
+
+--------------------------------------------------------------------------------
+3. PENJELASAN SIMBOL & NOTASI MATEMATIS
+--------------------------------------------------------------------------------
+- x, t        : Variabel bebas (biasanya ruang atau waktu).
+- y(x)        : Fungsi solusi sejati / analitik dari PDB.
+- y_n         : Aproksimasi numerik nilai y pada titik diskrit x_n = x_0 + n*h.
+- f(x, y)     : Fungsi laju perubahan (slope / kemiringan) dy/dx.
+- h           : Ukuran langkah (step size) integrasi numerik (h > 0).
+- x_0, y_0    : Titik awal dan kondisi nilai awal (initial condition).
+- lambda      : Nilai eigen (eigenvalue) persamaan uji linear y' = lambda * y.
+- R(z)        : Fungsi stabilitas / faktor amplifikasi dengan z = h * lambda.
+- h_kritis    : Batas atas ukuran langkah agar Euler Eksplisit tetap stabil (2/|lambda|).
+- O(h), O(h^2): Notasi Big-O untuk orde perilaku asimtotik galat saat h -> 0.
+- p           : Orde konvergensi metode numerik (Euler Eksplisit & Implisit: p = 1).
+- q(t), p(t)  : Posisi dan momentum/kecepatan pada sistem osilator harmonik.
+- E(t)        : Energi mekanik total osilator = 0.5 * (q^2 + p^2).
+- nfev        : Jumlah total pemanggilan/evaluasi fungsi f(x, y) selama integrasi.
+
+--------------------------------------------------------------------------------
+4. ISTILAH TEKNIS PENTING
+--------------------------------------------------------------------------------
+- IVP (Initial Value Problem) : Masalah PDB dengan nilai awal diketahui di satu titik.
+- Local Truncation Error (LTE): Galat yang timbul dalam SATU langkah integrasi dari
+                                titik eksak; untuk Metode Euler bernilai O(h^2).
+- Global Truncation Error(GTE): Akumulasi total galat setelah N = (x_end - x_0)/h
+                                langkah; untuk Metode Euler bernilai O(h).
+- Persamaan Stiff (Kaku)      : PDB dengan komponen peluruhan sangat cepat (|lambda| besar)
+                                sehingga metode eksplisit terpaksa memakai h sangat kecil
+                                demi stabilitas meski solusinya sudah mulus.
+- A-Stability                 : Properti stabilitas tanpa syarat untuk seluruh Re(lambda) <= 0
+                                (dimiliki Backward Euler, tidak dimiliki Forward Euler).
+- Energy Drift                : Pertumbuhan atau penyusutan energi semu pada sistem konservatif
+                                akibat metode integrasi tidak menjaga struktur simplektik.
+- Symplectic Integrator       : Integrator (seperti Semi-Implicit Euler) yang menjaga luas
+                                ruang fase sehingga energi jangka panjang tetap terbatas.
+
+--------------------------------------------------------------------------------
+5. CARA KERJA ALGORITMA (LANGKAH DEMI LANGKAH)
+--------------------------------------------------------------------------------
+A. Euler Eksplisit (Forward Euler):
+   1. Tentukan fungsi f(x, y), titik awal (x_0, y_0), batas x_end, dan step size h > 0.
+   2. Hitung jumlah langkah N = ceil((x_end - x_0) / h).
+   3. Untuk n = 0, 1, ..., N - 1:
+      a. Pastikan h_curr = min(h, x_end - x_n) agar langkah terakhir tepat di x_end.
+      b. Hitung kemiringan k = f(x_n, y_n).
+      c. Perbarui y_{n+1} = y_n + h_curr * k dan x_{n+1} = x_n + h_curr.
+      d. Simpan pasangan (x_{n+1}, y_{n+1}).
+
+B. Euler Implisit (Backward Euler):
+   1-2. Sama dengan langkah 1-2 di atas.
+   3. Pada setiap langkah n:
+      a. Tentukan x_{n+1} = x_n + h_curr dan tebakan awal u^(0) = y_n + h_curr * f(x_n, y_n).
+      b. Ulangi iterasi Newton-Raphson hingga |g(u)| < tol:
+         g(u) = u - y_n - h_curr * f(x_{n+1}, u)
+         g'(u) = 1 - h_curr * (df/dy)(x_{n+1}, u)
+         u <- u - g(u) / g'(u)
+      c. Tetapkan y_{n+1} = u dan lanjutkan ke langkah berikutnya.
+
+--------------------------------------------------------------------------------
+6. KARAKTERISTIK & KEGUNAAN
+--------------------------------------------------------------------------------
+Karakteristik:
+- Sangat sederhana, intuitif, dan murah secara komputasi (hanya 1 evaluasi f per langkah
+  untuk Forward Euler).
+- Akurasi rendah (orde 1): memperkecil galat 10x memerlukan 10x lebih banyak langkah.
+- Backward Euler stabil tanpa syarat pada PDB stiff, cocok untuk rangkaian listrik RC/RLC
+  kaku, kinetika reaksi kimia cepat, dan difusi panas (metode garis / method of lines).
+- Symplectic Euler banyak dipakai dalam mesin fisika gim (game physics engine) dan
+  dinamika molekuler karena sederhana dan tidak meledakkan energi osilator.
+
+--------------------------------------------------------------------------------
+7. CONTOH PERHITUNGAN MANUAL SEDERHANA
+--------------------------------------------------------------------------------
+Masalah: dy/dx = -1.5 * y,   y(0) = 1.0,   h = 0.25.   Solusi eksak: y(x) = e^(-1.5x).
+
+A. Menggunakan Euler Eksplisit: y_{n+1} = y_n + h * (-1.5 * y_n) = (1 - 0.375) * y_n = 0.625 * y_n
+   - Langkah 0 (x = 0.00): y_0 = 1.0000  (Eksak: 1.0000)
+   - Langkah 1 (x = 0.25): y_1 = 1.0 + 0.25 * (-1.5 * 1.0) = 0.6250  (Eksak: 0.6873, galat = 0.0623)
+   - Langkah 2 (x = 0.50): y_2 = 0.6250 + 0.25 * (-1.5 * 0.6250) = 0.3906  (Eksak: 0.4724, galat = 0.0817)
+
+B. Menggunakan Euler Implisit (Backward Euler):
+   y_{n+1} = y_n + 0.25 * (-1.5 * y_{n+1})  ==>  1.375 * y_{n+1} = y_n  ==>  y_{n+1} = y_n / 1.375
+   - Langkah 1 (x = 0.25): y_1 = 1.0 / 1.375 = 0.7273  (Eksak: 0.6873, galat = 0.0400)
+   - Langkah 2 (x = 0.50): y_2 = 0.7273 / 1.375 = 0.5289  (Eksak: 0.4724, galat = 0.0566)
+
+Terlihat jelas: pada peluruhan cembung ke atas, Forward Euler selalu di BAWAH
+kurva eksak (under-estimate), sedangkan Backward Euler selalu di ATAS kurva eksak
+(over-estimate), dan keduanya menuju eksak secara linear O(h) saat h diperkecil.
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN & KETERBATASAN
+--------------------------------------------------------------------------------
+Kelebihan:
+1. Fondasi konseptual terbaik untuk memahami integrasi numerik PDB (gerbang menuju
+   Heun, Runge-Kutta, dan BDF).
+2. Implementasi sangat ringkas dengan 1 evaluasi fungsi per langkah (Forward Euler).
+3. Varian Implisit (Backward Euler) memiliki stabilitas A-stable yang tangguh pada PDB stiff.
+4. Varian Symplectic melestarikan stabilitas energi pada simulasi mekanika klasik.
+
+Keterbatasan & Solusi:
+1. Akurasi hanya orde-1 O(h): butuh h sangat kecil untuk presisi tinggi.
+   Solusi: gunakan metode orde lebih tinggi seperti Heun (orde 2) atau RK4/RK45 (orde 4-5).
+2. Forward Euler rentan meledak (tidak stabil) pada PDB stiff jika h > 2/|lambda|.
+   Solusi: gunakan Backward Euler, BDF, atau Radau (metode implisit).
+3. Forward Euler menyuntikkan energi palsu pada sistem osilasi (energi tumbuh (1+h^2)^n).
+   Solusi: gunakan Symplectic / Semi-Implicit Euler atau integrasi Verlet.
+
+--------------------------------------------------------------------------------
+9. POIN PENTING PRESENTASI & ANTISIPASI TANYA JAWAB DOSEN
+--------------------------------------------------------------------------------
+Q1: Mengapa galat lokal Euler bernilai O(h^2), tetapi galat globalnya turun menjadi O(h)?
+A1: Dalam satu langkah, deret Taylor menyisakan suku galat lokal C * h^2. Untuk
+    menempuh interval [x_0, x_end], kita melakukan N = (x_end - x_0) / h langkah.
+    Akumulasi N kali galat O(h^2) menghasilkan galat global ~ N * O(h^2) = O(h).
+    Terbukti secara empiris lewat plot log-log yang menghasilkan gradien p ≈ 1.00.
+
+Q2: Bagaimana cara menghitung batas ukuran langkah stabil pada y' = -15y?
+A2: Syarat stabilitas Forward Euler adalah |1 + h * lambda| <= 1. Untuk lambda = -15,
+    diperoleh -1 <= 1 - 15h <= 1  <=>  0 <= h <= 2/15 ≈ 0.1333. Jika h = 0.15 > 0.1333,
+    faktor amplifikasi 1 - 15(0.15) = -1.25 (|R| > 1) sehingga solusi berosilasi dan meledak.
+
+Q3: Mengapa Backward Euler tetap stabil di h = 0.15, bahkan h = 0.2 pada y' = -20y?
+A3: Faktor amplifikasi Backward Euler adalah R(h*lambda) = 1 / (1 - h*lambda). Untuk
+    lambda < 0 dan h > 0, penyebut (1 - h*lambda) selalu > 1, sehingga |R| < 1 selalu
+    terpenuhi tanpa batas atas h (disebut A-stable).
+
+Q4: Mengapa pada osilator harmonik y'' + y = 0, Euler Eksplisit selalu membuat amplitudo membesar?
+A4: Di setiap langkah, q_{n+1} = q_n + h*p_n dan p_{n+1} = p_n - h*q_n. Jika dihitung
+    energinya: E_{n+1} = 0.5*(q_{n+1}^2 + p_{n+1}^2) = 0.5*(1 + h^2)*(q_n^2 + p_n^2) = (1 + h^2)*E_n.
+    Karena 1 + h^2 > 1 untuk setiap h > 0, energi pasti bertambah terus di tiap langkah!
+    Dengan Symplectic Euler (memperbarui p dulu lalu memakai p_{n+1} untuk q), determinan
+    matriks transisi tepat 1 sehingga energi berosilasi terbatas tanpa drift sekuler.
+
+Q5: Apa keuntungan utama SciPy solve_ivp (RK45 / BDF / Radau) dibanding Euler manual?
+A5: SciPy menggunakan metode orde tinggi dan kendali ukuran langkah adaptif (adaptive
+    step-size control). Pada PDB stiff y' = -50(y - cos x), metode implisit SciPy (BDF/Radau)
+    mencapai RMSE orde 10^-6 hanya dengan puluhan evaluasi fungsi (nfev), sementara
+    metode eksplisit (Explicit Euler maupun RK45) membutuhkan ratusan evaluasi karena
+    terbelenggu batas stabilitas!
+================================================================================
