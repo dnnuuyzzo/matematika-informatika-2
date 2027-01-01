@@ -1,0 +1,6 @@
+label,nama_berkas,fs_hz,n_sampel,delta_f_hz,mulai_segmen_detik,rms_segmen,frekuensi_dominan_hz,amplitudo_dominan,fase_dominan_rad,puncak_1_hz,puncak_2_hz,puncak_3_hz,energi_waktu,energi_frekuensi,selisih_parseval,galat_simetri_konjugat
+Vokal A,AUDIO - (Discrete Fourier Transform) Vokal A.wav,8000,1024,7.812500,0.739125,0.178687,851.5625,0.066264,-0.900422,851.5625,171.8750,343.7500,32.69521710,32.69521710,8.527e-14,6.546e-12
+Vokal I,AUDIO - (Discrete Fourier Transform) Vokal I.wav,8000,1024,7.812500,0.624750,0.165007,210.9375,0.179396,-3.066794,210.9375,414.0625,351.5625,27.88063835,27.88063835,1.563e-13,1.191e-11
+Vokal U,AUDIO - (Discrete Fourier Transform) Vokal U.wav,8000,1024,7.812500,0.588750,0.173110,187.5000,0.137333,2.526950,187.5000,375.0000,554.6875,30.68614134,30.68614134,3.233e-13,8.554e-12
+Vokal E,AUDIO - (Discrete Fourier Transform) Vokal E.wav,8000,1024,7.812500,0.743000,0.136191,859.3750,0.046677,0.908260,859.3750,179.6875,734.3750,18.99313735,18.99313735,3.553e-15,4.862e-12
+Vokal O,AUDIO - (Discrete Fourier Transform) Vokal O.wav,8000,1024,7.812500,0.638250,0.163690,171.8750,0.056542,1.388626,171.8750,570.3125,375.0000,27.43746446,27.43746446,2.274e-13,7.843e-12

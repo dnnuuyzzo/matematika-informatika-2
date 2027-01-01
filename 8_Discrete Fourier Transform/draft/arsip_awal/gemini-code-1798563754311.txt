@@ -1,0 +1,15 @@
+vocal_dft_lab/
+├── replication/                  # Sengaja dipisah (tidak dipakai di modul eksperimen)
+│   └── README.md
+├── data/
+│   └── raw_vowels/               # Taruh suara asli: a.wav, i.wav, u.wav, e.wav, o.wav (atau multi-speaker)
+├── experiments/
+│   ├── __init__.py
+│   ├── audio_io.py               # Perekaman mic asli (sounddevice) & loader/trimmer WAV asli
+│   ├── dft_core.py               # DFT murni (tanpa window), FFT, Goertzel, Autocorrelation, MFCC-lite
+│   ├── exp_hyperparams.py        # Eksperimen 1: N, zero-padding, pre-emphasis, DC offset
+│   ├── exp_algorithms.py         # Eksperimen 2: Perbandingan akurasi & waktu komputasi algoritma
+│   ├── exp_dataset_ablation.py   # Eksperimen 3 & 4: Variasi dataset asli + ablation study
+│   ├── visualizer.py             # Plot spektrum, heatmap hyperparameter, bar chart ablation
+│   └── run_all.py                # Orkestrator eksperimen + cetak ringkasan temuan (JSON/CSV)
+└── outputs/                      # Hasil gambar (.png) & tabel metrik (.csv)

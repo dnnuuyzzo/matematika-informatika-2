@@ -1,0 +1,283 @@
+================================================================================
+CATATAN STUDI LENGKAP — DISCRETE FOURIER TRANSFORM (DFT)
+Mata Kuliah : Matematika Informatika 2
+Folder      : 7_Discrete Fourier Transform
+================================================================================
+
+--------------------------------------------------------------------------------
+1. DEFINISI & INTUISI DASAR
+--------------------------------------------------------------------------------
+Discrete Fourier Transform (DFT) adalah transformasi linear yang memetakan
+barisan sinyal diskrit berhingga pada domain waktu x[0], x[1], ..., x[N-1]
+menjadi barisan koefisien spektral kompleks X[0], X[1], ..., X[N-1] pada domain
+frekuensi diskrit.
+
+Intuisi geometris dan fisiknya:
+- Setiap sinyal diskrit panjang N dapat dipandang sebagai superposisi dari N
+  gelombang eksponensial kompleks (kombinasi kosinus dan sinus) yang saling
+  ortogonal pada frekuensi diskrit f_k = k * (f_s / N).
+- Koefisien kompleks X[k] mengukur seberapa kuat kemiripan (hasil kali dalam)
+  sinyal x[n] dengan gelombang basis pada frekuensi bin ke-k:
+  * Magnitudo |X[k]| menyatakan kekuatan komponen frekuensi ke-k.
+  * Sudut fase phi[k] = arg(X[k]) menyatakan pergeseran waktu/fase awal
+    komponen frekuensi ke-k relatif terhadap kosinus murni.
+- Dalam keluarga analisis Fourier:
+  * Deret Fourier       : sinyal kontinu periodik -> spektrum diskrit.
+  * Transformasi Fourier: sinyal kontinu aperiodik -> spektrum kontinu.
+  * DFT                 : sinyal diskrit berhingga (panjang N) -> spektrum
+                          diskrit berhingga (panjang N), siap dihitung langsung
+                          secara numerik oleh komputer digital.
+
+--------------------------------------------------------------------------------
+2. RUMUS MATEMATIS INTI & NOTASI
+--------------------------------------------------------------------------------
+Misalkan x[n] adalah sinyal diskrit dengan indeks n = 0, 1, ..., N-1 yang
+dicuplik pada frekuensi sampling f_s (Hz), sehingga selang cuplik T_s = 1 / f_s
+dan total durasi pengamatan T = N * T_s = N / f_s.
+
+(a) Forward Discrete Fourier Transform (DFT):
+    X[k] = sum_{n=0}^{N-1} x[n] * exp(-i * 2*pi*k*n / N)
+         = sum_{n=0}^{N-1} x[n] * [ cos(2*pi*k*n / N) - i * sin(2*pi*k*n / N) ]
+    untuk k = 0, 1, ..., N-1.
+
+(b) Bentuk Matriks Aljabar Linear DFT:
+    X = W * x,   dengan W adalah matriks N x N berentri:
+    W[k, n] = exp(-i * 2*pi*k*n / N) = omega_N^(k*n),   omega_N = exp(-i*2*pi/N).
+
+(c) Inverse Discrete Fourier Transform (IDFT):
+    x[n] = (1 / N) * sum_{k=0}^{N-1} X[k] * exp(+i * 2*pi*k*n / N)
+         = (1 / N) * sum_{k=0}^{N-1} X[k] * [ cos(2*pi*k*n / N) + i * sin(2*pi*k*n / N) ]
+    Dalam bentuk matriks: x = (1 / N) * conj(W)^T * X.
+
+(d) Pemetaan Frekuensi Diskrit, Resolusi Frekuensi, dan Batas Nyquist:
+    - Frekuensi bin ke-k  : f_k     = k * (f_s / N)   (Hz)
+    - Resolusi frekuensi  : Delta_f = f_s / N = 1 / T (Hz)
+    - Frekuensi Nyquist   : f_Nyq   = f_s / 2         (Hz)
+
+(e) Spektrum Magnitudo, Amplitudo Satu Sisi, Energi, dan Fase:
+    - Magnitudo           : |X[k]| = sqrt( Re(X[k])^2 + Im(X[k])^2 )
+    - Amplitudo satu sisi (untuk sinyal riil, k = 0 .. floor(N/2)):
+        A[0]   = |X[0]| / N                    (komponen DC / rata-rata)
+        A[k]   = 2 * |X[k]| / N                untuk 0 < k < N/2
+        A[N/2] = |X[N/2]| / N                  (bila N genap, komponen Nyquist)
+    - Energi ternormalisasi:
+        E_norm[k] = |X[k]|^2 / sum_j |X[j]|^2
+    - Spektrum fase (radian pada [-pi, pi]):
+        phi[k] = atan2( Im(X[k]), Re(X[k]) )
+
+Notasi simbol:
+    N     = jumlah titik sampel diskrit
+    n     = indeks waktu diskrit (0 <= n <= N-1)
+    k     = indeks bin frekuensi diskrit (0 <= k <= N-1)
+    i     = unit imajiner (i^2 = -1)
+    f_s   = frekuensi sampling (Hz)
+    X[k]  = koefisien Fourier kompleks pada bin ke-k
+
+--------------------------------------------------------------------------------
+3. DERIVASI, SIFAT MATEMATIS, & TEOREMA UTAMA
+--------------------------------------------------------------------------------
+1. Ortogonalitas Basis Eksponensial Diskrit:
+   sum_{n=0}^{N-1} exp(i * 2*pi*(m - k)*n / N) = N  jika m == k (mod N),
+                                               = 0  jika m != k (mod N).
+   Bukti ini menurunkan langsung rumus IDFT dari DFT: matriks (1/sqrt(N)) * W
+   bersifat uniter sehingga W^(-1) = (1/N) * W^H.
+
+2. Linearitas:
+   DFT{ a * x[n] + b * y[n] } = a * X[k] + b * Y[k].
+
+3. Periodisitas Diskrit:
+   X[k + N] = X[k] dan x[n + N] = x[n].
+
+4. Simetri Konjugat (Khusus Sinyal Riil x[n] in R):
+   X[N - k] = conj(X[k])   untuk k = 1, 2, ..., floor((N - 1) / 2).
+   Konsekuensi praktis:
+   - Magnitudo bersifat simetris genap : |X[N - k]| = |X[k]|.
+   - Fase bersifat antisimetris ganjil : phi[N - k] = -phi[k].
+   - Seluruh informasi unik sinyal riil cukup direpresentasikan pada spektrum
+     satu sisi dari bin k = 0 hingga k = floor(N/2) (0 Hz sampai f_Nyq),
+     dengan faktor kali 2 untuk amplitudo bin interior karena energi terbagi
+     merata antara frekuensi positif (+k) dan cermin konjugatnya (N - k).
+
+5. Teorema Parseval Diskrit (Kekekalan Energi):
+   sum_{n=0}^{N-1} |x[n]|^2 = (1 / N) * sum_{k=0}^{N-1} |X[k]|^2.
+   Total energi sinyal di domain waktu selalu identik dengan total energi
+   domain frekuensi yang diskalakan 1/N.
+
+6. Teorema Sampling Nyquist-Shannon & Aliasing:
+   Agar komponen frekuensi f dapat direkonstruksi tanpa ambiguitas, frekuensi
+   sampling wajib memenuhi f_s > 2 * f (atau f < f_Nyq = f_s / 2). Jika f
+   melampaui f_Nyq, spektrumnya terlipat ke frekuensi semu (alias):
+   f_alias = | f - round(f / f_s) * f_s |.
+
+--------------------------------------------------------------------------------
+4. ALGORITMA & CONTOH PERHITUNGAN MANUAL LANGKAH DEMI LANGKAH (N = 4)
+--------------------------------------------------------------------------------
+Misalkan sinyal diskrit x = [1, 0, -1, 0] (N = 4, kosinus satu siklus penuh).
+Matriks DFT 4 x 4 dengan W[k, n] = exp(-i * pi/2 * k * n) = (-i)^(k*n):
+    k = 0 : [ 1,  1,  1,  1 ]
+    k = 1 : [ 1, -i, -1,  i ]
+    k = 2 : [ 1, -1,  1, -1 ]
+    k = 3 : [ 1,  i, -1, -i ]
+
+Hitung X = W * x:
+- X[0] = 1*(1) + 1*(0) + 1*(-1) + 1*(0)   = 0
+- X[1] = 1*(1) + (-i)*(0) + (-1)*(-1) + i*(0) = 1 + 1 = 2
+- X[2] = 1*(1) + (-1)*(0) + 1*(-1) + (-1)*(0) = 0
+- X[3] = 1*(1) + i*(0) + (-1)*(-1) + (-i)*(0) = 1 + 1 = 2
+
+Verifikasi sifat pada hasil X = [0, 2, 0, 2]:
+1. Amplitudo satu sisi: A[0] = 0, A[1] = 2*|2|/4 = 1.0 (sesuai amplitudo cos),
+   A[2] = 0.
+2. Fase pada k = 1: phi[1] = atan2(0, 2) = 0 rad (sesuai cos tanpa geseran).
+3. Simetri konjugat: X[4 - 1] = X[3] = 2 = conj(X[1]) -> TERPENUHI.
+4. Teorema Parseval:
+   E_waktu = 1^2 + 0^2 + (-1)^2 + 0^2 = 2.
+   E_freq / N = (0^2 + 2^2 + 0^2 + 2^2) / 4 = 8 / 4 = 2 -> IDENTIK!
+5. Rekonstruksi IDFT untuk n = 2:
+   x[2] = (1/4) * [ 0*1 + 2*(-1) + 0*(1) + 2*(-1) ] = (1/4)*(-4) = -1 -> EKSAK!
+
+--------------------------------------------------------------------------------
+5. ANALISIS KOMPLEKSITAS WAKTU & RUANG
+--------------------------------------------------------------------------------
+- Implementasi Loop Eksplisit (`dft_manual`):
+  * Kompleksitas Waktu : O(N^2) — membutuhkan N^2 perkalian kompleks dan
+    N*(N - 1) penjumlahan kompleks (untuk N = 1024 -> 1.048.576 operasi).
+  * Kompleksitas Ruang : O(N) — hanya menyimpan vektor masukan x dan keluaran X.
+- Implementasi Matriks Eksplisit (`dft_matrix`):
+  * Kompleksitas Waktu : tetap O(N^2) secara asimtotik, tetapi jauh lebih cepat
+    secara konstanta di Python karena perkalian matriks W @ x memanfaatkan
+    rutin aljabar linear terkompilasi (BLAS).
+  * Kompleksitas Ruang : O(N^2) untuk menyimpan matriks transformasi W berukuran
+    N x N (untuk N = 1024 kompleks128, ukuran memori ~16 MB).
+- Catatan komputasi: ketika N sangat besar (misalnya N >= 8192), pendekatan
+  O(N^2) menjadi lambat sehingga di materi lanjutan (Fast Fourier Transform)
+  digunakan dekomposisi O(N log_2 N) yang menghasilkan nilai matematis identik.
+
+--------------------------------------------------------------------------------
+6. PENERAPAN NYATA: KARAKTERISASI SUARA VOKAL A, I, U, E, O
+--------------------------------------------------------------------------------
+Setiap huruf vokal manusia dihasilkan oleh getaran pita suara (frekuensi
+fundamental / pitch f_0) yang kemudian disaring secara akustik oleh bentuk
+rongga mulut, lidah, dan bibir (menghasilkan resonansi frekuensi yang disebut
+forman). Dengan menerapkan DFT pada segmen audio vokal, karakter spektral unik
+masing-masing vokal dapat dibedakan secara kuantitatif.
+
+Pipeline implementasi (`src/IMPLEMENTASI - (Discrete Fourier Transform) Karakterisasi Suara Vokal.py`):
+1. Memuat seluruh rekaman WAV mono 16-bit PCM dari folder `data/` (f_s = 8000 Hz,
+   f_Nyq = 4000 Hz), mencakup Vokal A, I, U, E, O dan otomatis mendukung berkas
+   WAV tambahan dari pengguna.
+2. Mengekstrak segmen aktif berenergi tertinggi sepanjang N = 1024 sampel
+   (durasi T = 128 ms, resolusi frekuensi Delta_f = 8000 / 1024 = 7.8125 Hz)
+   serta menghilangkan offset DC (rata-rata segmen).
+3. Menerapkan `dft_matrix` mandiri (tanpa `np.fft`/`scipy.fft`), lalu menghitung
+   spektrum amplitudo satu sisi A[k], spektrum fase phi[k], tiga puncak
+   frekuensi teratas (pitch & forman dengan pemisahan >= 60 Hz), serta
+   verifikasi Teorema Parseval dan simetri konjugat.
+
+--------------------------------------------------------------------------------
+7. ANALISIS HASIL EKSPERIMEN & VALIDASI NUMERIK
+--------------------------------------------------------------------------------
+(A) Hasil Karakterisasi 5 Sampel Suara Vokal Nyata (f_s = 8000 Hz, N = 1024):
+    - Vokal A : f_dom = 851.6 Hz (A = 0.0663) | Puncak: 851.6, 171.9, 343.8 Hz | err_Parseval = 8.53e-14
+    - Vokal I : f_dom = 210.9 Hz (A = 0.1794) | Puncak: 210.9, 414.1, 351.6 Hz | err_Parseval = 1.56e-13
+    - Vokal U : f_dom = 187.5 Hz (A = 0.1373) | Puncak: 187.5, 375.0, 554.7 Hz | err_Parseval = 3.23e-13
+    - Vokal E : f_dom = 859.4 Hz (A = 0.0467) | Puncak: 859.4, 179.7, 734.4 Hz | err_Parseval = 3.55e-15
+    - Vokal O : f_dom = 171.9 Hz (A = 0.0565) | Puncak: 171.9, 570.3, 375.0 Hz | err_Parseval = 2.27e-13
+    Interpretasi akustik:
+    * Vokal terbuka (A, E) menampilkan puncak energi dominan kuat di sekitar
+      850-860 Hz (forman pertama F1 tinggi) disertai nada dasar ~172-180 Hz.
+    * Vokal tertutup (I, U) didominasi energi kuat di frekuensi rendah sekitar
+      188-211 Hz dan harmonik keduanya (~375-414 Hz).
+    * Vokal O menampilkan keseimbangan nada dasar (~172 Hz) dan forman tengah
+      (~570 Hz).
+
+(B) Hasil Eksperimen Matematis Mandiri:
+    - Skenario 1 (Multi-nada 1.5 cos(2pi*50t + pi/4) + 0.8 sin(2pi*120t), N=500):
+      * 50 Hz  -> A = 1.500000, phi = +0.785398 rad (+pi/4 eksak)
+      * 120 Hz -> A = 0.800000, phi = -1.570796 rad (-pi/2 eksak)
+      * Galat rekonstruksi IDFT = 3.151e-13 | Selisih Parseval = 6.821e-13
+    - Skenario 2 (Pemisahan 100 Hz dan 108 Hz pada f_s = 1000 Hz):
+      * N = 64  (Delta_f = 15.62 Hz) -> menyatu (1 puncak 109.4 Hz)
+      * N = 128 (Delta_f =  7.81 Hz) -> masih kabur/menyatu
+      * N = 256 (Delta_f =  3.91 Hz) -> terpisah jelas (97.7 Hz & 109.4 Hz)
+      * N = 512 (Delta_f =  1.95 Hz) -> terpisah tajam (99.6 Hz & 107.4 Hz)
+    - Skenario 3 (Aliasing Nyquist, sinyal asli f = 70 Hz):
+      * f_s = 100 Hz (f_Nyq = 50 Hz)  -> terlipat menjadi alias 30.0 Hz!
+      * f_s = 200 Hz (f_Nyq = 100 Hz) -> terdeteksi tepat di 70.0 Hz.
+
+(C) Perbandingan DFT Mandiri vs Pustaka (`numpy.fft.fft` & `scipy.fft.fft`):
+    - Pada N = 1024:
+      * dft_manual (loop Python) : ~692.04 ms | galat maks vs NumPy = 2.76e-11
+      * dft_matrix (W @ x)       :  ~55.80 ms | galat maks vs SciPy = 1.54e-11
+      * numpy.fft.fft            :   ~0.026 ms
+      * scipy.fft.fft            :   ~0.016 ms
+    - Kesimpulan: hasil matematis DFT mandiri identik hingga presisi mesin
+      (< 1e-10) di seluruh N in {64, 128, 256, 512, 1024}.
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN, KETERBATASAN, & KESALAHAN UMUM (PITFALLS)
+--------------------------------------------------------------------------------
+Kelebihan DFT:
+- Definisi matematis langsung, eksak, berlaku untuk SEMUA panjang N bulat >= 1
+  (tidak terbatas pada N = 2^m).
+- Sangat transparan untuk memahami sifat ortogonalitas, simetri konjugat, fase,
+  dan Teorema Parseval.
+
+Keterbatasan DFT Langsung:
+- Biaya komputasi O(N^2) tumbuh kuadratik terhadap N, sehingga kurang praktis
+  untuk sinyal audio berdurasi panjang secara real-time.
+- Menghasilkan representasi frekuensi global tanpa informasi kapan suatu
+  frekuensi muncul di sepanjang durasi sinyal (untuk sinyal non-stasioner
+  digunakan pendekatan waktu-frekuensi seperti STFT).
+
+Kesalahan Umum (Pitfalls):
+1. Lupa faktor skala 2/N pada spektrum amplitudo satu sisi (atau ikut mengalikan
+   komponen DC k = 0 dan Nyquist k = N/2 dengan 2).
+2. Mengabaikan kriteria Nyquist (f_s <= 2 * f_max) sehingga muncul puncak palsu
+   akibat aliasing yang menyesatkan analisis frekuensi.
+3. Membaca spektrum fase pada bin bermagnitudo ~0 (hanya derau numerik mesin
+   atan2(1e-16, -1e-16) yang tampak acak). Solusinya: terapkan ambang magnitudo
+   minimum sebelum menginterpretasikan sudut fase.
+4. Memilih N terlalu kecil sehingga Delta_f = f_s / N lebih besar daripada jarak
+   dua frekuensi target, menyebabkan dua puncak menyatu menjadi satu.
+
+--------------------------------------------------------------------------------
+9. RINGKASAN CEPAT (CHEAT SHEET) & TANYA-JAWAB PRESENTASI
+--------------------------------------------------------------------------------
+CHEAT SHEET RUMUS:
+- Forward DFT : X[k] = sum_{n=0}^{N-1} x[n] * exp(-i * 2*pi*k*n / N)
+- Inverse DFT : x[n] = (1/N) * sum_{k=0}^{N-1} X[k] * exp(+i * 2*pi*k*n / N)
+- Frekuensi   : f_k = k * f_s / N,   Delta_f = f_s / N,   f_Nyq = f_s / 2
+- Amplitudo   : A[k] = 2*|X[k]| / N  (0 < k < N/2);  A[0] = |X[0]| / N
+- Fase        : phi[k] = atan2(Im(X[k]), Re(X[k]))
+- Parseval    : sum |x[n]|^2 = (1/N) * sum |X[k]|^2
+- Simetri     : X[N - k] = conj(X[k]) untuk x[n] riil
+
+PERTANYAAN EVALUASI & JAWABAN SINGKAT:
+Q1: Mengapa spektrum amplitudo satu sisi dikalikan 2/N untuk 0 < k < N/2, tetapi
+    tidak untuk k = 0 (DC)?
+A1: Untuk sinyal riil, energi kosinus A*cos(2*pi*f*t) = (A/2)*(e^(i*theta) +
+    e^(-i*theta)) terbagi sama rata ke bin k dan cermin konjugatnya N - k,
+    masing-masing bernilai (N/2)*A. Saat kita hanya mengambil satu sisi (0..N/2),
+    magnitudo harus dikali 2/N agar kembali ke amplitudo asli A. Komponen DC
+    (k = 0) tidak memiliki pasangan cermin sehingga hanya dibagi N.
+
+Q2: Bagaimana cara memperhalus resolusi frekuensi Delta_f pada DFT?
+A2: Karena Delta_f = f_s / N = 1 / T, memperkecil Delta_f dilakukan dengan
+    memperpanjang durasi perekaman T (memperbesar jumlah sampel N pada f_s tetap).
+    Pada Eksperimen 2, menaikkan N dari 64 ke 512 memperkecil Delta_f dari
+    15.625 Hz menjadi 1.953 Hz sehingga nada 100 Hz dan 108 Hz terpisah tegas.
+
+Q3: Mengapa sinyal 70 Hz yang dicuplik pada f_s = 100 Hz muncul di 30 Hz?
+A3: Batas Nyquist untuk f_s = 100 Hz adalah 50 Hz. Karena 70 Hz > 50 Hz,
+    cos(2*pi*70*n/100) = cos(2*pi*(100 - 30)*n/100) = cos(-2*pi*30*n/100) =
+    cos(2*pi*30*n/100). Titik cuplik keduanya identik persis sehingga DFT
+    mendeteksinya pada frekuensi alias 30 Hz.
+
+Q4: Bagaimana memastikan implementasi DFT manual kita benar secara matematis?
+A4: Melalui empat uji independen: (1) uji sinyal sinus/kosinus analitik dengan
+    amplitudo dan fase diketahui, (2) rekonstruksi balik IDFT(DFT(x)) == x
+    (< 1e-11), (3) kekekalan energi Teorema Parseval dan simetri konjugat, serta
+    (4) perbandingan langsung terhadap `numpy.fft.fft` dan `scipy.fft.fft`
+    (galat < 1e-10).
+================================================================================

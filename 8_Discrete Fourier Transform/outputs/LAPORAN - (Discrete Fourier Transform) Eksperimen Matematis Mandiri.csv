@@ -1,0 +1,9 @@
+skenario,parameter,hasil_terukur,nilai_teoretis,catatan
+Skenario 1 - Multi-Nada 50 Hz,"f_s=1000 Hz, N=500","A=1.500000, phi=+0.785398 rad","A=1.500000, phi=+0.785398 rad",err_IDFT=3.15e-13; err_Parseval=6.82e-13
+Skenario 1 - Multi-Nada 120 Hz,"f_s=1000 Hz, N=500","A=0.800000, phi=-1.570796 rad","A=0.800000, phi=-1.570796 rad",err_Simetri=1.16e-11
+Skenario 2 - Resolusi N=64,"f_s=1000 Hz, f1=100 Hz, f2=108 Hz",Delta_f=15.6250 Hz; puncak=[109.4 Hz],Syarat pisah: Delta_f < 8.0 Hz,Menyatu / kabur
+Skenario 2 - Resolusi N=128,"f_s=1000 Hz, f1=100 Hz, f2=108 Hz",Delta_f=7.8125 Hz; puncak=[109.4 Hz],Syarat pisah: Delta_f < 8.0 Hz,Menyatu / kabur
+Skenario 2 - Resolusi N=256,"f_s=1000 Hz, f1=100 Hz, f2=108 Hz","Delta_f=3.9062 Hz; puncak=[109.4 Hz, 97.7 Hz]",Syarat pisah: Delta_f < 8.0 Hz,Terpisah jelas
+Skenario 2 - Resolusi N=512,"f_s=1000 Hz, f1=100 Hz, f2=108 Hz","Delta_f=1.9531 Hz; puncak=[99.6 Hz, 107.4 Hz]",Syarat pisah: Delta_f < 8.0 Hz,Terpisah jelas
+Skenario 3 - Undersampling,"f_asli=70 Hz, f_s=100 Hz, f_Nyq=50 Hz","f_dom=30.00 Hz, A=1.0000",f_alias = |100 - 70| = 30.00 Hz,Terjadi pelipatan spektrum (aliasing)
+Skenario 3 - Memenuhi Nyquist,"f_asli=70 Hz, f_s=200 Hz, f_Nyq=100 Hz","f_dom=70.00 Hz, A=1.0000",f_asli = 70.00 Hz,Bebas aliasing (f_asli < f_Nyq)
