@@ -1,0 +1,9 @@
+Skenario,Konfigurasi,Metrik_Utama,Catatan
+Skenario 1 - Chirp Linear 100->900 Hz,"Hamming M=256, H=32, N_fft=1024",MAE Pelacakan = 1.027 Hz,STFT melacak lintasan frekuensi sesaat secara kontinu
+Skenario 2 - Heisenberg-Gabor,"M=128, H=32, N_fft=1024",Delta_t=31.25 ms | Delta_f=32.00 Hz,"Jendela Kecil M=128 (Resolusi Waktu Tajam, Frekuensi Kabur)"
+Skenario 2 - Heisenberg-Gabor,"M=512, H=64, N_fft=2048",Delta_t=125.00 ms | Delta_f=8.00 Hz,Jendela Sedang M=512 (Resolusi Waktu-Frekuensi Seimbang)
+Skenario 2 - Heisenberg-Gabor,"M=2048, H=128, N_fft=4096",Delta_t=500.00 ms | Delta_f=2.00 Hz,"Jendela Besar M=2048 (Resolusi Frekuensi Tajam, Waktu Kabur)"
+Skenario 3 - Kebocoran Spektral,"Window=rectangular, M=512, f=252.0 Hz",Sidelobe maks = -13.21 dB,"Semakin negatif nilai dB, semakin rendah kebocoran spektral"
+Skenario 3 - Kebocoran Spektral,"Window=hann, M=512, f=252.0 Hz",Sidelobe maks = -31.47 dB,"Semakin negatif nilai dB, semakin rendah kebocoran spektral"
+Skenario 3 - Kebocoran Spektral,"Window=hamming, M=512, f=252.0 Hz",Sidelobe maks = -41.81 dB,"Semakin negatif nilai dB, semakin rendah kebocoran spektral"
+Skenario 3 - Rekonstruksi STFT->ISTFT,"Hamming M=256, H=64, N_fft=512, center=True",RMSE=1.296e-16 | MaxErr=6.661e-16,Rekonstruksi eksak hingga ketelitian mesin

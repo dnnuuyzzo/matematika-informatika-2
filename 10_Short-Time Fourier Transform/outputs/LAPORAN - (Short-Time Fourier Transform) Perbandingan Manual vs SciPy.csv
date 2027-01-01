@@ -1,0 +1,9 @@
+Metrik,STFT_Mandiri,SciPy_STFT,Selisih_atau_Rasio
+Korelasi Pearson Magnitudo STFT,1.000000000000,1.000000000000,rel_L2=4.131e-16
+Galat Maksimum Magnitudo Spektrogram,2.220e-16,0.000e+00,Identik ketelitian mesin
+MAE Pelacakan Puncak Chirp (Hz),0.005450,0.005450,4.554e-16 Hz
+RMSE Pelacakan Puncak Chirp (Hz),0.006014,0.006014,5.464e-16 Hz
+RMSE Rekonstruksi ISTFT,2.380e-16,1.265e-16,Diff=2.532e-16
+Galat Maks Rekonstruksi ISTFT,8.882e-16,6.661e-16,Keduanya < 1e-13
+Waktu Komputasi STFT (ms),28.068,2.002,14.02x
+Waktu Komputasi ISTFT (ms),29.007,4.711,6.16x

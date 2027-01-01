@@ -1,0 +1,292 @@
+================================================================================
+CATATAN LENGKAP MATERI: SHORT-TIME FOURIER TRANSFORM (STFT)
+Mata Kuliah : Matematika Informatika 2
+Folder      : 9_Short-Time Fourier Transform
+================================================================================
+
+--------------------------------------------------------------------------------
+1. DEFINISI & KONSEP DASAR SHORT-TIME FOURIER TRANSFORM (STFT)
+--------------------------------------------------------------------------------
+Short-Time Fourier Transform (STFT) adalah perluasan analisis Fourier yang
+memetakan sinyal satu dimensi domain waktu x(t) atau x[n] menjadi representasi
+dua dimensi waktu-frekuensi (time-frequency representation).
+
+Motivasi utama STFT adalah keterbatasan Fast Fourier Transform (FFT) global
+pada sinyal non-stasioner (sinyal yang kandungan frekuensinya berubah terhadap
+waktu, seperti musik, wicara/speech, sinyal akustik perkusi, radar chirp, atau
+sinyal biomedis EEG/ECG). FFT global mengintegralkan seluruh durasi sinyal
+sekaligus sehingga hanya mengungkapkan frekuensi apa saja yang hadir, namun
+kehilangan informasi KAPAN tiap frekuensi tersebut muncul.
+
+Prinsip kerja STFT adalah asumsi "kuasi-stasioner lokal":
+  - Sinyal panjang L dipecah menjadi potongan-potongan singkat (frame) berdurasi
+    M sampel menggunakan fungsi jendela geser (sliding window) w[n].
+  - Jendela digeser bertahap sebesar hop size H (dengan tumpang tindih / overlap
+    O = M - H).
+  - Pada setiap segmen berjendela tersebut, dihitung Transformasi Fourier (FFT)
+    sehingga diperoleh spektrum frekuensi lokal pada posisi waktu t_m.
+  - Gabungan magnitudo kuadrat spektrum seluruh frame membentuk SPEKTROGRAM.
+
+--------------------------------------------------------------------------------
+2. FORMULASI MATEMATIS (KONTINU, DISKRIT, & INVERS STFT)
+--------------------------------------------------------------------------------
+2.1 STFT Kontinu:
+    X(tau, omega) = integral_{-inf}^{+inf} x(t) * w(t - tau) * exp(-i * omega * t) dt
+
+    dengan:
+      x(t)   : sinyal domain waktu kontinu
+      w(t)   : fungsi jendela lokal (berpusat di t = 0)
+      tau    : parameter pergeseran waktu
+      omega  : frekuensi sudut (2 * pi * f)
+
+2.2 Frame Blocking & Windowing Diskrit:
+    Untuk sinyal diskrit x[n] panjang L, panjang jendela M, dan hop size H:
+      - Jumlah frame  : K = floor((L - M) / H) + 1
+      - Overlap       : O = M - H
+      - Frame ke-m    : x_m[n] = x[m*H + n],  n = 0, 1, ..., M - 1
+      - Frame berjendela : u_m[n] = x[m*H + n] * w[n]
+
+2.3 Forward Discrete STFT (dengan zero-padding N_fft = 2^p >= M):
+    X[m, k] = sum_{n=0}^{M-1} x[m*H + n] * w[n] * exp(-i * 2*pi*k*n / N_fft)
+
+    Untuk sinyal bernilai riil, spektrum bersifat simetris konjugat Hermitian
+    (X[m, N_fft - k] = conj(X[m, k])) sehingga cukup menyimpan spektrum satu sisi
+    k = 0, 1, ..., N_fft/2:
+      - Sumbu frekuensi satu sisi : f_k = k * (f_s / N_fft)  [Hz]
+      - Pusat waktu frame ke-m    : t_m = (m*H + M/2) / f_s  [detik]
+
+2.4 Spektrogram Daya & Skala Desibel (dB):
+    - Spektrogram Daya  : P[m, k]    = |X[m, k]|^2 = Re(X[m, k])^2 + Im(X[m, k])^2
+    - Spektrogram dB    : S_dB[m, k] = 20 * log10(|X[m, k]| + eps)
+
+2.5 Inverse STFT (Rekonstruksi Weighted Overlap-Add / Griffin-Lim):
+    1) Bangun ulang spektrum penuh dua sisi dengan simetri konjugat Hermitian.
+    2) Terapkan Inverse FFT pada setiap frame:
+         y_m[r] = Re(IFFT(X[m, .]))[r],   r = 0, 1, ..., M - 1
+    3) Gabungkan seluruh frame dengan pembobotan jendela:
+         x_hat[n] = ( sum_m w[n - m*H] * y_m[n - m*H] ) / ( sum_m w^2[n - m*H] )
+
+    Syarat Rekonstruksi Sempurna:
+      - COLA (Constant Overlap-Add)  : sum_m w[n - m*H] = konstan (untuk OLA murni)
+      - NOLA (Non-Zero Overlap-Add)  : sum_m w^2[n - m*H] > 0 (untuk Weighted OLA)
+    Selama syarat NOLA terpenuhi (mis. overlap >= 50% pada Hamming/Hann),
+    x_hat[n] merekonstruksi sinyal asli x[n] secara eksak hingga ketelitian
+    mesin (~10^-15) pada seluruh interior (dan penuh dengan center padding M/2).
+
+2.6 Interpolasi Parabola Sub-Bin untuk Estimasi Frekuensi Dasar (f0):
+    Jika k* adalah bin magnitudo puncak pada frame energi maksimum m*, dengan
+    alpha = ln|X[m*, k*-1]|, beta = ln|X[m*, k*]|, gamma = ln|X[m*, k*+1]|:
+      delta = 0.5 * (alpha - gamma) / (alpha - 2*beta + gamma)
+      f0    = (k* + delta) * (f_s / N_fft)
+
+2.7 Pemetaan Nada Musik & Evaluasi Akurasi Frekuensi (Standar A4 = 440 Hz):
+      n_MIDI      = 69 + 12 * log2(f / 440)
+      f_standar   = 440 * 2^((round(n_MIDI) - 69) / 12)
+      Deviasi cent = 1200 * log2(f_terukur / f_standar)
+      Galat (%)   = |f_terukur - f_standar| / f_standar * 100
+      Akurasi (%) = 100 - Galat (%)
+
+--------------------------------------------------------------------------------
+3. FUNGSI JENDELA (WINDOWING) & KEBOCORAN SPEKTRAL (SPECTRAL LEAKAGE)
+--------------------------------------------------------------------------------
+Pemotongan langsung sinyal berhingga (jendela Rectangular) menciptakan lonjakan
+diskontinuitas di tepi frame, yang di domain frekuensi menimbulkan kebocoran
+energi ke bin-bin tetangga (spectral leakage) berupa sidelobe tinggi.
+
+Fungsi jendela halus meredam tepi frame secara bertahap (tapering):
+  1) Rectangular : w[n] = 1
+     - Ujung w[0] = w[M-1] = 1.00
+     - Main lobe paling sempit (resolusi frekuensi tajam), tetapi sidelobe
+       pertama sangat tinggi (-13.21 dB pada hasil uji eksperimen).
+  2) Hann (Raised Cosine): w[n] = 0.5 * (1 - cos(2*pi*n / (M - 1)))
+     - Ujung menyentuh tepat nol: w[0] = w[M-1] = 0.00
+     - Sidelobe pertama jauh lebih rendah (-31.47 dB pada uji eksperimen) dengan
+       laju peluruhan sidelobe cepat (-18 dB/oktaf), cocok untuk analisis umum
+       serta memenuhi COLA eksak pada overlap 50% dan 75% (varian periodik).
+  3) Hamming : w[n] = 0.54 - 0.46 * cos(2*pi*n / (M - 1))
+     - Ujung bernilai pedestal w[0] = w[M-1] = 0.08
+     - Dirancang khusus untuk membatalkan sidelobe pertama sehingga mencapai
+       redaman sidelobe pertama terbaik (-41.81 dB pada uji eksperimen), sangat
+       unggul untuk ekstraksi frekuensi dasar sinyal audio dan perkusi.
+
+--------------------------------------------------------------------------------
+4. PRINSIP KETIDAKPASTIAN HEISENBERG-GABOR (TRADE-OFF RESOLUSI)
+--------------------------------------------------------------------------------
+Resolusi waktu dan resolusi frekuensi pada STFT saling berbanding terbalik:
+    Delta_t = M / f_s
+    Delta_f = f_s / M
+    Delta_t * Delta_f = 1   (batas kontinu Gabor: sigma_t * sigma_f >= 1 / (4*pi))
+
+Konsekuensi praktis (dibuktikan pada Skenario 2 dengan f_s = 4096 Hz):
+  - Jendela Kecil (M = 128) : Delta_t = 31.25 ms, Delta_f = 32.00 Hz.
+    Sangat tajam menangkap transien singkat (burst di t = 0.55 s) dan transisi
+    mendadak (t = 1.10 s), namun dua nada berdekatan (400 Hz & 445 Hz) melebur
+    menjadi satu pita kabur.
+  - Jendela Sedang (M = 512): Delta_t = 125.00 ms, Delta_f = 8.00 Hz.
+    Seimbang: dua nada 400 Hz & 445 Hz terpisah jelas sekaligus transien masih
+    terlokalisasi baik.
+  - Jendela Besar (M = 2048): Delta_t = 500.00 ms, Delta_f = 2.00 Hz.
+    Garis spektral 400 Hz & 445 Hz sangat tipis dan presisi, namun pulsa
+    transien singkat melebar secara horizontal sepanjang 0.5 detik.
+
+Zero-padding (N_fft > M) menghaluskan kurva spektrum (mengurangi spasi bin
+f_s / N_fft) sehingga membantu akurasi pembacaan puncak, tetapi TIDAK menambah
+resolusi pemisahan sejati Delta_f = f_s / M yang ditentukan panjang jendela M.
+
+--------------------------------------------------------------------------------
+5. ALGORITMA & ANALISIS KOMPLEKSITAS KOMPUTASI
+--------------------------------------------------------------------------------
+Alur Algoritma STFT Mandiri:
+  1. Validasi parameter (fs > 0, 2 <= M <= L, H > 0, N_fft = 2^p >= M).
+  2. Frame Blocking: bagi x[0..L-1] menjadi matriks berukuran (K, M).
+  3. Windowing: kalikan setiap baris frame dengan vektor jendela w[0..M-1].
+  4. Zero-Padding: perpanjang setiap baris menjadi panjang N_fft = 2^p.
+  5. Cooley-Tukey Radix-2 FFT (Decimation-in-Time iteratif):
+       - Permutasi bit-reversal pada seluruh K frame sekaligus.
+       - log2(N_fft) tahap butterfly dengan faktor putar W_s^r = exp(-i*2*pi*r/s).
+  6. Ekstraksi spektrum satu sisi k = 0 .. N_fft/2, magnitudo, daya, dan dB.
+  7. (Opsional) Estimasi f0 pada frame energi maksimum + interpolasi parabola.
+
+Analisis Kompleksitas:
+  - Jumlah frame           : K = floor((L - M) / H) + 1 = O(L / H)
+  - STFT memakai DFT murni : O(K * N_fft^2)
+  - STFT memakai Radix-2 FFT: O(K * N_fft * log2(N_fft))
+  - Kompleksitas Memori    : O(K * N_fft) untuk matriks spektrogram
+
+Pada studi kasus Talempong (L = 32000, M = 2048, H = 512, N_fft = 8192, K = 59),
+Radix-2 FFT mengurangi operasi dari ~3.96 x 10^9 (DFT langsung) menjadi
+~6.28 x 10^6 operasi — percepatan lebih dari 600 kali lipat!
+
+--------------------------------------------------------------------------------
+6. CONTOH PERHITUNGAN MANUAL (LANGKAH DEMI LANGKAH)
+--------------------------------------------------------------------------------
+Diketahui sinyal diskrit non-stasioner sepanjang L = 8 sampel dengan f_s = 8 Hz:
+    x = [1, 0, -1, 0,  1, -1, 1, -1]
+  - Bagian awal [1, 0, -1, 0] berosilasi di f = 2 Hz (periode 4 sampel).
+  - Bagian akhir [1, -1, 1, -1] berosilasi di f = 4 Hz (frekuensi Nyquist).
+
+Parameter STFT: M = 4, H = 2 (overlap 50%), N_fft = 4, Jendela Hamming.
+
+Langkah 1 - Hitung Bobot Jendela Hamming (M = 4):
+    w[n] = 0.54 - 0.46 * cos(2*pi*n / 3),  n = 0, 1, 2, 3
+    w[0] = 0.54 - 0.46 * cos(0)       = 0.54 - 0.46(1)    = 0.08
+    w[1] = 0.54 - 0.46 * cos(2*pi/3)  = 0.54 - 0.46(-0.5) = 0.77
+    w[2] = 0.54 - 0.46 * cos(4*pi/3)  = 0.54 - 0.46(-0.5) = 0.77
+    w[3] = 0.54 - 0.46 * cos(2*pi)    = 0.54 - 0.46(1)    = 0.08
+
+Langkah 2 - Frame Blocking (K = floor((8 - 4)/2) + 1 = 3 frame):
+    Sumbu frekuensi satu sisi (k = 0, 1, 2): f_k = [0 Hz, 2 Hz, 4 Hz]
+    Frame 0 (t_0 = 0.25 s): x_0 = [ 1,  0, -1,  0]  -> u_0 = [ 0.08,  0.00, -0.77,  0.00]
+    Frame 1 (t_1 = 0.50 s): x_1 = [-1,  0,  1, -1]  -> u_1 = [-0.08,  0.00,  0.77, -0.08]
+    Frame 2 (t_2 = 0.75 s): x_2 = [ 1, -1,  1, -1]  -> u_2 = [ 0.08, -0.77,  0.77, -0.08]
+
+Langkah 3 - DFT 4-Titik (W_4^0 = 1, W_4^1 = -i, W_4^2 = -1, W_4^3 = +i):
+  * Frame 0 (t = 0.25 s):
+      X[0, 0] = 0.08 + 0 - 0.77 + 0          = -0.69        -> |X| = 0.69
+      X[0, 1] = 0.08 + 0 - 0.77(-1) + 0      = +0.85        -> |X| = 0.85  <-- PUNCAK (2 Hz)
+      X[0, 2] = 0.08 - 0 - 0.77 - 0          = -0.69        -> |X| = 0.69
+  * Frame 1 (t = 0.50 s, zona transisi):
+      X[1, 0] = -0.08 + 0 + 0.77 - 0.08      = +0.61        -> |X| = 0.61
+      X[1, 1] = -0.08 + 0 - 0.77 - 0.08i     = -0.85 - 0.08i-> |X| = 0.854
+      X[1, 2] = -0.08 - 0 + 0.77 + 0.08      = +0.77        -> |X| = 0.77
+  * Frame 2 (t = 0.75 s):
+      X[2, 0] = 0.08 - 0.77 + 0.77 - 0.08    =  0.00        -> |X| = 0.00
+      X[2, 1] = 0.08 + 0.77i - 0.77 - 0.08i  = -0.69 + 0.69i-> |X| = 0.976
+      X[2, 2] = 0.08 + 0.77 + 0.77 + 0.08    = +1.70        -> |X| = 1.70  <-- PUNCAK (4 Hz)
+
+Kesimpulan hitung tangan: STFT secara jelas mendeteksi pergeseran frekuensi
+dominan dari 2 Hz pada awal sinyal (t = 0.25 s) menjadi 4 Hz pada akhir sinyal
+(t = 0.75 s).
+
+--------------------------------------------------------------------------------
+7. STUDI KASUS IMPLEMENTASI: PENENTUAN FREKUENSI DASAR 16 NADA TALEMPONG
+--------------------------------------------------------------------------------
+Objek kajian: Seperangkat alat musik perkusi melodis tradisional Talempong
+Minangkabau (16 buah talempong berbahan kuningan, masing-masing 5 ketukan/rekaman
+berdurasi 2 detik = 80 sinyal audio).
+
+Parameter STFT pada implementasi (`src/IMPLEMENTASI - ...`):
+  - Frekuensi cuplik : f_s = 16000 Hz
+  - Panjang jendela  : M = 2048 (Delta_t = 128.0 ms, Delta_f = 7.8125 Hz)
+  - Hop size         : H = 512 (overlap 75%, langkah waktu 32 ms)
+  - Zero-padding FFT : N_fft = 8192 (spasi bin 1.953 Hz + interpolasi parabola)
+  - Jendela          : Hamming Window
+
+Ringkasan Hasil Pengukuran 16 Talempong terhadap Standar Pitch A4 = 440 Hz:
+  - Talempong 1  (A#4) : Terukur 470.53 Hz vs Standar  466.16 Hz | Galat  0.94% | Akurasi 99.06%
+  - Talempong 2  (D#5) : Terukur 516.97 Hz vs Standar  622.25 Hz | Galat 16.92% | Akurasi 83.08%
+  - Talempong 3  (B4)  : Terukur 452.91 Hz vs Standar  493.88 Hz | Galat  8.30% | Akurasi 91.70%
+  - Talempong 4  (G#5) : Terukur 809.83 Hz vs Standar  830.61 Hz | Galat  2.50% | Akurasi 97.50%
+  - Talempong 5  (C#5) : Terukur 533.15 Hz vs Standar  554.37 Hz | Galat  3.83% | Akurasi 96.17%
+  - Talempong 6  (F#5) : Terukur 733.86 Hz vs Standar  739.99 Hz | Galat  0.83% | Akurasi 99.17%
+  - Talempong 7  (A#5) : Terukur 935.19 Hz vs Standar  932.33 Hz | Galat  0.31% | Akurasi 99.69%
+  - Talempong 8  (D6)  : Terukur 1169.51 Hz vs Standar 1174.66 Hz| Galat  0.44% | Akurasi 99.56%
+  - Talempong 9  (C5)  : Terukur 504.82 Hz vs Standar  523.25 Hz | Galat  3.52% | Akurasi 96.48%
+  - Talempong 10 (E5)  : Terukur 637.11 Hz vs Standar  659.25 Hz | Galat  3.36% | Akurasi 96.64%
+  - Talempong 11 (D5)  : Terukur 640.87 Hz vs Standar  587.33 Hz | Galat  9.12% | Akurasi 90.88%
+  - Talempong 12 (F5)  : Terukur 672.02 Hz vs Standar  698.46 Hz | Galat  3.78% | Akurasi 96.22%
+  - Talempong 13 (G5)  : Terukur 753.07 Hz vs Standar  783.99 Hz | Galat  3.94% | Akurasi 96.06%
+  - Talempong 14 (A5)  : Terukur 842.26 Hz vs Standar  880.00 Hz | Galat  4.29% | Akurasi 95.71%
+  - Talempong 15 (B5)  : Terukur 938.59 Hz vs Standar  987.77 Hz | Galat  4.98% | Akurasi 95.02%
+  - Talempong 16 (C6)  : Terukur 1012.73 Hz vs Standar 1046.50 Hz| Galat  3.23% | Akurasi 96.77%
+  ----------------------------------------------------------------------------
+  - Rata-rata Galat    : 4.39%
+  - Rata-rata Akurasi  : 95.61%
+  - Akurasi Tertinggi  : Talempong 7 (A#5) = 99.69% (galat 0.31%)
+  - Deviasi Terbesar   : Talempong 2 (D#5) = 16.92% (-320.9 cent)
+
+Interpretasi Fisis-Akustik:
+  Penyimpangan frekuensi dasar pada beberapa buah talempong (terutama Talempong 2
+  dan 11) bukan kelemahan metode STFT, melainkan karakter khas instrumen perkusi
+  tradisional tempaan tangan yang memiliki laras/tangga nada daerah tersendiri
+  dan tidak disetem ketat terhadap standar 12-TET Barat (A4 = 440 Hz).
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN, KETERBATASAN, & PERBANDINGAN METODE
+--------------------------------------------------------------------------------
+Kelebihan STFT:
+  1. Mempertahankan informasi waktu dan frekuensi secara bersamaan.
+  2. Komputasi cepat O(K * N_fft * log N_fft) berbasis FFT.
+  3. Invertibel secara eksak via Weighted Overlap-Add (ISTFT).
+  4. Interpretasi fisik langsung dan intuisi spektrogram yang mudah dibaca.
+
+Keterbatasan STFT:
+  1. Resolusi tetap (fixed resolution) di seluruh bidang waktu-frekuensi:
+     panjang jendela M yang sama dipakai untuk frekuensi rendah maupun tinggi.
+  2. Terikat prinsip ketidakpastian Heisenberg-Gabor (tidak mungkin memperoleh
+     Delta_t dan Delta_f amat kecil secara bersamaan).
+
+Perbandingan dengan Transformasi Lain:
+  - FFT Global : Resolusi frekuensi maksimal, tetapi kehilangan dimensi waktu.
+  - STFT       : Resolusi waktu-frekuensi linear seragam di semua pita frekuensi.
+  - Wavelet (CWT/DWT): Multiresolusi (jendela sempit di frekuensi tinggi, lebar
+    di frekuensi rendah), unggul untuk sinyal transien multi-skala.
+  - Constant-Q Transform (CQT): Spasi bin logaritmik menyerupai tangga nada musik.
+
+Hasil Benchmark STFT/ISTFT Mandiri vs SciPy (`src/PERBANDINGAN - ...`):
+  - Korelasi Pearson magnitudo spektrogram : 1.000000000000
+  - Galat relatif L2 spektrum kompleks     : 4.131e-16
+  - MAE pelacakan chirp sub-bin            : Mandiri 0.0054 Hz vs SciPy 0.0054 Hz
+  - RMSE rekonstruksi ISTFT                : Mandiri 2.380e-16 vs SciPy 1.265e-16
+  - Waktu rata-rata (L = 16384, N_fft=1024): STFT 31.46 ms (SciPy 2.41 ms);
+    ISTFT 35.37 ms (SciPy 3.05 ms). Implementasi NumPy mandiri akurat hingga
+    ketelitian mesin (10^-16), dengan selisih waktu wajar karena backend C SciPy.
+
+--------------------------------------------------------------------------------
+9. REFERENSI & DAFTAR PUSTAKA
+--------------------------------------------------------------------------------
+1. Hernanda, F., & Yusfi, M. (2024). Penerapan Metode Short Time Fourier
+   Transform (STFT) dalam Menentukan Frekuensi Dasar Alat Musik Talempong
+   Minangkabau. Jurnal Fisika Unand (JFU), 13(5), 677-683.
+   DOI: 10.25077/jfu.13.5.677-683.2024. (Tersimpan di folder dokumen/).
+2. Oppenheim, A. V., & Schafer, R. W. (2010). Discrete-Time Signal Processing
+   (3rd ed.). Pearson Education.
+3. Allen, J. B., & Rabiner, L. R. (1977). A Unified Approach to Short-Time
+   Fourier Analysis and Synthesis. Proceedings of the IEEE, 65(11), 1558-1564.
+4. Gabor, D. (1946). Theory of Communication. Journal of the Institution of
+   Electrical Engineers, 93(26), 429-457.
+5. Smith, J. O. (2011). Spectral Audio Signal Processing. W3K Publishing
+   (https://ccrma.stanford.edu/~jos/sasp/).
+6. Cooley, J. W., & Tukey, J. W. (1965). An Algorithm for the Machine
+   Calculation of Complex Fourier Series. Mathematics of Computation, 19(90).
+================================================================================
