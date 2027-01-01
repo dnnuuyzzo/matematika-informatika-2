@@ -1,0 +1,36 @@
+ukuran_N,varian,kompleksitas_teoritis,waktu_eksekusi_ms,puncak_memori_kb,mse_rekonstruksi,karakteristik_domain
+64,CFT,O(N^2),1.277300005313009,229.46875,2.6317826266783503e-07,Sinyal kontinu analitik & filter analog
+64,DFT,O(N^2),0.6378000252880156,163.2109375,3.414234438630006e-29,Referensi diskrit langsung ukuran kecil
+64,FFT,O(N log N),2.0685999770648777,8.5859375,3.375192227538631e-32,Pemrosesan sinyal digital skala besar & real-time
+64,STFT,O(N * L log L),10.51189994905144,18.3828125,3.686049357624883e-32,"Sinyal non-stasioner (audio, bicara, chirp)"
+64,FrFT,O(N^2),1.6833000117912889,261.53125,3.853096696910633e-30,Domain waktu-frekuensi terotasi & optika
+64,NUFT,O(N^2),1.2728999718092382,292.375,2.261480248330858e-24,Sampling 1D/multidimensi tidak seragam (astronomi/MRI)
+64,SFT,O(K * N / B + B log B),2.284299989696592,8.546875,3.111699733315937e-29,Sinyal jarang (sparse) pada telekomunikasi & compressed sensing
+128,CFT,O(N^2),2.67730001360178,775.0390625,4.151080868337582e-24,Sinyal kontinu analitik & filter analog
+128,DFT,O(N^2),1.1183000169694424,518.0859375,2.124130577262433e-28,Referensi diskrit langsung ukuran kecil
+128,FFT,O(N log N),1.7438000068068504,13.65625,4.412185131969633e-32,Pemrosesan sinyal digital skala besar & real-time
+128,STFT,O(N * L log L),9.971900028176606,23.46875,2.1306352326168323e-32,"Sinyal non-stasioner (audio, bicara, chirp)"
+128,FrFT,O(N^2),3.9751000003889203,1032.59375,4.612838444152171e-30,Domain waktu-frekuensi terotasi & optika
+128,NUFT,O(N^2),2.0049000158905983,1030.875,5.784938867225189e-25,Sampling 1D/multidimensi tidak seragam (astronomi/MRI)
+128,SFT,O(K * N / B + B log B),1.7235000268556178,12.71875,1.7533557278288916e-28,Sinyal jarang (sparse) pada telekomunikasi & compressed sensing
+256,CFT,O(N^2),6.299300002865493,3082.8203125,2.352704853787226e-24,Sinyal kontinu analitik & filter analog
+256,DFT,O(N^2),4.370199982076883,2059.0859375,8.12083936633145e-28,Referensi diskrit langsung ukuran kecil
+256,FFT,O(N log N),1.4595000538975,25.03125,5.074223550352745e-32,Pemrosesan sinyal digital skala besar & real-time
+256,STFT,O(N * L log L),17.159299983177334,36.6640625,2.509539379683485e-32,"Sinyal non-stasioner (audio, bicara, chirp)"
+256,FrFT,O(N^2),18.989100004546344,4111.59375,7.510132220849876e-30,Domain waktu-frekuensi terotasi & optika
+256,NUFT,O(N^2),8.468999993056059,3723.875,1.457030448037512e-25,Sampling 1D/multidimensi tidak seragam (astronomi/MRI)
+256,SFT,O(K * N / B + B log B),2.489000034984201,22.21875,4.667334738414485e-28,Sinyal jarang (sparse) pada telekomunikasi & compressed sensing
+512,CFT,O(N^2),23.903299996163696,12308.8203125,1.7959555484792656e-24,Sinyal kontinu analitik & filter analog
+512,DFT,O(N^2),17.713600012939423,8213.0859375,3.0307103060312632e-27,Referensi diskrit langsung ukuran kecil
+512,FFT,O(N log N),1.7914000200107694,47.78125,7.023484706615102e-32,Pemrosesan sinyal digital skala besar & real-time
+512,STFT,O(N * L log L),33.89289998449385,64.9140625,2.1639728401533278e-32,"Sinyal non-stasioner (audio, bicara, chirp)"
+512,FrFT,O(N^2),78.3225999912247,16413.59375,6.760877669969086e-30,Domain waktu-frekuensi terotasi & optika
+512,NUFT,O(N^2),45.13159999623895,14485.875,3.624385840231767e-26,Sampling 1D/multidimensi tidak seragam (astronomi/MRI)
+512,SFT,O(K * N / B + B log B),3.7783999578095973,41.71875,2.872853088303374e-27,Sinyal jarang (sparse) pada telekomunikasi & compressed sensing
+1024,CFT,O(N^2),108.01480000372976,49192.8203125,1.5696464268038073e-24,Sinyal kontinu analitik & filter analog
+1024,DFT,O(N^2),67.61180004104972,32809.0859375,1.1123984880508841e-26,Referensi diskrit langsung ukuran kecil
+1024,FFT,O(N log N),2.143800025805831,93.28125,6.925189611859953e-32,Pemrosesan sinyal digital skala besar & real-time
+1024,STFT,O(N * L log L),62.12030001915991,122.0078125,2.081143092054968e-32,"Sinyal non-stasioner (audio, bicara, chirp)"
+1024,FrFT,O(N^2),344.2309999954887,65593.59375,1.1216053451534732e-29,Domain waktu-frekuensi terotasi & optika
+1024,NUFT,O(N^2),240.09830004069954,57513.875,8.938186322547587e-27,Sampling 1D/multidimensi tidak seragam (astronomi/MRI)
+1024,SFT,O(K * N / B + B log B),4.205400007776916,80.71875,1.0712352679358596e-26,Sinyal jarang (sparse) pada telekomunikasi & compressed sensing

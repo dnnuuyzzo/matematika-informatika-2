@@ -1,0 +1,11 @@
+sistem,parameter,nilai,catatan
+Filter_RC,f_cutoff_hz,4.0,1/(2*pi*RC)
+Filter_RC,rmse_H_num_vs_eksak,1.1079848727090756e-06,CFT Simpson vs Analitik
+Filter_RC,redaman_sinyal_1_5hz_db,-0.571428861365688,Lolos pita
+Filter_RC,redaman_derau_18hz_db,-13.273589343863303,Teredam kuat
+Filter_RC,rmse_icft_vs_konvolusi,0.0007299428447648968,Verifikasi Teorema Konvolusi
+Modulasi_AM,f_carrier_hz,12.0,Pergeseran pita samping
+Modulasi_AM,rmse_cft_vs_eksak,1.1230249750391677e-12,CFT Simpson vs Analitik
+Modulasi_AM,energi_waktu,0.5116633539732546,Integral |s(t)|^2 dt
+Modulasi_AM,energi_frekuensi,0.5116633515198753,Integral |S(xi)|^2 dxi
+Modulasi_AM,galat_relatif_plancherel,4.794909110570971e-09,Konservasi energi
