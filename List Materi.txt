@@ -1,0 +1,22 @@
+No.	Nama Algoritma	Konsep 			Matematika yang Digunakan				Penerapan
+------------------------------------------------------------------------------------------------------------------------------------------------------------
+1	Gradient Descent			Turunan, gradien, kalkulus multivariabel		Optimasi model Machine Learning
+2	Newton-Raphson Method			Turunan pertama dan kedua				Mencari akar persamaan nonlinear
+3	Backpropagation				Chain Rule, turunan parsial, kalkulus multivariabel	Pelatihan Neural Network
+4	Runge-Kutta Method			Persamaan diferensial biasa (ODE)			Simulasi sistem dinamis
+5	Fast Fourier Transform (FFT)		Bilangan kompleks, analisis Fourier			Pemrosesan sinyal dan audio
+6	Monte Carlo Integration			Integral, probabilitas, statistika			Estimasi nilai integral kompleks
+7	Kalman Filter				Aljabar linear, probabilitas, matriks kovarians		Navigasi dan pelacakan objek
+8	Singular Value Decomposition (SVD)	Aljabar linear, eigenvalues, eigenvectors		Reduksi dimensi data
+9	Principal Component Analysis (PCA)	Matriks kovarians, eigenvectors				Dimensionality Reduction
+10	Conjugate Gradient Method		Optimasi numerik, aljabar linear			Menyelesaikan sistem persamaan linear
+11	Simulated Annealing			Probabilitas, fungsi eksponensial, optimasi		Mencari solusi optimal
+12	Genetic Algorithm			Optimasi, probabilitas, statistika			Optimasi kombinatorial
+13	K-Means dengan Optimization		Jarak Euclidean, kalkulus, optimasi			Clustering data
+14	Support Vector Machine (SVM)		Optimasi konveks, Lagrange Multipliers			Klasifikasi data
+15	Numerical Differentiation		Turunan numerik, limit					Menghitung turunan secara komputasional
+16	Numerical Integration			Integral Riemann, Simpson's Rule			Menghitung luas dan volume
+17	Finite Element Method (FEM)		Kalkulus multivariabel, persamaan diferensial parsial	Simulasi fisika dan rekayasa
+18	PageRank Algorithm			Aljabar linear, eigenvectors, probabilitas		Pemeringkatan halaman web
+19	Gaussian Process Regression		Distribusi Gaussian, kernel, aljabar linear		Prediksi dan regresi probabilistik
+20	Differential Evolution			Kalkulus, optimasi numerik, vektor			Optimasi fungsi kompleks
