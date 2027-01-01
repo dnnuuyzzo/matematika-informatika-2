@@ -1,0 +1,254 @@
+================================================================================
+CATATAN LENGKAP MATERI: METODE HEUN (RUNGE-KUTTA ORDE 2 / PREDIKTOR-KOREKTOR)
+Mata Kuliah : Matematika Informatika 2
+Topik       : Penyelesaian Numerik Persamaan Diferensial Biasa (PDB) Orde 2
+              dan Analisis Sistem Osilator Harmonik Teredam
+================================================================================
+
+--------------------------------------------------------------------------------
+1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
+--------------------------------------------------------------------------------
+Materi       : Metode Heun (Improved Euler / Runge-Kutta Orde 2)
+Kode Folder  : 3_Heun Method
+Prasyarat    : Kalkulus diferensial, deret Taylor dua variabel, Metode Euler,
+               serta persamaan diferensial linear orde 2 koefisien konstan.
+
+Tujuan Pembelajaran:
+1. Memahami konstruksi keluarga metode Runge-Kutta Orde 2 (RK2) melalui
+   pencocokan deret Taylor orde 2 dan menurunkan Metode Heun sebagai kasus khusus
+   dengan a_1 = a_2 = 1/2 dan p_1 = q_11 = 1.
+2. Menerapkan mekanisme prediktor-korektor Metode Heun standar maupun Heun
+   iteratif pada PDB skalar dan sistem PDB vektor y' = f(t, y).
+3. Mereduksi PDB orde 2 osilator harmonik teredam m*x'' + b*x' + k*x = 0 menjadi
+   sistem orde 1 dan memverifikasinya terhadap solusi analitik eksak untuk tiga
+   rezim redaman (underdamped, critically damped, overdamped).
+4. Mengevaluasi orde konvergensi O(h^2), kestabilan energi pada osilator
+   non-linear Duffing, serta membandingkan Metode Heun mandiri dengan solver
+   adaptif SciPy (RK23 dan RK45).
+
+--------------------------------------------------------------------------------
+2. INTUISI & KONSEP DASAR
+--------------------------------------------------------------------------------
+Metode Euler eksplisit mengasumsikan bahwa kemiringan fungsi f(t, y) tetap
+konstan di sepanjang seluruh interval [t_n, t_{n+1}], hanya berpatokan pada titik
+awal (t_n, y_n). Akibatnya, ketika kurva solusi melengkung (seperti pada gerak
+osilasi), garis singgung awal terus meleset ke sisi luar lengkungan sehingga
+menimbulkan galat besar dan bahkan pertumbuhan amplitudo tak-fisis.
+
+Metode Heun memperbaiki kelemahan tersebut melalui strategi dua tahap
+(Prediktor-Korektor):
+1. Tahap Prediktor: menghitung tebakan awal di ujung kanan interval t_{n+1}
+   memakai langkah Euler eksplisit: y_pred = y_n + h * f(t_n, y_n).
+2. Tahap Korektor: mengevaluasi kemiringan baru di titik prediksi tersebut, lalu
+   mengambil RATA-RATA dari kemiringan awal k_1 dan kemiringan ujung k_2.
+Secara geometris, Metode Heun setara dengan metode integrasi trapesium eksplisit,
+sehingga mampu melacak kelengkungan solusi jauh lebih akurat daripada Euler.
+
+--------------------------------------------------------------------------------
+3. FORMULASI & PENURUNAN MATEMATIS
+--------------------------------------------------------------------------------
+Diberikan Masalah Nilai Awal (IVP):
+    dy/dt = f(t, y),    y(t_0) = y_0
+
+3.1 Penurunan Bentuk Umum Runge-Kutta Orde 2 (RK2)
+    Bentuk umum 2-tahap:
+        y_{n+1} = y_n + (a_1 * k_1 + a_2 * k_2) * h
+        k_1 = f(t_n, y_n)
+        k_2 = f(t_n + p_1 * h, y_n + q_11 * k_1 * h)
+
+    Ekspansi deret Taylor orde 2 dari solusi sejati y(t_n + h):
+        y(t_n + h) = y_n + f(t_n, y_n)*h + (1/2) * (df/dt + (df/dy)*f) * h^2 + O(h^3)
+
+    Ekspansi Taylor orde 1 untuk k_2 di sekitar (t_n, y_n):
+        k_2 = f(t_n, y_n) + p_1*h*(df/dt) + q_11*h*k_1*(df/dy) + O(h^2)
+
+    Substitusi k_1 dan k_2 ke bentuk umum RK2 lalu samakan koefisien h dan h^2
+    dengan deret Taylor menghasilkan tiga syarat orde 2 untuk empat parameter:
+        a_1 + a_2 = 1
+        a_2 * p_1 = 1/2
+        a_2 * q_11 = 1/2
+
+    Karena ada 1 derajat kebebasan (memilih a_2), muncul keluarga RK2:
+    - a_2 = 1/2 -> a_1 = 1/2, p_1 = 1,   q_11 = 1   (Metode Heun)
+    - a_2 = 1   -> a_1 = 0,   p_1 = 1/2, q_11 = 1/2 (Metode Titik Tengah / Midpoint)
+    - a_2 = 2/3 -> a_1 = 1/3, p_1 = 3/4, q_11 = 3/4 (Metode Ralston)
+
+3.2 Rumus Eksplisit Metode Heun Standar & Iteratif
+    (a) Metode Heun Standar (1-Korektor):
+            k_1     = f(t_n, y_n)
+            y_pred  = y_n + h * k_1
+            k_2     = f(t_n + h, y_pred)
+            y_{n+1} = y_n + (h / 2) * (k_1 + k_2)
+        Galat pemotongan lokal: O(h^3), galat global: O(h^2).
+        Eksak hingga presisi mesin untuk solusi polinomial berderajat <= 2.
+
+    (b) Metode Heun Iteratif (Korektor Berulang):
+            y^{(0)}_{n+1}   = y_n + h * k_1
+            y^{(j+1)}_{n+1} = y_n + (h / 2) * [k_1 + f(t_n + h, y^{(j)}_{n+1})]
+        Diulang hingga |y^{(j+1)}_{n+1} - y^{(j)}_{n+1}| < epsilon. Saat konvergen,
+        solusi mendekati skema Trapesium Implisit yang bersifat A-stabil.
+
+3.3 Model Osilator Harmonik Teredam & Tiga Rezim Redaman
+    Persamaan gerak hukum Newton II pada pegas-massa teredam:
+        m * (d^2 x / dt^2) + b * (dx / dt) + k * x = 0
+
+    Reduksi ke sistem PDB orde 1 dengan vektor keadaan y = [x, v]^T (v = dx/dt):
+        dx/dt = v
+        dv/dt = -(b / m) * v - (k / m) * x
+
+    Persamaan karakteristik: m*r^2 + b*r + k = 0 dengan diskriminan
+    Delta = b^2 - 4*m*k dan laju peluruhan gamma = b / (2*m):
+    1. Underdamped (Delta < 0, berosilasi meluruh):
+           omega_d = sqrt(k/m - gamma^2)
+           x(t) = exp(-gamma*t) * (A*cos(omega_d*t) + B*sin(omega_d*t))
+           A = x_0,   B = (v_0 + gamma*x_0) / omega_d
+    2. Critically Damped (Delta = 0, kembali ke setimbang tercepat tanpa osilasi):
+           x(t) = (A + B*t) * exp(-gamma*t)
+           A = x_0,   B = v_0 + gamma*x_0
+    3. Overdamped (Delta > 0, meluruh lambat tanpa osilasi):
+           r_{1,2} = (-b +/- sqrt(Delta)) / (2*m)
+           x(t) = C_1*exp(r_1*t) + C_2*exp(r_2*t)
+           C_1 = (v_0 - r_2*x_0) / (r_1 - r_2),   C_2 = (r_1*x_0 - v_0) / (r_1 - r_2)
+
+    Energi mekanik total sistem (dengan suku non-linear Duffing beta*x^3):
+        E(t) = (1/2)*m*v^2 + (1/2)*k*x^2 + (1/4)*beta*x^4
+        dE/dt = -b * v^2 <= 0
+
+--------------------------------------------------------------------------------
+4. ALGORITMA & PSEUDOCODE
+--------------------------------------------------------------------------------
+ALGORITMA HEUN_SISTEM(f_sys, t_0, y_0, t_end, h):
+  1. Validasi h > 0 dan t_end > t_0
+  2. Hitung N = ceil((t_end - t_0) / h), inisialisasi t = t_0, y = y_0
+  3. Untuk n = 0 hingga N - 1:
+       a. h_curr = min(h, t_end - t)
+       b. k1 = f_sys(t, y)                              [kemiringan awal]
+       c. y_pred = y + h_curr * k1                      [prediktor Euler]
+       d. k2 = f_sys(t + h_curr, y_pred)                [kemiringan ujung]
+       e. y = y + (h_curr / 2) * (k1 + k2)              [korektor Heun]
+       f. t = t + h_curr
+       g. Simpan (t, y)
+  4. Kembalikan daftar (t, y)
+
+--------------------------------------------------------------------------------
+5. CONTOH PERHITUNGAN MANUAL (STEP-BY-STEP)
+--------------------------------------------------------------------------------
+Kasus 1 (Skalar): dy/dt = -1.5 * y, y(0) = 1.0, langkah h = 0.2.
+Solusi eksak pada t = 0.2: y_eksak(0.2) = exp(-0.3) = 0.74081822.
+  - k_1    = f(0.0, 1.0) = -1.5 * 1.0 = -1.500000
+  - y_pred = 1.0 + 0.2 * (-1.5)       =  0.700000   (hasil Euler, galat 4.08e-2)
+  - k_2    = f(0.2, 0.7) = -1.5 * 0.7 = -1.050000
+  - y_1    = 1.0 + 0.1 * (-1.5 - 1.05) = 0.745000   (hasil Heun, galat 4.18e-3)
+Terlihat satu tahap koreksi saja memangkas galat hampir 10 kali lipat.
+
+Kasus 2 (Osilator Teredam 1 Langkah Pertama):
+Parameter: m = 1.5 kg, k = 26.8 N/m, b = 0.9 Ns/m, x_0 = 0.56 m, v_0 = 10.0 m/s, h = 0.1 s.
+  b/m = 0.6,   k/m = 17.866667
+  - k_1 = [v_0, -(0.6)(10.0) - (17.866667)(0.56)] = [10.000000, -16.005333]
+  - Prediktor: x_pred = 0.56 + 0.1*(10.0) = 1.560000
+               v_pred = 10.0 + 0.1*(-16.005333) = 8.399467
+  - k_2 = [8.399467, -(0.6)(8.399467) - (17.866667)(1.56)] = [8.399467, -32.911680]
+  - Korektor:  x_1 = 0.56 + 0.05*(10.0 + 8.399467) = 1.479973 m
+               v_1 = 10.0 + 0.05*(-16.005333 - 32.911680) = 7.554149 m/s
+
+--------------------------------------------------------------------------------
+6. ANALISIS KOMPLEKSITAS, KONVERGENSI & STABILITAS NUMERIK
+--------------------------------------------------------------------------------
+6.1 Kompleksitas Komputasi
+    Untuk N = ceil((t_end - t_0)/h) langkah pada sistem berdimensi d:
+    - Evaluasi fungsi per langkah: 2 (Heun standar) atau 1 + J (Heun iteratif).
+    - Total evaluasi fungsi Heun standar: nfev = 2 * N -> Kompleksitas waktu O(d*N).
+
+6.2 Verifikasi Empiris Orde Konvergensi (y' = -1.5y, t in [0, 2])
+    h = 0.2000 : Galat Euler = 2.15e-2 | Galat Heun = 2.88e-3 (7.47x lebih teliti)
+    h = 0.1000 : Galat Euler = 1.10e-2 | Galat Heun = 6.31e-4 (17.48x lebih teliti)
+    h = 0.0500 : Galat Euler = 5.56e-3 | Galat Heun = 1.48e-4 (37.49x lebih teliti)
+    h = 0.0250 : Galat Euler = 2.79e-3 | Galat Heun = 3.60e-5 (77.49x lebih teliti)
+    h = 0.0125 : Galat Euler = 1.40e-3 | Galat Heun = 8.88e-6 (157.50x lebih teliti)
+    Slope regresi log-log: Euler p = 0.9873 (teori 1.00), Heun p = 2.0817 (teori 2.00).
+
+6.3 Daerah Stabilitas Absolut
+    Fungsi amplifikasi Metode Heun untuk y' = lambda*y (z = h*lambda):
+        R_Heun(z) = 1 + z + z^2 / 2
+    Pada sumbu real negatif, stabil untuk -2 <= h*lambda <= 0. Pada osilator
+    dengan akar kompleks lambda = -gamma +/- i*omega_d, galat fasa (phase lag)
+    terakumulasi proporsional terhadap (omega_d * h)^2 * t, sehingga untuk
+    integrasi jangka panjang dibutuhkan langkah h kecil atau orde lebih tinggi.
+
+--------------------------------------------------------------------------------
+7. STUDI KASUS & APLIKASI KOMPUTASI (OSILATOR HARMONIK TEREDAM & DUFFING)
+--------------------------------------------------------------------------------
+7.1 Simulasi Osilator Harmonik Teredam (m=1.5 kg, k=26.8 N/m, b=0.9 Ns/m)
+    Diskriminan Delta = -159.9900 < 0 (underdamped), gamma = 0.3000 1/s,
+    omega_d = 4.2162 rad/s, kondisi awal x_0 = 0.56 m, v_0 = 10.0 m/s, t in [0, 20] s:
+    - Dengan h = 0.10 s : MAE = 0.110412 m | RMSE = 0.154287 m | MaxAbsErr = 0.391184 m
+    - Dengan h = 0.01 s : MAE = 0.001083 m | RMSE = 0.001501 m | MaxAbsErr = 0.003814 m
+    Penurunan langkah 10x menurunkan RMSE sebesar ~103x, konsisten dengan O(h^2).
+    Diagram fasa (x vs v) membentuk spiral yang meluruh menuju titik setimbang (0, 0).
+
+7.2 Verifikasi Tiga Rezim Redaman (m=1.5, k=26.8, x_0=1.0, v_0=0.0, h=0.02 s)
+    - Underdamped (b = 0.90 Ns/m, Delta = -159.99)     : RMSE = 3.75e-3 m
+    - Critically Damped (b = 12.68 Ns/m, Delta = 0.00) : RMSE = 1.42e-4 m
+    - Overdamped (b = 24.00 Ns/m, Delta = +415.20)     : RMSE = 9.44e-5 m
+
+7.3 Pengaruh Iterasi Korektor & Osilator Non-Linear Duffing
+    - Osilator linear (h = 0.07 s, t in [0, 6] s):
+        Euler RMSE = 5.349 m (tumbuh tak stabil)
+        Heun 1-Korektor RMSE = 0.114 m
+        Heun Iteratif RMSE   = 0.056 m (galat terpangkas separuhnya)
+    - Osilator Duffing non-linear (m*x'' + b*x' + k*x + 12*x^3 = 0, b=0.6, h=0.01 s):
+        Energi awal E(0) = 37.7888 J; Energi akhir referensi = 0.5945 J.
+        Euler menghasilkan 7.3514 J (galat 6.76 J akibat drift energi numerik),
+        Heun 1-Korektor 0.5919 J (galat 2.64e-3 J), Heun Iteratif 0.5964 J (galat 1.86e-3 J).
+
+7.4 Perbandingan Heun Mandiri vs SciPy solve_ivp (t in [0, 20] s)
+    - Heun Mandiri (h=0.10 s) : RMSE = 1.54e-1 m | nfev =   400 | waktu =   0.50 ms
+    - Heun Mandiri (h=0.01 s) : RMSE = 1.50e-3 m | nfev =  4000 | waktu =   5.86 ms
+    - SciPy RK23 (adaptif)    : RMSE = 4.35e-6 m | nfev = 10805 | waktu = 222.42 ms
+    - SciPy RK45 (adaptif)    : RMSE = 6.89e-7 m | nfev =  2780 | waktu =  63.24 ms
+
+--------------------------------------------------------------------------------
+8. KELEBIHAN, KETERBATASAN & KESALAHAN UMUM (PITFALLS)
+--------------------------------------------------------------------------------
+Kelebihan:
+- Jauh lebih akurat dan stabil dibanding Metode Euler dengan hanya menambah 1
+  evaluasi fungsi per langkah.
+- Sederhana, mudah diimplementasikan lintas bahasa, dan bersifat self-starting.
+- Versi iteratif menghampiri metode trapesium implisit dengan sifat disipasi
+  energi yang jauh lebih terkendali.
+
+Keterbatasan:
+- Pada sistem berosilasi dengan waktu simulasi panjang dan langkah h besar (misal
+  h = 0.1 s saat omega_d = 4.22 rad/s), galat fasa terakumulasi nyata sehingga
+  perlu memperkecil h atau beralih ke metode orde lebih tinggi (seperti RK4).
+- Bukan integrator simplektik murni; untuk simulasi astronomi jutaan siklus tanpa
+  redaman, metode Verlet / simplektik lebih disarankan.
+
+Kesalahan Umum (Pitfalls):
+1. Menilai akurasi osilator hanya memakai galat relatif persen ((x_ex - x_num)/x_ex):
+   ketika x_eksak melintasi nol (zero-crossing), galat relatif meledak hingga ratusan
+   persen walau galat absolutnya kecil. Gunakan MAE, RMSE, dan Max Absolute Error.
+2. Pada sistem vektor [x, v], memperbarui x terlebih dahulu lalu memakai x baru untuk
+   menghitung k1_v (seharusnya k1 dihitung serentak dari keadaan [x_n, v_n] yang sama).
+3. Memakai h melampaui batas kestabilan pada sistem non-linear kaku sehingga solusi
+   mengalami divergensi/overflow.
+
+--------------------------------------------------------------------------------
+9. RINGKASAN EKSEKUTIF & DAFTAR REFERENSI
+--------------------------------------------------------------------------------
+Ringkasan Eksekutif:
+Metode Heun adalah jembatan fundamental antara Metode Euler (orde 1) dan Metode
+Runge-Kutta orde tinggi. Melalui skema prediktor-korektor berorde global O(h^2),
+Metode Heun mampu menyelesaikan sistem osilator harmonik teredam di ketiga rezim
+redaman maupun sistem non-linear Duffing dengan galat jauh lebih kecil dibanding
+Euler, dan tetap sangat cepat pada rentang waktu moderat maupun langkah h halus.
+
+Daftar Referensi:
+1. Chapra, S. C., & Canale, R. P. (2015). Numerical Methods for Engineers (7th ed.).
+   McGraw-Hill Education.
+2. Burden, R. L., Faires, J. D., & Burden, A. M. (2016). Numerical Analysis (10th ed.).
+   Cengage Learning.
+3. Sauer, T. (2018). Numerical Analysis (3rd ed.). Pearson Education.
+4. Dokumen referensi lokal pada folder `dokumen/`:
+   `JURNAL - (Heun Method) Implementasi Runge-Kutta Orde 2 dengan Metode Heun untuk Analisis Osilator Harmonik Teredam.pdf`.
+================================================================================
