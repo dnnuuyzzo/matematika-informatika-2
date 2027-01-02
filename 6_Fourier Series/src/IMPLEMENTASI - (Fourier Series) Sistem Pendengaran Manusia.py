@@ -266,15 +266,13 @@ def run_implementation() -> None:
     exact_coeffs = fs_lib.sawtooth_exact_coefficients(n_max, amplitude=cfg.amplitude, offset=cfg.offset_a0)
     amplitudes, phases = fs_lib.compute_amplitude_phase(num_coeffs["ak"], num_coeffs["bk"])
 
-    print("=" * 78)
-    print("IMPLEMENTASI DERET FOURIER: MODEL SISTEM PENDENGARAN MANUSIA")
-    print("=" * 78)
-    print(f"Frekuensi dasar f_0          : {cfg.f0_hz:.1f} Hz (T = {T:.6f} s)")
+    print("[IMPLEMENTASI DERET FOURIER: MODEL SISTEM PENDENGARAN MANUSIA]")
+    print(f"Frekuensi dasar f_0          : {cfg.f0_hz:.1f} Hz | T = {T:.6f} s")
     print(f"Rentang pendengaran manusia  : {cfg.f_min_audible_hz:.0f} - {cfg.f_max_audible_hz:.0f} Hz")
-    print(f"Orde harmonik terdengar n_max: {n_aud} (5, 10, 15, 20 kHz)")
-    print(f"Koefisien DC a_0 (numerik)   : {num_coeffs['a0']:.3e}")
+    print(f"Orde harmonik terdengar n_max: {n_aud} | 5, 10, 15, 20 kHz")
+    print(f"Koefisien DC a_0 numerik     : {num_coeffs['a0']:.3e}")
     print("-" * 78)
-    print(f"{'k':>3} | {'f_k (Hz)':>9} | {'b_k Numerik':>13} | {'b_k Eksak':>13} | {'|Selisih|':>11} | {'Status':>12}")
+    print(f"{'k':>3} | {'f_k [Hz]':>9} | {'b_k Numerik':>13} | {'b_k Eksak':>13} | {'|Selisih|':>11} | {'Status':>12}")
     print("-" * 78)
 
     coeff_rows: List[Dict[str, object]] = []
@@ -302,7 +300,7 @@ def run_implementation() -> None:
 
     # 2. Evaluasi ISE, MSE, RMSE, SNR, dan rasio energi Parseval untuk n = 1..10
     print("-" * 78)
-    print(f"{'n':>3} | {'ISE':>12} | {'MSE':>11} | {'RMSE':>10} | {'SNR (dB)':>9} | {'Energi (%)':>10}")
+    print(f"{'n':>3} | {'ISE':>12} | {'MSE':>11} | {'RMSE':>10} | {'SNR [dB]':>9} | {'Energi [%]':>10}")
     print("-" * 78)
 
     orders = list(range(1, n_max + 1))
@@ -381,7 +379,6 @@ def run_implementation() -> None:
     print(f"                           {p2.name}")
     print(f"                           {p3.name}")
     print(f"                           {p4.name}")
-    print("=" * 78)
 
 
 if __name__ == "__main__":

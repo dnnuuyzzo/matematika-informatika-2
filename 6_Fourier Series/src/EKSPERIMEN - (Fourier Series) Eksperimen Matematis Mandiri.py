@@ -318,9 +318,7 @@ def run_scenario_3_parseval_and_orthogonality() -> None:
 def main() -> None:
     """Menjalankan seluruh skenario eksperimen matematis Deret Fourier."""
     configure_plot_style()
-    print("=" * 78)
-    print("EKSPERIMEN MATEMATIS MANDIRI: DERET FOURIER")
-    print("=" * 78)
+    print("[EKSPERIMEN MATEMATIS MANDIRI: DERET FOURIER]")
 
     rows_1 = run_scenario_1_convergence()
     rows_2 = run_scenario_2_gibbs_and_lanczos()
@@ -334,7 +332,6 @@ def main() -> None:
         writer.writerows(all_rows)
 
     print(f"Ringkasan eksperimen disimpan ke: {out_csv.name}")
-    print("=" * 78)
 
 
 if __name__ == "__main__":

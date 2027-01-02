@@ -7,7 +7,7 @@ Mata Kuliah : Matematika Informatika 2
 1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
 --------------------------------------------------------------------------------
 Topik        : Deret Fourier (Fourier Series)
-Tag Folder   : 5_Fourier Series
+Tag Folder   : 6_Fourier Series
 Prasyarat    : Kalkulus Integral, Fungsi Periodik & Trigonometri, Ruang Vektor
                dan Hasil Kali Dalam (Inner Product Space).
 
@@ -79,6 +79,7 @@ E. Koefisien Analitis Tiga Gelombang Periodik Kanonik (offset A_0 = 0):
       -> a_0 = 0,  a_k = 0,  b_k = 4*A / (k * pi) untuk k ganjil (0 jika k genap)
    3. Gelombang Segitiga Genap Kontinu: A * (4*|((t mod T)/T) - 0.5| - 1)
       -> a_0 = 0,  b_k = 0,  a_k = 8*A / (pi^2 * k^2) untuk k ganjil (0 jika k genap)
+      (Bentuk segitiga ganjil sefase sinus: b_{2m+1} = 8*A*(-1)^m / (pi^2*(2m+1)^2))
 
 --------------------------------------------------------------------------------
 4. SIFAT-SIFAT FUNDAMENTAL & TEOREMA KUNCI
@@ -188,7 +189,7 @@ Seluruh unit test (Python unittest, Node.js assert, Java main) lulus 100%:
 - Python (`TEST`): 8/8 pengujian OK (ortogonalitas, sawtooth/square/triangle,
   Parseval, kesetaraan trigonometri-amplitudo-kompleks, Lanczos, validasi input).
 - JavaScript (`TEST`): PASS | PeakGibbs(N=51) = 1.1790, PeakLanczos = 1.0236.
-- Java (`LIBRARY`): PASS | MaxSawErr = 7.44e-11, ParsevalDiff = 0.00e+00,
+- Java (`FourierSeriesMathLibrary.java`): PASS | MaxSawErr = 7.44e-11, ParsevalDiff = 0.00e+00,
   HearRMSE(n=4) = 0.211777, SNR = 8.71 dB.
 
 Ringkasan Hasil Eksperimen (`src/`):

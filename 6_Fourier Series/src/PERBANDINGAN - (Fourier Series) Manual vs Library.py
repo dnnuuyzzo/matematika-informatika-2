@@ -160,10 +160,8 @@ def main() -> None:
     ]
 
     rows: List[Dict[str, object]] = []
-    print("=" * 84)
-    print(f"PERBANDINGAN KOEFISIEN DERET FOURIER (N = {N}, M = {M_sub}): MANUAL VS LIBRARY")
-    print("=" * 84)
-    print(f"{'Sinyal':<14} | {'Metode':<20} | {'Max Error':>12} | {'RMSE Koef':>12} | {'Waktu (ms)':>11}")
+    print(f"[PERBANDINGAN KOEFISIEN DERET FOURIER N = {N}, M = {M_sub}: MANUAL VS LIBRARY]")
+    print(f"{'Sinyal':<14} | {'Metode':<20} | {'Max Error':>12} | {'RMSE Koef':>12} | {'Waktu [ms]':>11}")
     print("-" * 84)
 
     for sig_name, sig_fn, exact in signals:
@@ -268,7 +266,6 @@ def main() -> None:
 
     print("-" * 84)
     print(f"Laporan CSV tersimpan: {csv_path.name}")
-    print("=" * 84)
 
 
 if __name__ == "__main__":
