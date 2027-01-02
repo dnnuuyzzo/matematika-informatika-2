@@ -1,5 +1,5 @@
 /**
- * LIBRARY - (Runge-Kutta Method) Math Library.java
+ * RungeKuttaMathLibrary.java
  * Pustaka matematis mandiri Metode Runge-Kutta Orde 4 (RK4) dan simulasi proyektil 2D beserta pengujian otomatis.
  */
 
@@ -209,6 +209,16 @@ class RungeKuttaMathLibrary {
         double meanOrder = orderSum / (hs.length - 1);
         if (meanOrder < 3.85 || meanOrder > 4.15) {
             throw new AssertionError("Orde konvergensi RK4 meleset: " + meanOrder);
+        }
+
+        // 2b. Uji satu langkah RK4 proyektil v0=20 m/s, sudut 45 deg, dt=0.01 s
+        double rad45 = Math.toRadians(45.0);
+        double[] s0 = new double[] { 0.0, 0.0, 20.0 * Math.cos(rad45), 20.0 * Math.sin(rad45) };
+        double[] s1 = rk4SystemStep((t, s) -> projectileOde(t, s, 9.8, 0.0), 0.0, s0, 0.01);
+        double exX1 = s0[2] * 0.01;
+        double exY1 = s0[3] * 0.01 - 0.5 * 9.8 * 0.0001;
+        if (Math.abs(s1[0] - exX1) > 1e-12 || Math.abs(s1[1] - exY1) > 1e-12) {
+            throw new AssertionError("Verifikasi satu langkah RK4 proyektil gagal.");
         }
 
         // 3. Uji proyektil ideal vs rumus analitik eksak

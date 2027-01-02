@@ -370,12 +370,12 @@ def main() -> None:
     ideal_rows = run_ideal_matrix(velocities, angles, g=g, h=h)
     drag_rows = run_drag_cases(40.0, 45.0, drag_values, g=g, h=h)
 
-    print("=" * 102)
-    print("SIMULASI LINTASAN PELURU 2D DENGAN METODE RUNGE-KUTTA ORDE 4 (g = 9.8 m/s^2, h = 0.01 s)")
-    print("=" * 102)
+    print("[SIMULASI LINTASAN PELURU 2D METODE RUNGE-KUTTA ORDE 4]")
+    print(f"Parameter : g = {g} m/s^2 | dt = {h} s")
+    print("-" * 102)
     print(
-        f"{'v0 (m/s)':>8} | {'Sudut':>6} | {'R_RK4 (m)':>10} | {'R_Eksak (m)':>11} | "
-        f"{'H_RK4 (m)':>10} | {'H_Eksak (m)':>11} | {'T_RK4 (s)':>10} | {'MaxGalat':>10}"
+        f"{'v0 [m/s]':>8} | {'Sudut':>6} | {'R_RK4 [m]':>10} | {'R_Eksak [m]':>11} | "
+        f"{'H_RK4 [m]':>10} | {'H_Eksak [m]':>11} | {'T_RK4 [s]':>10} | {'MaxGalat':>10}"
     )
     print("-" * 102)
     for r in ideal_rows:
@@ -386,12 +386,12 @@ def main() -> None:
             f"{r['tinggi_eksak_m']:11.4f} | {r['waktu_rk4_s']:10.4f} | {max_g:10.2e}"
         )
 
-    print("\n" + "-" * 102)
-    print("SIMULASI HAMBATAN UDARA KUADRATIK NON-LINEAR (v0 = 40 m/s, sudut = 45 deg)")
+    print()
+    print("[SIMULASI HAMBATAN UDARA KUADRATIK NON-LINEAR v0 = 40 m/s, SUDUT 45 DERAJAT]")
     print("-" * 102)
     print(
-        f"{'c_d/m (1/m)':>12} | {'Jarak R (m)':>12} | {'Tinggi H_max (m)':>17} | "
-        f"{'Waktu T (s)':>12} | {'Reduksi R (%)':>14}"
+        f"{'c_d/m [1/m]':>12} | {'Jarak R [m]':>12} | {'Tinggi H_max [m]':>17} | "
+        f"{'Waktu T [s]':>12} | {'Reduksi R [%]':>14}"
     )
     print("-" * 102)
     r_vac = drag_rows[0]["jarak_rk4_m"]
@@ -406,9 +406,9 @@ def main() -> None:
     save_csv_report(ideal_rows, drag_rows, csv_path)
     plots = generate_plots(ideal_rows, drag_rows, velocities, angles)
 
-    print(f"\nLaporan CSV tersimpan di: {csv_path}")
+    print(f"\nLaporan CSV tersimpan di : {csv_path}")
     for p in plots:
-        print(f"Visualisasi tersimpan di: {p}")
+        print(f"Visualisasi tersimpan di : {p}")
 
 
 if __name__ == "__main__":

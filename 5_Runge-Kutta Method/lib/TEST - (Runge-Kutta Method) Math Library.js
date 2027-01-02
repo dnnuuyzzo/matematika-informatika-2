@@ -32,6 +32,13 @@ function runTests() {
   const ord = rk.estimateConvergenceOrder(hs, errs);
   assert.ok(ord.meanOrder > 3.85 && ord.meanOrder < 4.15, `Orde RK4 meleset: ${ord.meanOrder}`);
 
+  // 2b. Uji satu langkah RK4 proyektil v0=20 m/s, sudut 45 deg, dt=0.01 s
+  const rad45 = (45.0 * Math.PI) / 180.0;
+  const s0 = [0.0, 0.0, 20.0 * Math.cos(rad45), 20.0 * Math.sin(rad45)];
+  const s1 = rk.rk4SystemStep((t, s) => rk.projectileOde(t, s, 9.8, 0.0), 0.0, s0, 0.01);
+  assert.ok(Math.abs(s1[0] - s0[2] * 0.01) < 1e-12, `x1 meleset: ${s1[0]}`);
+  assert.ok(Math.abs(s1[1] - (s0[3] * 0.01 - 0.5 * 9.8 * 0.0001)) < 1e-12, `y1 meleset: ${s1[1]}`);
+
   // 3. Uji proyektil ideal RK4 vs rumus analitik eksak (< 1e-6)
   let maxProjErr = 0.0;
   for (const v0 of [20, 30, 40]) {

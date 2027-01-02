@@ -105,9 +105,7 @@ def _plot_convergence_study(
 
 def skenario_1_orde_konvergensi() -> tuple[Path, Path]:
     """Membuktikan orde konvergensi p ~= 1, 2, 3, 4 pada dua PDB uji berbeda."""
-    print("=" * 78)
-    print("SKENARIO 1: PEMBUKTIAN ORDE KONVERGENSI EULER, RK2, RK3, DAN RK4")
-    print("=" * 78)
+    print("[SKENARIO 1: PEMBUKTIAN ORDE KONVERGENSI EULER, RK2, RK3, DAN RK4]")
 
     # PDB A: y' = -1.5y, y(0) = 1, x in [0, 2]
     hs_a = [0.2, 0.1, 0.05, 0.025, 0.0125]
@@ -145,9 +143,7 @@ def skenario_1_orde_konvergensi() -> tuple[Path, Path]:
 
 def skenario_2_sudut_optimal_balistik() -> Path:
     """Membuktikan pergeseran sudut peluncuran optimal dari 45 deg ke < 45 deg akibat drag."""
-    print("\n" + "=" * 78)
-    print("SKENARIO 2: ANALISIS PERGESERAN SUDUT PELUNCURAN OPTIMAL AKIBAT HAMBATAN UDARA")
-    print("=" * 78)
+    print("\n[SKENARIO 2: ANALISIS PERGESERAN SUDUT PELUNCURAN OPTIMAL AKIBAT HAMBATAN UDARA]")
 
     v0 = 40.0
     g = 9.8
@@ -209,9 +205,7 @@ def skenario_2_sudut_optimal_balistik() -> Path:
 
 def skenario_3_efisiensi_komputasi() -> Path:
     """Membandingkan efisiensi komputasi (galat vs nfev) Euler, RK2, RK3, RK4 pada balistik drag."""
-    print("\n" + "=" * 78)
-    print("SKENARIO 3: EFISIENSI KOMPUTASI (AKURASI vs nfev) PADA LINTASAN BERHAMBATAN UDARA")
-    print("=" * 78)
+    print("\n[SKENARIO 3: EFISIENSI KOMPUTASI AKURASI vs nfev PADA LINTASAN BERHAMBATAN UDARA]")
 
     v0, angle, g, drag = 40.0, 45.0, 9.8, 0.015
     # Solusi referensi ultra-presisi dengan RK4 langkah h = 0.0002 s

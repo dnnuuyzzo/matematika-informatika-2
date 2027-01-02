@@ -9,7 +9,7 @@ Topik       : Penyelesaian Numerik Persamaan Diferensial Biasa (PDB) Orde Tinggi
 1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
 --------------------------------------------------------------------------------
 Materi       : Metode Runge-Kutta Orde 4 (RK4 Klasik)
-Kode Folder  : 4_Runge-Kutta Method
+Kode Folder  : 5_Runge-Kutta Method
 Prasyarat    : Kalkulus diferensial, deret Taylor, Metode Euler, Metode Heun (RK2),
                serta reduksi PDB orde tinggi menjadi sistem PDB orde 1.
 
@@ -156,6 +156,15 @@ Perbandingan galat pada satu langkah h = 0.2:
   - Euler Eksplisit : y_1 = 0.7000000000 -> galat = 4.08e-2
   - Heun (RK2)      : y_1 = 0.7450000000 -> galat = 4.18e-3
   - RK4 Klasik      : y_1 = 0.7408375000 -> galat = 1.93e-5 (lebih dari 2000x lebih teliti!)
+
+Contoh 2 (Satu Langkah RK4 Proyektil Ideal):
+Parameter: v_0 = 20 m/s, sudut theta = 45 derajat, g = 9.8 m/s^2, h = 0.01 s.
+Keadaan awal: Y_0 = [0, 0, 14.14214, 14.14214].
+  - k_1 = [14.14214, 14.14214, 0, -9.8]
+  - k_2 = [14.14214, 14.09314, 0, -9.8]
+  - k_3 = [14.14214, 14.09314, 0, -9.8]
+  - k_4 = [14.14214, 14.04414, 0, -9.8]
+  - Y_1 = [0.14142 m, 0.14093 m, 14.14214 m/s, 14.04414 m/s] (eksak terhadap analitik!)
 
 --------------------------------------------------------------------------------
 6. ANALISIS KOMPLEKSITAS, KONVERGENSI & STABILITAS NUMERIK

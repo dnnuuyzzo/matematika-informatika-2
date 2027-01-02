@@ -291,12 +291,10 @@ def main() -> None:
     drag_rows = run_benchmark_case("Proyektil Hambatan (c_d/m = 0.015)", 40.0, 45.0, 0.015)
 
     for label, rows in [("KASUS 1: MEDAN GRAVITASI IDEAL", ideal_rows), ("KASUS 2: HAMBATAN UDARA NON-LINEAR", drag_rows)]:
-        print("\n" + "=" * 96)
-        print(f"{label} (v0 = 40 m/s, sudut = 45 deg, g = 9.8 m/s^2)")
-        print("=" * 96)
+        print(f"\n[{label} | v0 = 40 m/s, SUDUT 45 DERAJAT, g = 9.8 m/s^2]")
         print(
-            f"{'Solver':<24} | {'R (m)':>10} | {'|dR| (m)':>10} | "
-            f"{'|dH| (m)':>10} | {'|dT| (s)':>10} | {'nfev':>6} | {'Waktu (ms)':>10}"
+            f"{'Solver':<24} | {'R [m]':>10} | {'|dR| [m]':>10} | "
+            f"{'|dH| [m]':>10} | {'|dT| [s]':>10} | {'nfev':>6} | {'Waktu [ms]':>10}"
         )
         print("-" * 96)
         for r in rows:

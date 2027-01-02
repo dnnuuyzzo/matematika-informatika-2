@@ -60,6 +60,16 @@ class TestRungeKuttaMathLibrary(unittest.TestCase):
                 msg=f"Orde {method} meleset: {est['loglog_slope']}",
             )
 
+    def test_single_step_projectile_example(self) -> None:
+        """Verifikasi satu langkah RK4 proyektil v0=20 m/s, sudut 45 deg, dt=0.01 s."""
+        rad = math.radians(45.0)
+        y0 = [0.0, 0.0, 20.0 * math.cos(rad), 20.0 * math.sin(rad)]
+        f_sys = lambda t, s: rk.projectile_ode(t, s, g=9.8, drag_over_m=0.0)
+        s1 = rk.rk4_system_step(f_sys, 0.0, y0, 0.01)
+        exact1 = rk.exact_projectile_state(0.01, 20.0, 45.0, g=9.8)
+        for num_v, ex_v in zip(s1, exact1):
+            self.assertAlmostEqual(num_v, ex_v, places=12)
+
     def test_ideal_projectile_matches_analytical_solution(self) -> None:
         """Simulasi proyektil ideal RK4 harus cocok dengan rumus eksak hingga < 1e-6."""
         for v0 in [20.0, 30.0, 40.0]:
