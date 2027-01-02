@@ -152,8 +152,10 @@ B. Turunan CFT Modulasi Amplitudo (AM):
 8. RINGKASAN HASIL EKSPERIMEN & VERIFIKASI KOMPUTASI AKTUAL
 --------------------------------------------------------------------------------
 Seluruh pengujian library (Python, JavaScript, Java) lulus 100%:
-- Python (`TEST`): 8/8 pengujian OK (4 pasangan eksak, linearitas, pergeseran
-  waktu, penskalaan waktu, rekonstruksi ICFT, konvolusi, Plancherel, validasi).
+- Python (`TEST`): 8/8 pengujian CFT utama OK + 6/6 pengujian library terpisah
+  (`DFT`, `FFT`, `STFT`, `FrFT`, `NUFT`, `SFT`) pada `TEST - (Continuous Fourier Transform) Varian Libraries.py` OK.
+  File audio uji `AUDIO - (Continuous Fourier Transform) Sinyal Uji Analisis Fourier.wav` (8.192 Hz, 1 s)
+  disimpan pada `outputs/` dan digunakan untuk seluruh analisis domain waktu & frekuensi di notebook.
 - JavaScript (`TEST`): PASS | GaussErr = 2.71e-14, ICFT_RMSE = 9.72e-16,
   PlancherelRelErr = 2.76e-15.
 - Java (`ContinuousFourierTransformMathLibrary.java`): PASS | GaussErr = 2.71e-14, RectErr = 3.60e-08,
