@@ -1,11 +1,11 @@
 """
 Perbandingan Implementasi Mandiri Metode Heun vs SciPy (solve_ivp RK23 dan RK45).
 
-Skrip ini membandingkan kinerja implementasi Metode Heun mandiri (ukuran langkah
-tetap h = 0.1 s dan h = 0.01 s) terhadap solver adaptif pustaka standar
-scipy.integrate.solve_ivp (metode RK23 dan RK45) pada sistem osilator harmonik
-teredam (m = 1.5 kg, k = 26.8 N/m, b = 0.9 Ns/m, x0 = 0.56 m, v0 = 10.0 m/s,
-t in [0, 20] s).
+Skrip ini membandingkan kinerja implementasi Metode Heun mandiri dengan ukuran langkah
+tetap h = 0.1 s dan h = 0.01 s terhadap solver adaptif pustaka standar
+scipy.integrate.solve_ivp metode RK23 dan RK45 pada sistem osilator harmonik
+teredam m = 5.0 kg, k = 26.8 N/m, b = 0.9 Ns/m, x0 = 0.56 m, v0 = 10.0 m/s,
+t in [0, 20] s.
 
 Aspek yang dibandingkan:
 1. Akurasi numerik terhadap solusi analitik eksak (RMSE dan Max Absolute Error).
@@ -49,7 +49,7 @@ heun = importlib.import_module("LIBRARY - (Heun Method) Math Library")
 
 def benchmark_solvers() -> List[Dict[str, object]]:
     """Menjalankan tolok ukur Heun mandiri vs SciPy RK23 dan RK45 pada grid evaluasi bersama."""
-    m, k, b = 1.5, 26.8, 0.9
+    m, k, b = 5.0, 26.8, 0.9
     x0, v0 = 0.56, 10.0
     t0, t_end = 0.0, 20.0
     t_eval = np.linspace(t0, t_end, 201)  # Grid evaluasi setiap 0.1 s
@@ -185,7 +185,9 @@ def plot_comparisons(results: List[Dict[str, object]]) -> tuple[Path, Path]:
         )
     ax2.set_xscale("log")
     ax2.set_yscale("log")
-    ax2.set_xlim(260, 18000)
+    nfev_min = min(int(item["nfev"]) for item in results)
+    nfev_max = max(int(item["nfev"]) for item in results)
+    ax2.set_xlim(nfev_min * 0.6, nfev_max * 2.2)
     ax2.set_title(
         "Efisiensi Komputasi: Jumlah Evaluasi Fungsi (nfev) vs RMSE Osilator Teredam",
         fontsize=11.5,
@@ -210,20 +212,18 @@ def plot_comparisons(results: List[Dict[str, object]]) -> tuple[Path, Path]:
 def main() -> None:
     """Menjalankan perbandingan dan menampilkan ringkasan hasil tolok ukur."""
     results = benchmark_solvers()
-    print("=" * 84)
-    print("PERBANDINGAN METODE HEUN MANDIRI vs SCIPY (solve_ivp RK23 & RK45)")
-    print("=" * 84)
+    print("[PERBANDINGAN METODE HEUN MANDIRI vs SCIPY RK23 DAN RK45]")
     print(
-        f"{'Solver':<26} | {'RMSE (m)':>12} | {'MaxAbsErr (m)':>14} | "
-        f"{'nfev':>7} | {'Waktu (ms)':>10}"
+        f"{'Solver':<26} | {'RMSE [m]':>12} | {'MaxAbsErr [m]':>14} | "
+        f"{'nfev':>7} | {'Waktu [ms]':>10}"
     )
-    print("-" * 84)
+    print("-" * 82)
     for item in results:
         print(
             f"{item['name']:<26} | {item['rmse']:12.4e} | "
             f"{item['max_abs_err']:14.4e} | {item['nfev']:7d} | {item['time_ms']:10.3f}"
         )
-    print("-" * 84)
+    print("-" * 82)
 
     p1, p2 = plot_comparisons(results)
     print(f"Visualisasi tersimpan:\n  - {p1}\n  - {p2}")

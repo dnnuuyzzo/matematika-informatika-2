@@ -59,14 +59,14 @@ heun = importlib.import_module("LIBRARY - (Heun Method) Math Library")
 class OscillatorConfig:
     """Konfigurasi parameter fisis dan integrasi sistem pegas-massa teredam."""
 
-    m: float = 1.5     # Massa beban (kg)
-    k: float = 26.8    # Konstanta kekakuan pegas (N/m)
-    b: float = 0.9     # Koefisien redaman viskos (Ns/m)
-    x0: float = 0.56   # Simpangan awal (m)
-    v0: float = 10.0   # Kecepatan awal (m/s)
-    t0: float = 0.0    # Waktu awal (s)
-    t_end: float = 20.0  # Waktu akhir simulasi (s)
-    h: float = 0.1     # Ukuran langkah integrasi utama (s)
+    m: float = 5.0     # Massa beban dalam kg
+    k: float = 26.8    # Konstanta kekakuan pegas dalam N/m
+    b: float = 0.9     # Koefisien redaman viskos dalam Ns/m
+    x0: float = 0.56   # Simpangan awal dalam m
+    v0: float = 10.0   # Kecepatan awal dalam m/s
+    t0: float = 0.0    # Waktu awal dalam s
+    t_end: float = 20.0  # Waktu akhir simulasi dalam s
+    h: float = 0.1     # Ukuran langkah integrasi utama dalam s
 
 
 def run_simulation(cfg: OscillatorConfig) -> dict:
@@ -268,21 +268,23 @@ def main() -> None:
     cfg = OscillatorConfig()
     data = run_simulation(cfg)
 
-    print("=" * 78)
-    print("SIMULASI OSILATOR HARMONIK TEREDAM DENGAN METODE HEUN (RK2)")
-    print("=" * 78)
+    print("[SIMULASI OSILATOR HARMONIK TEREDAM METODE HEUN]")
     print(
-        f"Parameter: m={cfg.m} kg | k={cfg.k} N/m | b={cfg.b} Ns/m | "
+        f"Parameter : m={cfg.m} kg | k={cfg.k} N/m | b={cfg.b} Ns/m | "
         f"x0={cfg.x0} m | v0={cfg.v0} m/s"
     )
     print(
-        f"Rezim: {data['regime']} | Delta = {data['discriminant']:.4f} | "
-        f"gamma = {data['gamma']:.4f} 1/s | omega_d = {data['omega_d']:.4f} rad/s"
+        f"Karakter  : rezim={data['regime']} | Delta={data['discriminant']:.2f} | "
+        f"alpha={data['gamma']:.4f} 1/s | omega_d={data['omega_d']:.6f} rad/s"
+    )
+    print(
+        f"Langkah 1 : t=0.1 s | x1={data['x_heun'][1]:.6f} m | "
+        f"v1={data['v_heun'][1]:.8f} m/s"
     )
     print("-" * 78)
     print(
-        f"{'t (s)':>6} | {'x_Heun (m)':>12} | {'x_Eksak (m)':>12} | "
-        f"{'|e_x| (m)':>11} | {'E_Heun (J)':>11} | {'E_Eksak (J)':>11}"
+        f"{'t [s]':>6} | {'x_Heun [m]':>12} | {'x_Eksak [m]':>12} | "
+        f"{'|e_x| [m]':>11} | {'E_Heun [J]':>11} | {'E_Eksak [J]':>11}"
     )
     print("-" * 78)
     for i, t in enumerate(data["ts"]):
@@ -296,12 +298,13 @@ def main() -> None:
 
     mc = data["metrics_coarse"]
     mf = data["metrics_fine"]
+    print("[RINGKASAN METRIK GALAT]")
     print(
-        f"Metrik h=0.10 s : MAE={mc['mae']:.6f} m | RMSE={mc['rmse']:.6f} m | "
+        f"Langkah h=0.10 s : MAE={mc['mae']:.6f} m | RMSE={mc['rmse']:.6f} m | "
         f"MaxAbsErr={mc['max_abs_error']:.6f} m"
     )
     print(
-        f"Metrik h=0.01 s : MAE={mf['mae']:.6f} m | RMSE={mf['rmse']:.6f} m | "
+        f"Langkah h=0.01 s : MAE={mf['mae']:.6f} m | RMSE={mf['rmse']:.6f} m | "
         f"MaxAbsErr={mf['max_abs_error']:.6f} m"
     )
 
@@ -309,9 +312,9 @@ def main() -> None:
     save_csv_report(data, csv_path)
     plots = generate_plots(cfg, data)
 
-    print(f"\nLaporan CSV tersimpan di: {csv_path}")
+    print(f"\nLaporan CSV tersimpan di : {csv_path}")
     for p in plots:
-        print(f"Visualisasi tersimpan di: {p}")
+        print(f"Visualisasi tersimpan di : {p}")
 
 
 if __name__ == "__main__":

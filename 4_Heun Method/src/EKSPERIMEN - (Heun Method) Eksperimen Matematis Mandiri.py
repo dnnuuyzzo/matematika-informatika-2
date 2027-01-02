@@ -48,9 +48,7 @@ heun = importlib.import_module("LIBRARY - (Heun Method) Math Library")
 
 def skenario_1_orde_konvergensi() -> Path:
     """Membuktikan secara empiris orde konvergensi O(h^2) Heun vs O(h) Euler."""
-    print("\n" + "=" * 78)
-    print("SKENARIO 1: PEMBUKTIAN ORDE KONVERGENSI GLOBAL HEUN O(h^2) vs EULER O(h)")
-    print("=" * 78)
+    print("\n[SKENARIO 1: PEMBUKTIAN ORDE KONVERGENSI GLOBAL HEUN vs EULER]")
 
     # Uji pada PDB skalar y' = -1.5y, y(0) = 1, t in [0, 2], eksak y(2) = exp(-3)
     f = lambda t, y: -1.5 * y
@@ -122,23 +120,21 @@ def skenario_1_orde_konvergensi() -> Path:
 
 def skenario_2_tiga_rezim_redaman() -> Path:
     """Membandingkan tiga rezim redaman osilator harmonik terhadap solusi analitik eksak."""
-    print("\n" + "=" * 78)
-    print("SKENARIO 2: PERBANDINGAN TIGA REZIM REDAMAN FISIS (HEUN vs EKSAK)")
-    print("=" * 78)
+    print("\n[SKENARIO 2: PERBANDINGAN TIGA REZIM REDAMAN FISIS]")
 
-    m, k = 1.5, 26.8
-    b_crit = 2.0 * math.sqrt(m * k)  # b_c = 2*sqrt(m*k) ~= 12.6807 Ns/m
+    m, k = 5.0, 26.8
+    b_crit = 2.0 * math.sqrt(m * k)  # b_c = 2*sqrt(m*k) ~= 23.1517 Ns/m
     x0, v0 = 1.0, 0.0
-    t_end, h = 5.0, 0.02
+    t_end, h = 8.0, 0.02
 
     configs = [
-        ("Underdamped (b = 0.90 Ns/m)", 0.9, "#1F618D"),
-        (f"Critically Damped (b = {b_crit:.2f} Ns/m)", b_crit, "#27AE60"),
-        ("Overdamped (b = 24.00 Ns/m)", 24.0, "#8E44AD"),
+        ("Underdamped b=0.90 Ns/m", 0.9, "#1F618D"),
+        (f"Critically Damped b={b_crit:.2f} Ns/m", b_crit, "#27AE60"),
+        ("Overdamped b=35.00 Ns/m", 35.0, "#8E44AD"),
     ]
 
     fig, ax = plt.subplots(figsize=(8.8, 5.2))
-    print(f"{'Rezim Redaman':<36} | {'Delta':>10} | {'RMSE (m)':>12} | {'MaxAbsErr (m)':>14}")
+    print(f"{'Rezim Redaman':<36} | {'Delta':>10} | {'RMSE [m]':>12} | {'MaxAbsErr [m]':>14}")
     print("-" * 80)
 
     for label, b_val, color in configs:
@@ -185,14 +181,12 @@ def skenario_2_tiga_rezim_redaman() -> Path:
 
 def skenario_3_iterasi_korektor_dan_duffing() -> tuple[Path, Path]:
     """Menguji efek iterasi korektor dan melacak energi osilator non-linear Duffing."""
-    print("\n" + "=" * 78)
-    print("SKENARIO 3: ITERASI KOREKTOR & PELURUHAN ENERGI OSILATOR DUFFING NON-LINEAR")
-    print("=" * 78)
+    print("\n[SKENARIO 3: ITERASI KOREKTOR DAN PELURUHAN ENERGI OSILATOR DUFFING]")
 
-    # Bagian 3A: Euler vs Heun 1-Korektor vs Heun Iteratif pada h = 0.07 s
-    m, k, b = 1.5, 26.8, 0.9
+    # Bagian 3A: Euler vs Heun 1-Korektor vs Heun Iteratif pada h = 0.1 s (parameter m = 5 kg)
+    m, k, b = 5.0, 26.8, 0.9
     x0, v0 = 0.56, 10.0
-    t_end, h_test = 6.0, 0.07
+    t_end, h_test = 10.0, 0.1
     f_lin = lambda t, s: heun.damped_oscillator_ode(t, s, m, k, b)
 
     ts_e, st_e = heun.solve_system_euler(f_lin, 0.0, [x0, v0], t_end, h_test)
@@ -241,10 +235,10 @@ def skenario_3_iterasi_korektor_dan_duffing() -> tuple[Path, Path]:
 
     # Bagian 3B: Peluruhan Energi Mekanik pada Osilator Non-Linear Duffing
     # m*x'' + b*x' + k*x + beta*x^3 = 0
-    beta = 12.0  # Kekakuan non-linear kubik (N/m^3)
-    b_duf = 0.60
+    beta = 12.0  # Kekakuan non-linear kubik dalam N/m^3
+    b_duf = 0.90
     x0_d, v0_d = 1.4, 0.0
-    t_end_d, h_d = 10.0, 0.01
+    t_end_d, h_d = 10.0, 0.02
     f_duf = lambda t, s: heun.duffing_oscillator_ode(t, s, m, k, b_duf, beta)
 
     ts_de, st_de = heun.solve_system_euler(f_duf, 0.0, [x0_d, v0_d], t_end_d, h_d)

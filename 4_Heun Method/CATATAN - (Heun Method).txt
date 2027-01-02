@@ -9,7 +9,7 @@ Topik       : Penyelesaian Numerik Persamaan Diferensial Biasa (PDB) Orde 2
 1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
 --------------------------------------------------------------------------------
 Materi       : Metode Heun (Improved Euler / Runge-Kutta Orde 2)
-Kode Folder  : 3_Heun Method
+Kode Folder  : 4_Heun Method
 Prasyarat    : Kalkulus diferensial, deret Taylor dua variabel, Metode Euler,
                serta persamaan diferensial linear orde 2 koefisien konstan.
 
@@ -142,14 +142,14 @@ Solusi eksak pada t = 0.2: y_eksak(0.2) = exp(-0.3) = 0.74081822.
 Terlihat satu tahap koreksi saja memangkas galat hampir 10 kali lipat.
 
 Kasus 2 (Osilator Teredam 1 Langkah Pertama):
-Parameter: m = 1.5 kg, k = 26.8 N/m, b = 0.9 Ns/m, x_0 = 0.56 m, v_0 = 10.0 m/s, h = 0.1 s.
-  b/m = 0.6,   k/m = 17.866667
-  - k_1 = [v_0, -(0.6)(10.0) - (17.866667)(0.56)] = [10.000000, -16.005333]
+Parameter: m = 5.0 kg, k = 26.8 N/m, b = 0.9 Ns/m, x_0 = 0.56 m, v_0 = 10.0 m/s, h = 0.1 s.
+  b/m = 0.18,   k/m = 5.36
+  - k_1 = [v_0, -(0.18)(10.0) - (5.36)(0.56)] = [10.000000, -4.801600]
   - Prediktor: x_pred = 0.56 + 0.1*(10.0) = 1.560000
-               v_pred = 10.0 + 0.1*(-16.005333) = 8.399467
-  - k_2 = [8.399467, -(0.6)(8.399467) - (17.866667)(1.56)] = [8.399467, -32.911680]
-  - Korektor:  x_1 = 0.56 + 0.05*(10.0 + 8.399467) = 1.479973 m
-               v_1 = 10.0 + 0.05*(-16.005333 - 32.911680) = 7.554149 m/s
+               v_pred = 10.0 + 0.1*(-4.801600) = 9.519840
+  - k_2 = [9.519840, -(0.18)(9.519840) - (5.36)(1.56)] = [9.519840, -10.0751712]
+  - Korektor:  x_1 = 0.56 + 0.05*(10.0 + 9.519840) = 1.535992 m
+               v_1 = 10.0 + 0.05*(-4.801600 - 10.0751712) = 9.25616144 m/s
 
 --------------------------------------------------------------------------------
 6. ANALISIS KOMPLEKSITAS, KONVERGENSI & STABILITAS NUMERIK
@@ -178,34 +178,34 @@ Parameter: m = 1.5 kg, k = 26.8 N/m, b = 0.9 Ns/m, x_0 = 0.56 m, v_0 = 10.0 m/s,
 --------------------------------------------------------------------------------
 7. STUDI KASUS & APLIKASI KOMPUTASI (OSILATOR HARMONIK TEREDAM & DUFFING)
 --------------------------------------------------------------------------------
-7.1 Simulasi Osilator Harmonik Teredam (m=1.5 kg, k=26.8 N/m, b=0.9 Ns/m)
-    Diskriminan Delta = -159.9900 < 0 (underdamped), gamma = 0.3000 1/s,
-    omega_d = 4.2162 rad/s, kondisi awal x_0 = 0.56 m, v_0 = 10.0 m/s, t in [0, 20] s:
-    - Dengan h = 0.10 s : MAE = 0.110412 m | RMSE = 0.154287 m | MaxAbsErr = 0.391184 m
-    - Dengan h = 0.01 s : MAE = 0.001083 m | RMSE = 0.001501 m | MaxAbsErr = 0.003814 m
-    Penurunan langkah 10x menurunkan RMSE sebesar ~103x, konsisten dengan O(h^2).
+7.1 Simulasi Osilator Harmonik Teredam (m=5.0 kg, k=26.8 N/m, b=0.9 Ns/m)
+    Diskriminan Delta = -535.1900 < 0 (underdamped), alpha = gamma = 0.0900 1/s,
+    omega_d = 2.313417 rad/s, kondisi awal x_0 = 0.56 m, v_0 = 10.0 m/s, t in [0, 20] s:
+    - Dengan h = 0.10 s : MAE = 0.191528 m | RMSE = 0.222506 m | MaxAbsErr = 0.373698 m
+    - Dengan h = 0.01 s : MAE = 0.001900 m | RMSE = 0.002206 m | MaxAbsErr = 0.003703 m
+    Penurunan langkah 10x menurunkan RMSE sebesar ~100.9x, konsisten dengan O(h^2).
     Diagram fasa (x vs v) membentuk spiral yang meluruh menuju titik setimbang (0, 0).
 
-7.2 Verifikasi Tiga Rezim Redaman (m=1.5, k=26.8, x_0=1.0, v_0=0.0, h=0.02 s)
-    - Underdamped (b = 0.90 Ns/m, Delta = -159.99)     : RMSE = 3.75e-3 m
-    - Critically Damped (b = 12.68 Ns/m, Delta = 0.00) : RMSE = 1.42e-4 m
-    - Overdamped (b = 24.00 Ns/m, Delta = +415.20)     : RMSE = 9.44e-5 m
+7.2 Verifikasi Tiga Rezim Redaman (m=5.0, k=26.8, x_0=1.0, v_0=0.0, h=0.02 s)
+    - Underdamped (b = 0.90 Ns/m, Delta = -535.19)     : RMSE = 1.63e-3 m
+    - Critically Damped (b = 23.15 Ns/m, Delta = 0.00) : RMSE = 4.37e-5 m
+    - Overdamped (b = 35.00 Ns/m, Delta = +689.00)     : RMSE = 3.13e-5 m
 
 7.3 Pengaruh Iterasi Korektor & Osilator Non-Linear Duffing
-    - Osilator linear (h = 0.07 s, t in [0, 6] s):
-        Euler RMSE = 5.349 m (tumbuh tak stabil)
-        Heun 1-Korektor RMSE = 0.114 m
-        Heun Iteratif RMSE   = 0.056 m (galat terpangkas separuhnya)
-    - Osilator Duffing non-linear (m*x'' + b*x' + k*x + 12*x^3 = 0, b=0.6, h=0.01 s):
-        Energi awal E(0) = 37.7888 J; Energi akhir referensi = 0.5945 J.
-        Euler menghasilkan 7.3514 J (galat 6.76 J akibat drift energi numerik),
-        Heun 1-Korektor 0.5919 J (galat 2.64e-3 J), Heun Iteratif 0.5964 J (galat 1.86e-3 J).
+    - Osilator linear (m=5.0, k=26.8, b=0.9, h = 0.10 s, t in [0, 10] s):
+        Euler RMSE = 7.690 m (tumbuh tak stabil)
+        Heun 1-Korektor RMSE = 0.197 m
+        Heun Iteratif RMSE   = 0.097 m (galat terpangkas separuhnya)
+    - Osilator Duffing non-linear (m*x'' + b*x' + k*x + 12*x^3 = 0, b=0.9, h=0.02 s):
+        Energi awal E(0) = 37.7888 J; Energi akhir referensi = 5.6172 J.
+        Euler menghasilkan 38.4314 J (galat 32.81 J akibat drift energi numerik),
+        Heun 1-Korektor 5.6039 J (galat 1.33e-2 J), Heun Iteratif 5.6293 J (galat 1.21e-2 J).
 
-7.4 Perbandingan Heun Mandiri vs SciPy solve_ivp (t in [0, 20] s)
-    - Heun Mandiri (h=0.10 s) : RMSE = 1.54e-1 m | nfev =   400 | waktu =   0.50 ms
-    - Heun Mandiri (h=0.01 s) : RMSE = 1.50e-3 m | nfev =  4000 | waktu =   5.86 ms
-    - SciPy RK23 (adaptif)    : RMSE = 4.35e-6 m | nfev = 10805 | waktu = 222.42 ms
-    - SciPy RK45 (adaptif)    : RMSE = 6.89e-7 m | nfev =  2780 | waktu =  63.24 ms
+7.4 Perbandingan Heun Mandiri vs SciPy solve_ivp (m=5.0, t in [0, 20] s)
+    - Heun Mandiri (h=0.10 s) : RMSE = 2.23e-1 m | nfev =  400 | waktu =   1.13 ms
+    - Heun Mandiri (h=0.01 s) : RMSE = 2.20e-3 m | nfev = 4000 | waktu =  11.66 ms
+    - SciPy RK23 (adaptif)    : RMSE = 2.12e-5 m | nfev = 6218 | waktu = 232.33 ms
+    - SciPy RK45 (adaptif)    : RMSE = 3.27e-6 m | nfev = 1658 | waktu =  56.11 ms
 
 --------------------------------------------------------------------------------
 8. KELEBIHAN, KETERBATASAN & KESALAHAN UMUM (PITFALLS)
@@ -219,7 +219,7 @@ Kelebihan:
 
 Keterbatasan:
 - Pada sistem berosilasi dengan waktu simulasi panjang dan langkah h besar (misal
-  h = 0.1 s saat omega_d = 4.22 rad/s), galat fasa terakumulasi nyata sehingga
+  h = 0.1 s saat omega_d = 2.31 rad/s), galat fasa terakumulasi nyata sehingga
   perlu memperkecil h atau beralih ke metode orde lebih tinggi (seperti RK4).
 - Bukan integrator simplektik murni; untuk simulasi astronomi jutaan siklus tanpa
   redaman, metode Verlet / simplektik lebih disarankan.

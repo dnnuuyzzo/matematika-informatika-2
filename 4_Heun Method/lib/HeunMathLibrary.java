@@ -1,5 +1,5 @@
 /**
- * LIBRARY - (Heun Method) Math Library.java
+ * HeunMathLibrary.java
  * Pustaka matematis mandiri Metode Heun (Runge-Kutta Orde 2) beserta pengujian otomatis.
  */
 
@@ -226,10 +226,10 @@ class HeunMathLibrary {
             throw new AssertionError("Orde konvergensi Heun di luar rentang: " + meanOrder);
         }
 
-        // 3. Uji 3 rezim redaman osilator harmonik teredam
-        double m = 1.5;
+        // 3. Uji 3 rezim redaman osilator harmonik teredam (m = 5 kg)
+        double m = 5.0;
         double k = 26.8;
-        double[] bCases = { 0.9, 2.0 * Math.sqrt(m * k), 22.0 };
+        double[] bCases = { 0.9, 2.0 * Math.sqrt(m * k), 35.0 };
         double maxOscErr = 0.0;
         for (double b : bCases) {
             double[] numState = solveSystemHeun(
@@ -244,6 +244,16 @@ class HeunMathLibrary {
             if (err > 1e-3) {
                 throw new AssertionError("Galat osilator terlalu besar pada b=" + b);
             }
+        }
+
+        // 3b. Verifikasi satu langkah manual (x0 = 0.56, v0 = 10, h = 0.1)
+        double[] step1 = heunSystemStep(
+                (t, s) -> dampedOscillatorOde(t, s, 5.0, 26.8, 0.9),
+                0.0,
+                new double[] { 0.56, 10.0 },
+                0.1);
+        if (Math.abs(step1[0] - 1.535992) > 1e-9 || Math.abs(step1[1] - 9.25616144) > 1e-9) {
+            throw new AssertionError("Verifikasi satu langkah manual gagal.");
         }
 
         // 4. Uji validasi masukan h <= 0

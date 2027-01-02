@@ -35,13 +35,13 @@ function runTests() {
     `Orde konvergensi Heun di luar rentang: ${order.meanOrder}`
   );
 
-  // 3. Uji ketiga rezim redaman osilator harmonik teredam vs eksak
-  const m = 1.5;
+  // 3. Uji ketiga rezim redaman osilator harmonik teredam vs eksak (m = 5 kg)
+  const m = 5.0;
   const k = 26.8;
   const regimes = [
     ["underdamped", 0.9],
     ["critically_damped", 2.0 * Math.sqrt(m * k)],
-    ["overdamped", 22.0],
+    ["overdamped", 35.0],
   ];
   let worstRegimeErr = 0.0;
   for (const [expected, b] of regimes) {
@@ -63,6 +63,16 @@ function runTests() {
     worstRegimeErr = Math.max(worstRegimeErr, maxErr);
     assert.ok(maxErr < 1e-3, `Galat rezim ${expected} terlalu besar: ${maxErr}`);
   }
+
+  // 3b. Verifikasi satu langkah manual (x0 = 0.56, v0 = 10, h = 0.1)
+  const step1 = heun.heunSystemStep(
+    (t, s) => heun.dampedOscillatorOde(t, s, 5.0, 26.8, 0.9),
+    0.0,
+    [0.56, 10.0],
+    0.1
+  );
+  assert.ok(Math.abs(step1[0] - 1.535992) < 1e-9, `x1 tidak cocok: ${step1[0]}`);
+  assert.ok(Math.abs(step1[1] - 9.25616144) < 1e-9, `v1 tidak cocok: ${step1[1]}`);
 
   // 4. Uji Heun iteratif lebih akurat dari Heun 1-korektor pada h = 0.1
   const stdRes = heun.solveOdeHeun((_t, y) => -2.0 * y, 0, 1, 2, 0.1);

@@ -34,7 +34,7 @@ RUMUS MATEMATIS:
        dx/dt = v
        dv/dt = -(b / m) * v - (k / m) * x
 
-5. Solusi Analitik Eksak Osilator Harmonik Teredam (Delta = b^2 - 4*m*k, gamma = b / (2*m)):
+5. Solusi Analitik Eksak Osilator Harmonik Teredam (Delta = b^2 - 4*m*k, alpha = gamma = b / (2*m)):
    - Underdamped (Delta < 0), omega_d = sqrt(k/m - gamma^2):
        x(t) = exp(-gamma * t) * (A * cos(omega_d * t) + B * sin(omega_d * t))
        A = x_0,   B = (v_0 + gamma * x_0) / omega_d

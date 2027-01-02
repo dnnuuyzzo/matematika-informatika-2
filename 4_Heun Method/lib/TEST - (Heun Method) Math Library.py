@@ -71,12 +71,12 @@ class TestHeunMathLibrary(unittest.TestCase):
 
     def test_three_damping_regimes_against_exact(self) -> None:
         """Sistem Heun harus mendekati solusi eksak pada ketiga rezim redaman."""
-        m, k = 1.5, 26.8
+        m, k = 5.0, 26.8
         b_crit = 2.0 * math.sqrt(m * k)
         cases = [
             ("underdamped", 0.9),
             ("critically_damped", b_crit),
-            ("overdamped", 22.0),
+            ("overdamped", 35.0),
         ]
 
         for expected_regime, b in cases:
@@ -96,6 +96,14 @@ class TestHeunMathLibrary(unittest.TestCase):
             self.assertLess(metrics_x["max_abs_error"], 1e-3, msg=f"Gagal x pada {expected_regime}")
             self.assertLess(metrics_v["max_abs_error"], 5e-3, msg=f"Gagal v pada {expected_regime}")
 
+    def test_single_step_manual_example(self) -> None:
+        """Verifikasi satu langkah Heun sesuai contoh perhitungan manual m = 5 kg."""
+        m, k, b = 5.0, 26.8, 0.9
+        f_sys = lambda t, s: heun.damped_oscillator_ode(t, s, m, k, b)
+        x1, v1 = heun.heun_system_step(f_sys, 0.0, [0.56, 10.0], 0.1)
+        self.assertAlmostEqual(x1, 1.535992, places=8)
+        self.assertAlmostEqual(v1, 9.25616144, places=8)
+
     def test_iterative_heun_scalar_and_system(self) -> None:
         """Metode Heun iteratif harus konvergen dan akurat untuk skalar maupun sistem."""
         f = lambda t, y: -2.0 * y
@@ -107,17 +115,17 @@ class TestHeunMathLibrary(unittest.TestCase):
         self.assertLess(abs(ys_iter[-1] - exact_end), abs(ys_std[-1] - exact_end))
 
         # Uji sistem osilator iteratif
-        f_sys = lambda t, s: heun.damped_oscillator_ode(t, s, 1.5, 26.8, 0.9)
+        f_sys = lambda t, s: heun.damped_oscillator_ode(t, s, 5.0, 26.8, 0.9)
         ts_s, states_it, iters_s = heun.solve_system_heun_iterative(
             f_sys, 0.0, [0.56, 10.0], 2.0, 0.05, tol=1e-10
         )
-        x_ex, _ = heun.exact_damped_oscillator(ts_s[-1], 0.56, 10.0, 1.5, 26.8, 0.9)
+        x_ex, _ = heun.exact_damped_oscillator(ts_s[-1], 0.56, 10.0, 5.0, 26.8, 0.9)
         self.assertTrue(all(it >= 1 for it in iters_s))
         self.assertLess(abs(states_it[-1][0] - x_ex), 0.05)
 
     def test_mechanical_energy_decay(self) -> None:
         """Energi mekanik pada osilator teredam positif harus meluruh secara monoton."""
-        m, k, b = 1.5, 26.8, 0.9
+        m, k, b = 5.0, 26.8, 0.9
         f_sys = lambda t, s: heun.damped_oscillator_ode(t, s, m, k, b)
         _, states = heun.solve_system_heun(f_sys, 0.0, [0.56, 10.0], 5.0, 0.01)
         energies = [heun.mechanical_energy(s[0], s[1], m, k) for s in states]
