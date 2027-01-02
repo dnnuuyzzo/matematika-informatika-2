@@ -32,7 +32,7 @@ from scipy import fft as scipy_fft
 BASE_DIR = Path(__file__).resolve().parent.parent
 LIB_DIR = BASE_DIR / "lib"
 OUTPUT_DIR = BASE_DIR / "outputs"
-VIS_DIR = BASE_DIR / "visualisasi"
+VIS_DIR = BASE_DIR / "images"
 
 DAFTAR_N = [64, 128, 256, 512, 1024]
 

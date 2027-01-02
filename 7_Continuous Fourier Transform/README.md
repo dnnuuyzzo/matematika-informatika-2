@@ -10,7 +10,7 @@ Implementasi matematis mandiri, pengujian lintas bahasa (Python, JavaScript, Jav
 6_Continuous Fourier Transform/
 ├── CATATAN - (Continuous Fourier Transform).txt
 ├── README.md
-├── dokumen/
+├── docs/
 │   ├── JURNAL - (Continuous Fourier Transform) Comparative Analysis of Fourier Transform Variants.pdf
 │   └── MODUL - (Continuous Fourier Transform) CS5275 Lecture 7 The Fourier Transform.pdf
 ├── draft/
@@ -31,7 +31,7 @@ Implementasi matematis mandiri, pengujian lintas bahasa (Python, JavaScript, Jav
 │   ├── LAPORAN - (Continuous Fourier Transform) Eksperimen Matematis.csv
 │   ├── LAPORAN - (Continuous Fourier Transform) Perbandingan Komputasi Varian Fourier.csv
 │   └── LAPORAN - (Continuous Fourier Transform) Perbandingan Manual vs Library.csv
-└── visualisasi/
+└── images/
     ├── VISUALISASI - (Continuous Fourier Transform) Respons Magnitudo Filter RC.png
     ├── VISUALISASI - (Continuous Fourier Transform) Sinyal Sebelum dan Sesudah Filter RC.png
     ├── VISUALISASI - (Continuous Fourier Transform) Sinyal Modulasi AM Domain Waktu.png

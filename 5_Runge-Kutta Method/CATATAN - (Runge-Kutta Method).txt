@@ -285,6 +285,6 @@ Daftar Referensi:
    John Wiley & Sons.
 4. Hairer, E., Norsett, S. P., & Wanner, G. (1993). Solving Ordinary Differential
    Equations I: Nonstiff Problems. Springer-Verlag.
-5. Dokumen referensi lokal pada folder `dokumen/`:
+5. Dokumen referensi lokal pada folder `docs/`:
    `JURNAL - (Runge-Kutta Method) Implementasi Metode Runge-Kutta dalam Simulasi Lintasan Peluru pada Medan Gravitasi Bumi.pdf`.
 ================================================================================

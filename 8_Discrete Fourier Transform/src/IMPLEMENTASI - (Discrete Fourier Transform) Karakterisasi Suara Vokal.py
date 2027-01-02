@@ -36,7 +36,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 DATA_DIR = BASE_DIR / "data"
 LIB_DIR = BASE_DIR / "lib"
 OUTPUT_DIR = BASE_DIR / "outputs"
-VIS_DIR = BASE_DIR / "visualisasi"
+VIS_DIR = BASE_DIR / "images"
 
 PANJANG_SEGMEN = 1024
 BATAS_FREKUENSI_PLOT_HZ = 1500.0

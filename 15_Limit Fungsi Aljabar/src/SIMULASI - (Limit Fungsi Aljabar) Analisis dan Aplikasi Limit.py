@@ -10,7 +10,7 @@ import sympy as sp
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LIB_DIR = BASE_DIR / "lib"
-VIS_DIR = BASE_DIR / "visualisasi"
+VIS_DIR = BASE_DIR / "images"
 VIS_DIR.mkdir(parents=True, exist_ok=True)
 if str(LIB_DIR) not in sys.path:
     sys.path.insert(0, str(LIB_DIR))

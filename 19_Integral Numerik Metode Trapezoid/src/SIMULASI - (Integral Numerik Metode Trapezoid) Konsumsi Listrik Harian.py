@@ -10,7 +10,7 @@ import matplotlib.pyplot as plt
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 LIB_DIR = BASE_DIR / "lib"
-VIS_DIR = BASE_DIR / "visualisasi"
+VIS_DIR = BASE_DIR / "images"
 OUT_DIR = BASE_DIR / "outputs"
 VIS_DIR.mkdir(parents=True, exist_ok=True)
 OUT_DIR.mkdir(parents=True, exist_ok=True)

@@ -24,7 +24,7 @@ Folder materi **9 — Short-Time Fourier Transform** untuk mata kuliah **Matemat
 ├── CATATAN - (Short-Time Fourier Transform).txt
 ├── README.md
 ├── data/                # Tempat opsional menaruh rekaman .wav asli (talempong_01/*.wav ... talempong_16/*.wav)
-├── dokumen/             # Dokumen referensi utama PDF
+├── docs/             # Dokumen referensi utama PDF
 ├── draft/               # Arsip eksperimen awal (tidak dimodifikasi)
 ├── lib/
 │   ├── LIBRARY - (Short-Time Fourier Transform) Math Library.py
@@ -40,7 +40,7 @@ Folder materi **9 — Short-Time Fourier Transform** untuk mata kuliah **Matemat
 │   ├── LAPORAN - (Short-Time Fourier Transform) Frekuensi Dasar Talempong.csv
 │   ├── LAPORAN - (Short-Time Fourier Transform) Eksperimen Matematis Mandiri.csv
 │   └── LAPORAN - (Short-Time Fourier Transform) Perbandingan Manual vs SciPy.csv
-└── visualisasi/         # 15 grafik PNG terpisah (>= 200 DPI, 1 grafik = 1 file)
+└── images/         # 15 grafik PNG terpisah (>= 200 DPI, 1 grafik = 1 file)
 ```
 
 ## Cara Menjalankan Pengujian & Program
@@ -93,7 +93,7 @@ python "src/PERBANDINGAN - (Short-Time Fourier Transform) Manual vs Library.py"
 | Waktu Rata-rata Forward STFT | `31.46 ms` | `2.41 ms` | NumPy Radix-2 vs C/PocketFFT |
 | Waktu Rata-rata Inverse STFT | `35.37 ms` | `3.05 ms` | Weighted OLA vs C/PocketFFT |
 
-## Daftar Visualisasi (`visualisasi/`)
+## Daftar Visualisasi (`images/`)
 
 Seluruh visualisasi disimpan terpisah (1 grafik = 1 berkas PNG, 200 DPI):
 

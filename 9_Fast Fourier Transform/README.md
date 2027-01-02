@@ -30,7 +30,7 @@ Algoritma **Cooley-Tukey Radix-2 DIT FFT** menghitung transformasi Fourier diskr
 ├── README.md
 ├── data/
 │   └── AUDIO - (Fast Fourier Transform) Ucapan Bersih.wav
-├── dokumen/                                      # Referensi PDF materi
+├── docs/                                      # Referensi PDF materi
 ├── draft/                                        # Arsip terdahulu (tidak diubah)
 ├── lib/
 │   ├── LIBRARY - (Fast Fourier Transform) Math Library.py
@@ -50,7 +50,7 @@ Algoritma **Cooley-Tukey Radix-2 DIT FFT** menghitung transformasi Fourier diskr
 │   ├── LAPORAN - (Fast Fourier Transform) Evaluasi Penghilangan Noise Sinyal Suara.csv
 │   ├── LAPORAN - (Fast Fourier Transform) Eksperimen Matematis Mandiri.csv
 │   └── LAPORAN - (Fast Fourier Transform) Perbandingan Manual vs Library.csv
-└── visualisasi/
+└── images/
     ├── VISUALISASI - (Fast Fourier Transform) Sinyal Waktu Denoising Derau Kipas.png
     ├── VISUALISASI - (Fast Fourier Transform) Spektrum FFT dan Ambang Batas Derau Kipas.png
     ├── VISUALISASI - (Fast Fourier Transform) Sinyal Waktu Denoising Derau Keramaian.png

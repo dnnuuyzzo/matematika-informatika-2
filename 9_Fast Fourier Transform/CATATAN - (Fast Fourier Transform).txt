@@ -171,7 +171,7 @@ Alur sistem pada `src/IMPLEMENTASI - (Fast Fourier Transform) Penghilangan Noise
 3. Menerapkan Forward FFT mandiri -> menghitung M_bar dan ambang tau = gamma * M_bar
    -> menerapkan filtrasi spektral (Hard & Soft Thresholding) -> IFFT mandiri
    -> menyimpan berkas WAV sebelum/sesudah filter, tabel metrik CSV, dan 4
-   grafik terpisah di `visualisasi/`.
+   grafik terpisah di `images/`.
 
 --------------------------------------------------------------------------------
 7. ANALISIS HASIL EKSPERIMEN & VALIDASI NUMERIK

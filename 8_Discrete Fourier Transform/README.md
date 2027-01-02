@@ -35,7 +35,7 @@ DFT memetakan sinyal diskrit berhingga $x[0], x[1], \dots, x[N-1]$ dari domain w
 │   ├── AUDIO - (Discrete Fourier Transform) Vokal I.wav
 │   ├── AUDIO - (Discrete Fourier Transform) Vokal O.wav
 │   └── AUDIO - (Discrete Fourier Transform) Vokal U.wav
-├── dokumen/                                      # Referensi PDF materi
+├── docs/                                      # Referensi PDF materi
 ├── draft/                                        # Arsip awal (tidak diubah)
 ├── lib/
 │   ├── LIBRARY - (Discrete Fourier Transform) Math Library.py
@@ -51,7 +51,7 @@ DFT memetakan sinyal diskrit berhingga $x[0], x[1], \dots, x[N-1]$ dari domain w
 │   ├── LAPORAN - (Discrete Fourier Transform) Karakterisasi Suara Vokal.csv
 │   ├── LAPORAN - (Discrete Fourier Transform) Eksperimen Matematis Mandiri.csv
 │   └── LAPORAN - (Discrete Fourier Transform) Perbandingan Manual vs Library.csv
-└── visualisasi/
+└── images/
     ├── VISUALISASI - (Discrete Fourier Transform) Gelombang Waktu Vokal A.png
     ├── VISUALISASI - (Discrete Fourier Transform) Spektrum DFT Vokal A.png
     ├── VISUALISASI - (Discrete Fourier Transform) Gelombang Waktu Vokal I.png

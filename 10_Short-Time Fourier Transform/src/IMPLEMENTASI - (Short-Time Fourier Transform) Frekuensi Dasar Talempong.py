@@ -45,7 +45,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 LIB_DIR = BASE_DIR / "lib"
 DATA_DIR = BASE_DIR / "data"
 OUTPUT_DIR = BASE_DIR / "outputs"
-VIS_DIR = BASE_DIR / "visualisasi"
+VIS_DIR = BASE_DIR / "images"
 
 if str(LIB_DIR) not in sys.path:
     sys.path.insert(0, str(LIB_DIR))

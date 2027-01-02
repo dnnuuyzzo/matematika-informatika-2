@@ -249,6 +249,6 @@ Daftar Referensi:
 2. Burden, R. L., Faires, J. D., & Burden, A. M. (2016). Numerical Analysis (10th ed.).
    Cengage Learning.
 3. Sauer, T. (2018). Numerical Analysis (3rd ed.). Pearson Education.
-4. Dokumen referensi lokal pada folder `dokumen/`:
+4. Dokumen referensi lokal pada folder `docs/`:
    `JURNAL - (Heun Method) Implementasi Runge-Kutta Orde 2 dengan Metode Heun untuk Analisis Osilator Harmonik Teredam.pdf`.
 ================================================================================

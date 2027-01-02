@@ -278,7 +278,7 @@ Hasil Benchmark STFT/ISTFT Mandiri vs SciPy (`src/PERBANDINGAN - ...`):
 1. Hernanda, F., & Yusfi, M. (2024). Penerapan Metode Short Time Fourier
    Transform (STFT) dalam Menentukan Frekuensi Dasar Alat Musik Talempong
    Minangkabau. Jurnal Fisika Unand (JFU), 13(5), 677-683.
-   DOI: 10.25077/jfu.13.5.677-683.2024. (Tersimpan di folder dokumen/).
+   DOI: 10.25077/jfu.13.5.677-683.2024. (Tersimpan di folder docs/).
 2. Oppenheim, A. V., & Schafer, R. W. (2010). Discrete-Time Signal Processing
    (3rd ed.). Pearson Education.
 3. Allen, J. B., & Rabiner, L. R. (1977). A Unified Approach to Short-Time

@@ -10,7 +10,7 @@ simulasi lintasan non-linear dengan hambatan udara kuadratik (c_d/m in {0.0, 0.0
 
 Output yang dihasilkan:
 - Tabel CSV lengkap: outputs/LAPORAN - (Runge-Kutta Method) Simulasi Lintasan Peluru.csv
-- Lima grafik terpisah (1 grafik per file PNG) di folder visualisasi/.
+- Lima grafik terpisah (1 grafik per file PNG) di folder images/.
 
 RUMUS MATEMATIS:
 - Sistem PDB Lintasan Peluru 2D dengan vektor keadaan y = [x, y, v_x, v_y]^T:
@@ -46,7 +46,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 BASE_DIR = Path(__file__).resolve().parent.parent
 LIB_DIR = BASE_DIR / "lib"
 OUT_DIR = BASE_DIR / "outputs"
-VIS_DIR = BASE_DIR / "visualisasi"
+VIS_DIR = BASE_DIR / "images"
 OUT_DIR.mkdir(parents=True, exist_ok=True)
 VIS_DIR.mkdir(parents=True, exist_ok=True)
 
