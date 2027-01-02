@@ -175,9 +175,11 @@ Langkah 5 — Hampiran Kuadrat Terkecil & Energi Galat:
    hingga harmonik ke-4 (20 kHz); harmonik ke-5 (25 kHz) dan seterusnya berada
    di luar batas dengar (ultrasonik). Aproksimasi kuadrat terkecil q_4(t) telah
    menangkap 86.545% energi total sinyal asli.
-2. Sintesis Audio & Kompresi Suara:
-   Penyimpanan instrumen periodik dalam bentuk koefisien harmonik (sintesis aditif)
-   dan pemangkasan harmonik di atas ambang dengar untuk efisiensi transmisi data.
+2. Sintesis Audio WAV & Kompresi Suara:
+   Gelombang asli p(t) dan pendekatan Fourier q(t) dapat langsung disintesis ke
+   file audio WAV PCM 16-bit (48 kHz, mono) seperti pada notebook materi ini di
+   folder `outputs/` (`AUDIO - (Fourier Series) ... .wav`), baik untuk gigi
+   gergaji (5.000 Hz dan 440 Hz) maupun gelombang segitiga (440 Hz).
 3. Analisis Rangkaian Listrik AC Non-Sinusoidal & Getaran Mekanis:
    Menentukan respons mantap sistem linear terhadap eksitasi periodik tak-sinus
    melalui prinsip superposisi per harmonik.
