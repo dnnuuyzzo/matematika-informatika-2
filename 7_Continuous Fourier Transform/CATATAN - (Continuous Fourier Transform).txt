@@ -7,7 +7,7 @@ Mata Kuliah : Matematika Informatika 2
 1. IDENTITAS MATERI & TUJUAN PEMBELAJARAN
 --------------------------------------------------------------------------------
 Topik        : Transformasi Fourier Kontinu (Continuous Fourier Transform / CFT)
-Tag Folder   : 6_Continuous Fourier Transform
+Tag Folder   : 7_Continuous Fourier Transform
 Prasyarat    : Deret Fourier, Integral Tak Wajar (Improper Integrals), Bilangan
                Kompleks, Persamaan Diferensial Linear, Analisis Sistem LTI.
 
@@ -156,7 +156,7 @@ Seluruh pengujian library (Python, JavaScript, Java) lulus 100%:
   waktu, penskalaan waktu, rekonstruksi ICFT, konvolusi, Plancherel, validasi).
 - JavaScript (`TEST`): PASS | GaussErr = 2.71e-14, ICFT_RMSE = 9.72e-16,
   PlancherelRelErr = 2.76e-15.
-- Java (`LIBRARY`): PASS | GaussErr = 2.71e-14, RectErr = 3.60e-08,
+- Java (`ContinuousFourierTransformMathLibrary.java`): PASS | GaussErr = 2.71e-14, RectErr = 3.60e-08,
   Exp1Err = 1.85e-07, ICFT_Err = 3.33e-15, PlancherelRel = 3.01e-15.
 
 Ringkasan Hasil Skrip `src/`:
